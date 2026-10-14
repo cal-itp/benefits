@@ -92,7 +92,31 @@
       {% endblock main-content %}
     </main>
 
-    <footer id="footer" class="navbar py-0">
+    <footer id="footer" class="d-none d-md-flex align-items-start justify-content-between">
+      <nav aria-label="Secondary" class="navbar footer-links">
+        <ul class="list-unstyled gap-3">
+          <li>
+            <a class="footer-link" href="mailto:mobilitywallet@metro.net">Help</a>
+          </li>
+          <li>
+            <a class="footer-link" href target="_blank">Program terms</a>
+          </li>
+          <li>
+            <a class="footer-link" href="https://cdt.ca.gov/privacy-policy/" target="_blank">Privacy policy</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="blurb footer-links">
+        <p class="pb-3">This application is a partnership between Metro, the California Department of Transportation, and the California Department of Technology.</p>
+        <p>
+          Powered by
+          <img src="{% static 'img/access-ca-monochrome.svg' %}" alt="" class="ms-1 mb-1">
+        </p>
+        <p>Built by <a class="footer-link"
+                       href="https://compiler.la"
+                       target="_blank"
+                       rel="noopener noreferrer">Compiler LLC</a></p>
+      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
