@@ -32,6 +32,8 @@ locals {
     "sentry-dsn"                = { env_name = "SENTRY_DSN", exists = true },
     "sentry-report-uri"         = { env_name = "SENTRY_REPORT_URI", exists = true },
     "sentry-traces-sample-rate" = { env_name = "SENTRY_TRACES_SAMPLE_RATE", exists = true }
+    # Submittable
+    "submittable-api-key" = { env_name = "SUBMITTABLE_API_KEY", exists = true }
   }
   app_config = {
     # Requests
