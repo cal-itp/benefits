@@ -47,14 +47,15 @@
         }
 
         {% block gateway-url-handler %}
-        document.querySelector(".loading").remove();
+        document.querySelector(".btn.loading").remove();
+        document.querySelector("#loading_verifying").remove();
 
         // remove invisible and add back visible, so we aren't left with
         // a div with an empty class attribute
         // (this is purely for clarity when reviewing the HTML, no UX impact)
-        const invisibleElement = document.querySelector(".invisible");
-        invisibleElement.classList.remove("invisible");
-        invisibleElement.classList.add("visible");
+        const enrollButton = document.querySelector(".enroll-button");
+        enrollButton.classList.remove("invisible");
+        enrollButton.classList.add("visible");
 
         const ctaButton = document.getElementById("{{ cta_button }}");
         ctaButton.addEventListener("click", event => {
@@ -65,6 +66,9 @@
           ctaButton.classList.add("disabled");
           ctaButton.setAttribute("aria-disabled", "true");
           ctaButton.textContent = "{{ loading_text }}";
+          const registeringAnimation = document.querySelector("#loading_registering");
+          registeringAnimation.classList.remove("invisible");
+          registeringAnimation.classList.add("visible");
 
           // open the tokenization gateway
           tokenizeWithRedirect(data.gateway_url)
