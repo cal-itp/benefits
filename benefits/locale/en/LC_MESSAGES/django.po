@@ -729,6 +729,9 @@ msgstr ""
 msgid "Please wait..."
 msgstr ""
 
+msgid "Confirming your identity and eligibility"
+msgstr ""
+
 msgid "Enrollment error"
 msgstr ""
 

@@ -902,6 +902,9 @@ msgstr "Utilice una tarjeta de débito o crédito sin contacto emitida por:"
 msgid "Please wait..."
 msgstr "Espere por favor..."
 
+msgid "Confirming your identity and eligibility"
+msgstr "Confirme su identidad y elegibilidad"
+
 msgid "Enrollment error"
 msgstr "Error de inscripción"
 
