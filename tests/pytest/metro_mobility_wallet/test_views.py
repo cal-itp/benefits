@@ -158,11 +158,32 @@ class TestConfirmationView:
         assert cta_button.text == "Submit"
         assert cta_button.route == "metro_mobility_wallet:confirmation"
 
-    def test_form_valid(self, mocker, view, form_data, mocked_session_update, mocked_analytics_module):
+    def test_form_valid(self, mocker, view, form_data):
+        mocker.patch(
+            "benefits.core.session.oauth_extra_claims_dict",
+            return_value={"given_name": "Marty", "family_name": "Ail"},
+        )
+        mock_submittable_config = mocker.Mock()
+        mocker.patch(
+            "benefits.metro_mobility_wallet.views.enrollment.SubmittableConfig.objects.first",
+            return_value=mock_submittable_config,
+        )
+        mock_client_cls = mocker.patch("benefits.metro_mobility_wallet.views.enrollment.Client")
+        mock_client = mock_client_cls.return_value
+
         form_class = view.get_form_class()
         form = form_class(data=form_data)
+        form.is_valid()
 
         response = view.form_valid(form)
+
+        mock_client_cls.assert_called_once_with(mock_submittable_config)
+        mock_client.post_submission.assert_called_once_with(
+            first_name="Marty",
+            last_name="Ail",
+            email=form_data["email"],
+            phone=form_data["phone_number"],
+        )
 
         assert response.status_code == 302
         assert response.url == reverse("metro_mobility_wallet:success")
