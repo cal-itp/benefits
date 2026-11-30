@@ -73,7 +73,7 @@ source = ["benefits"]
 
 [tool.djlint]
 exclude = "docs/reference/newsletter-archive/exports"
-ignore = "H017,H031"
+ignore = "H017"
 indent = 2
 max_attribute_length = 127
 max_line_length = 127
