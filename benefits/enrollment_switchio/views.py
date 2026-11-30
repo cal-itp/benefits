@@ -50,6 +50,15 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
         tokenize_success_form = forms.CardTokenizeSuccessForm(
             action_url=self.route_tokenize_success, auto_id=True, label_suffix=""
         )
+
+        loading_verifying_state = "invisible"
+        loading_registering_state = "invisible"
+        session = Session(request)
+        if session.registration_id:
+            loading_registering_state = "visible"
+        else:
+            loading_verifying_state = "visible"
+
         context.update(
             {
                 "forms": [tokenize_system_error_form, tokenize_success_form],
@@ -63,6 +72,8 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
                 },
                 "locale": self._get_locale(request.LANGUAGE_CODE),
                 "routes": routes.to_dict(),
+                "loading_verifying_state": loading_verifying_state,
+                "loading_registering_state": loading_registering_state,
             }
         )
         return context
