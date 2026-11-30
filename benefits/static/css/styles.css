@@ -1041,6 +1041,7 @@ summary:focus {
 }
 
 /* Icons (default size) */
+/* on larger screens, the default size is 110px (see includes/icon.html) */
 
 @media (max-width: 576px) {
   .icon.responsive {
