@@ -365,9 +365,22 @@ footer .footer-links li a.footer-link:visited {
   padding: var(--primary-button-padding);
 }
 
+.btn.btn-lg.btn-outline-dark {
+  width: 100%;
+  padding: var(--primary-button-padding);
+  border-color: var(--primary-color);
+  border-width: 2px;
+  font-weight: var(--semi-bold-font-weight);
+}
+
 .btn.btn-lg.btn-primary:hover {
   background-color: var(--hover-color);
   border-color: var(--hover-color);
+}
+
+.btn.btn-lg.btn-outline-dark:hover {
+  border-color: var(--dsdl-slate-100);
+  color: var(--dsdl-slate-100);
 }
 
 .btn.btn-lg.btn-primary:focus,
@@ -381,6 +394,16 @@ footer .footer-links li a.footer-link:visited {
   box-shadow: none;
 }
 
+.btn-outline-dark:focus,
+.btn-outline-dark:focus-visible {
+  color: var(--dsdl-slate-100);
+}
+
+.btn.btn-outline-dark:active {
+  background-color: initial;
+  color: var(--dsdl-slate-100);
+}
+
 .btn-outline-light:focus,
 .btn-ouline-light:focus-visible {
   outline: var(--focus-style-light);
@@ -391,6 +414,12 @@ footer .footer-links li a.footer-link:visited {
 .btn-text {
   font-weight: var(--semi-bold-font-weight);
   font-size: var(--font-size-20px);
+}
+
+.sign-out-reminder {
+  margin-top: calc(var(--grid-spacer) * 2);
+  font-size: var(--font-size-14px);
+  text-align: center;
 }
 
 /* Previous Button, Language Button */

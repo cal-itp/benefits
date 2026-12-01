@@ -1,0 +1,17 @@
+{% extends "metro_mobility_wallet/base.html" %}
+
+{% block page-title %}
+  Error
+{% endblock page-title %}
+
+{% block headline %}
+  <h1>Error</h1>
+{% endblock headline %}
+
+{% block inner-content %}
+  <p class="pt-3">"Do better."</p>
+{% endblock inner-content %}
+
+{% block call-to-action-button %}
+  <a href="{% url "metro_mobility_wallet:index" %}" class="btn btn-lg btn-primary">Return home</a>
+{% endblock call-to-action-button %}

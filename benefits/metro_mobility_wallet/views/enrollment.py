@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.views.generic import FormView, TemplateView
 
 from benefits.core import recaptcha, session
@@ -10,6 +11,7 @@ from benefits.metro_mobility_wallet.api import Client
 from benefits.metro_mobility_wallet.forms import ContactInfoConfirmationForm
 from benefits.metro_mobility_wallet.mixins import TermsAcceptanceRequiredMixin
 from benefits.metro_mobility_wallet.models import SubmittableConfig
+from benefits.routes import routes
 
 
 class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixin, RecaptchaEnabledMixin, FormView):
@@ -73,5 +75,20 @@ class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixi
         return super().form_invalid(form)
 
 
-class SuccessView(TemplateView):
+class SuccessView(EligibleSessionRequiredMixin, TemplateView):
     template_name = "metro_mobility_wallet/success.html"
+
+    def get(self, request, *args, **kwargs):
+        session.update(request, origin=reverse("metro_mobility_wallet:success"))
+
+        # TODO: Update django-cdt-identity to store the `sub` value of the `userinfo` dict on the session
+        # so that we can save it in the DB to prevent future duplicate submissions.
+
+        if session.logged_in(request):
+            # overwrite origin for a logged in user so that if they click the logout button,
+            # they are taken to the logged-out page instead of back to this succes page
+            session.update(request, origin=reverse(routes.LOGGED_OUT))
+            # TODO: create MMW-specific logged-out page
+            # session.update(request, origin=reverse("metro_mobility_wallet:logged_out"))
+
+        return super().get(request, *args, **kwargs)
