@@ -6,8 +6,10 @@ from benefits.core import recaptcha, session
 from benefits.core.context_processors import formatted_gettext_lazy as _
 from benefits.core.mixins import EligibleSessionRequiredMixin, RecaptchaEnabledMixin
 from benefits.eligibility.views import CTAButton
+from benefits.metro_mobility_wallet.api import Client
 from benefits.metro_mobility_wallet.forms import ContactInfoConfirmationForm
 from benefits.metro_mobility_wallet.mixins import TermsAcceptanceRequiredMixin
+from benefits.metro_mobility_wallet.models import SubmittableConfig
 
 
 class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixin, RecaptchaEnabledMixin, FormView):
@@ -50,9 +52,17 @@ class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixi
     def form_valid(self, form):
         """If the form is valid, user agreed to terms."""
 
-        # TODO: Submit info to Submittable via API
-        # first_name = session.oauth_extra_claims_dict(self.request)["given_name"]
-        # last_name = session.oauth_extra_claims_dict(self.request)["family_name"]
+        first_name = session.oauth_extra_claims_dict(self.request)["given_name"]
+        last_name = session.oauth_extra_claims_dict(self.request)["family_name"]
+
+        submittable_config = SubmittableConfig.objects.first()
+        client = Client(submittable_config)
+        client.post_submission(
+            first_name=first_name,
+            last_name=last_name,
+            email=form.cleaned_data["email"],
+            phone=form.cleaned_data["phone_number"],
+        )
 
         return redirect("metro_mobility_wallet:success")
 
