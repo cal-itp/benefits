@@ -103,6 +103,8 @@
 | benefits/locale/es/\_\_init\_\_.py                                                       |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/locale/es/formats.py                                                            |        1 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/\_\_init\_\_.py                                         |        0 |        0 |        0 |        0 |    100% |           |
+| benefits/metro\_mobility\_wallet/admin.py                                                |        6 |        0 |        0 |        0 |    100% |           |
+| benefits/metro\_mobility\_wallet/api.py                                                  |       22 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/apps.py                                                 |        4 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/forms.py                                                |       24 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/locale/\_\_init\_\_.py                                  |        0 |        0 |        0 |        0 |    100% |           |
@@ -116,13 +118,16 @@
 | benefits/metro\_mobility\_wallet/locale/vi/\_\_init\_\_.py                               |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/locale/zh\_Hans/\_\_init\_\_.py                         |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/locale/zh\_Hant/\_\_init\_\_.py                         |        0 |        0 |        0 |        0 |    100% |           |
+| benefits/metro\_mobility\_wallet/migrations/0001\_initial.py                             |        7 |        0 |        0 |        0 |    100% |           |
+| benefits/metro\_mobility\_wallet/migrations/\_\_init\_\_.py                              |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/mixins.py                                               |       11 |        0 |        2 |        0 |    100% |           |
+| benefits/metro\_mobility\_wallet/models.py                                               |       17 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/oauth.py                                                |       42 |       14 |        0 |        0 |     67% |19-21, 33-37, 41-45, 67-74, 78-81 |
 | benefits/metro\_mobility\_wallet/session.py                                              |       20 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/urls.py                                                 |       12 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/views/\_\_init\_\_.py                                   |        5 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/views/eligibility.py                                    |       22 |        0 |        0 |        0 |    100% |           |
-| benefits/metro\_mobility\_wallet/views/enrollment.py                                     |       35 |        0 |        4 |        1 |     97% |   21-\>25 |
+| benefits/metro\_mobility\_wallet/views/enrollment.py                                     |       42 |        0 |        4 |        1 |     98% |   23-\>27 |
 | benefits/metro\_mobility\_wallet/views/errors.py                                         |        3 |        0 |        0 |        0 |    100% |           |
 | benefits/metro\_mobility\_wallet/views/index.py                                          |       10 |        0 |        0 |        0 |    100% |           |
 | benefits/oauth/\_\_init\_\_.py                                                           |        0 |        0 |        0 |        0 |    100% |           |
@@ -139,7 +144,7 @@
 | benefits/urls.py                                                                         |       51 |       11 |       10 |        4 |     72% |46-\>49, 49-\>88, 63, 66, 69, 72, 75-77, 89-91, 94-\>106, 100-102 |
 | benefits/views.py                                                                        |       33 |        0 |        0 |        0 |    100% |           |
 | benefits/wsgi.py                                                                         |        4 |        4 |        0 |        0 |      0% |     10-16 |
-| **TOTAL**                                                                                | **3996** |  **163** |  **624** |   **65** | **94%** |           |
+| **TOTAL**                                                                                | **4055** |  **163** |  **624** |   **65** | **94%** |           |
 
 
 ## Setup coverage badge
