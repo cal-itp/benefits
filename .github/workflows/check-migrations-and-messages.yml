@@ -8,8 +8,8 @@ on:
 
 jobs:
   check-migrations-and-messages:
-    # when our DevContainer starts running Debian 13 (AKA "trixie"), we can upgrade this to ubuntu-26.04 (AKA "resolute")
-    runs-on: ubuntu-24.04
+    # ubuntu-26.04 (AKA "resolute") corresponds with Debian 13 (AKA "trixie") from our own containers
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out code
         uses: actions/checkout@v7
