@@ -216,12 +216,12 @@ class SwitchioEnrollmentIndexView(mixins.CommonContextMixin, SwitchioIndexView):
         return super().get(request, *args, **kwargs)
 
 
-class InitEnrollmentIndexView(mixins.CommonContextMixin, InitRegisterView, FormView):
+class InitEnrollmentView(mixins.CommonContextMixin, InitRegisterView, FormView):
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     form_class = enrollment_forms.CardTokenizeSuccessForm
 
     route_enrollment_success = routes.IN_PERSON_ENROLLMENT_SUCCESS
-    route_tokenize_success = init_routes.IN_PERSON_ENROLLMENT_INIT_INDEX
+    route_tokenize_success = init_routes.IN_PERSON_ENROLLMENT_INIT
     route_system_error = routes.IN_PERSON_ENROLLMENT_SYSTEM_ERROR
 
     template_name = "in_person/enrollment/index_init.html"

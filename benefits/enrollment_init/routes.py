@@ -15,7 +15,7 @@ class Routes(BenefitsRoutes):
         return "init:register_card"
 
     @property
-    def IN_PERSON_ENROLLMENT_INIT_INDEX(self):
+    def IN_PERSON_ENROLLMENT_INIT(self):
         """In-person enrollment using INIT"""
         return "in_person:enrollment_init_index"
 

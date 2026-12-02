@@ -31,8 +31,8 @@ urlpatterns = [
     ),
     path(
         "enrollment/init",
-        admin.site.admin_view(views.InitEnrollmentIndexView.as_view()),
-        name=routes.name(init_routes.IN_PERSON_ENROLLMENT_INIT_INDEX),
+        admin.site.admin_view(views.InitEnrollmentView.as_view()),
+        name=routes.name(init_routes.IN_PERSON_ENROLLMENT_INIT),
     ),
     path(
         "enrollment/littlepay",

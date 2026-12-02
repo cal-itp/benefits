@@ -88,7 +88,7 @@ def test_InitConfig_enrollment_index_route(model_InitConfig):
 
 @pytest.mark.django_db
 def test_InitConfig_in_person_enrollment_index_route(model_InitConfig):
-    assert model_InitConfig.in_person_enrollment_index_route == routes.IN_PERSON_ENROLLMENT_INIT_INDEX
+    assert model_InitConfig.in_person_enrollment_index_route == routes.IN_PERSON_ENROLLMENT_INIT
 
 
 @pytest.mark.django_db
