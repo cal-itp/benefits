@@ -14,7 +14,7 @@ Most months we send a newsletter to share product updates, adoption metrics, and
 
     -   ### :material-email-newsletter: November 2026
 
-          *Subtitle TKTKTK*
+          *Upcoming enhancements to in-person enrollments*
 
           ---
 
