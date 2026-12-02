@@ -7,55 +7,8 @@
 {% endblock page-title %}
 
 {% block inner-content %}
-  {% include "core/includes/collect-js.html" %}
-  <h1 class="mb-4">{% translate "Enter card details" %}</h1>
-  <div class="my-4 p-3 cjs-error-banner" hidden>
-    <p class="fw-semibold">{% translate "There was a problem" %}</p>
-    <ul class="d-flex flex-column gap-2 mt-2">
-      <li data-field="ccnumber" hidden>
-        {% blocktranslate trimmed %}
-          Enter a <a href="#ccnumber">valid card number</a> from Visa, Discover, or Mastercard.
-        {% endblocktranslate %}
-      </li>
-      <li data-field="ccexp" hidden>
-        {% blocktranslate trimmed %}
-          Enter a <a href="#ccexp">expiration date</a>.
-        {% endblocktranslate %}
-      </li>
-    </ul>
-  </div>
-  <form id="form-cjs-tokenization" method="post">
-    {% csrf_token %}
-    <div class="cjs-wrapper mt-3">
-      <span>{% translate "Card number" %}</span>
-      <div class="cjs-stack">
-        <div class="placeholder cjs-placeholder cjs-ccnum-placeholder"></div>
-        <div class="cjs-input">
-          <div id="ccnumber"></div>
-          <div class="cjs-error d-flex d-none gap-1" data-field="ccnumber">
-            {% include "includes/card-validation-error-icon.html" %}
-            {% translate "Please enter a valid credit card number from Visa, Discover, or Mastercard." %}
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="cjs-wrapper mt-4">
-      <span>{% translate "Expiration date" %}</span>
-      <div class="cjs-stack">
-        <div class="placeholder cjs-placeholder cjs-ccexp-placeholder"></div>
-        <div class="cjs-input">
-          <div id="ccexp"></div>
-          <div class="cjs-error d-flex d-none gap-1" data-field="ccexp">
-            {% include "includes/card-validation-error-icon.html" %}
-            {% translate "Please enter an expiration date in a MM/YY format." %}
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{% translate "Register your card" %}</button>
-    {% translate "Registering your card for reduced fares" as registering %}
-    {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
-  </form>
+  {% include "core/includes/collect-js-scripts.html" %}
+  {% include "core/includes/collect-js-form.html" %}
 
   {% for f in forms %}
     {% if f.id == form_success %}
