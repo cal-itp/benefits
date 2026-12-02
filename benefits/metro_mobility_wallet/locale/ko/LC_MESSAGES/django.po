@@ -152,6 +152,23 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+msgid "Thank you for applying"
+msgstr ""
+
+msgid "We got your application, and you’re all set."
+msgstr ""
+
+msgid ""
+"We’ll email you if you are randomly selected to get a Mobility Wallet. "
+"Notifications will start in the spring of 2027."
+msgstr ""
+
+msgid "Sign out of"
+msgstr ""
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+
 msgid "Review terms"
 msgstr ""
 

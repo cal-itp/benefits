@@ -11,10 +11,8 @@
 {% endblock headline %}
 
 {% block inner-content %}
-  {% blocktrans %}
-    <p class="mt-4">We got your application, and you’re all set.</p>
-    <p>We’ll email you if you are randomly selected to get a Mobility Wallet. Notifications will start in the spring of 2027.</p>
-  {% endblocktrans %}
+  <p class="mt-4">{% translate "We got your application, and you’re all set." %}</p>
+  <p>{% translate "We’ll email you if you are randomly selected to get a Mobility Wallet. Notifications will start in the spring of 2027." %}</p>
 {% endblock inner-content %}
 
 {% block call-to-action-button %}
