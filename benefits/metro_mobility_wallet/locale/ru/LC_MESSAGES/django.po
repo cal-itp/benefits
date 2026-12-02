@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-02 20:39+0000\n"
+"POT-Creation-Date: 2026-12-02 21:05+0000\n"
 "Language: Russian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -143,16 +143,19 @@ msgid "Translate"
 msgstr ""
 
 msgid "Apply with CalFresh"
-msgstr ""
+msgstr "Подать заявку через CalFresh"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr ""
+"Вы можете подать заявку на получение Mobility Wallet, если получаете пособие "
+"CalFresh"
 
 msgid "Let’s confirm your eligibility and fill out your application."
 msgstr ""
+"Давайте проверим, соответствуете ли вы требованиям, и заполним вашу заявку."
 
 msgid "Apply"
-msgstr ""
+msgstr "Подать заявку"
 
 msgid "Thank you for applying"
 msgstr "Спасибо за подачу заявки"

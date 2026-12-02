@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-02 20:39+0000\n"
+"POT-Creation-Date: 2026-12-02 21:05+0000\n"
 "Language: Korean\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -141,16 +141,16 @@ msgid "Translate"
 msgstr ""
 
 msgid "Apply with CalFresh"
-msgstr ""
+msgstr "CalFresh로 신청하기"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
-msgstr ""
+msgstr "CalFresh 혜택을 받고 계시면 모빌리티 월렛을 신청하실 수 있습니다"
 
 msgid "Let’s confirm your eligibility and fill out your application."
-msgstr ""
+msgstr "신청 자격을 확인하고 신청서를 작성해 주세요."
 
 msgid "Apply"
-msgstr ""
+msgstr "신청하기"
 
 msgid "Thank you for applying"
 msgstr "신청해 주셔서 감사합니다"
