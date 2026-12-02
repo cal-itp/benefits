@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-02 04:03+0000\n"
+"POT-Creation-Date: 2026-12-02 21:47+0000\n"
 "Language: Armenian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -176,7 +176,7 @@ msgstr ""
 "դուրս գալ համակարգից։"
 
 msgid "Review terms"
-msgstr ""
+msgstr "Վերանայել պայմանները"
 
 msgid "Review and accept program terms"
 msgstr "Վերանայել և ընդունել ծրագրի պայմանները"
