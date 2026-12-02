@@ -96,7 +96,7 @@ class TestApplyView:
         context_data = view.get_context_data()
         cta_button = context_data["call_to_action_button"]
 
-        assert cta_button.text == "Apply with"
+        assert cta_button.text == "Get started with"
         assert cta_button.fallback_text == "Login.gov"
         assert cta_button.route == "metro_mobility_wallet:cdt:login"
         assert cta_button.extra_classes == "login"
