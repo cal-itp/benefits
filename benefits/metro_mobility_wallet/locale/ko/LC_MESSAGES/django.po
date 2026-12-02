@@ -153,21 +153,23 @@ msgid "Apply"
 msgstr ""
 
 msgid "Thank you for applying"
-msgstr ""
+msgstr "신청해 주셔서 감사합니다"
 
 msgid "We got your application, and you’re all set."
-msgstr ""
+msgstr "신청서가 정상적으로 접수되어 신청이 완료되었습니다."
 
 msgid ""
 "We’ll email you if you are randomly selected to get a Mobility Wallet. "
 "Notifications will start in the spring of 2027."
 msgstr ""
+"무작위 추첨을 통해 모빌리티 월렛 지원 대상자로 선정되시면 이메일로 안내해 드"
+"립니다. 선정 안내는 2027년 봄부터 시작될 예정입니다."
 
 msgid "Sign out of"
-msgstr ""
+msgstr "로그아웃:"
 
 msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr ""
+msgstr "공용 컴퓨터나 공유 컴퓨터를 사용 중이라면 반드시 로그아웃하세요."
 
 msgid "Review terms"
 msgstr ""

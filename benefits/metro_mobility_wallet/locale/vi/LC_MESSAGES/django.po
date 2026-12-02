@@ -153,21 +153,25 @@ msgid "Apply"
 msgstr ""
 
 msgid "Thank you for applying"
-msgstr ""
+msgstr "Cảm ơn bạn đã đăng ký"
 
 msgid "We got your application, and you’re all set."
-msgstr ""
+msgstr "Chúng tôi đã nhận được đơn đăng ký của bạn và mọi thứ đã hoàn tất."
 
 msgid ""
 "We’ll email you if you are randomly selected to get a Mobility Wallet. "
 "Notifications will start in the spring of 2027."
 msgstr ""
+"Chúng tôi sẽ gửi email cho bạn nếu bạn được chọn ngẫu nhiên để nhận Mobility "
+"Wallet. Thông báo sẽ bắt đầu được gửi vào mùa xuân năm 2027."
 
 msgid "Sign out of"
-msgstr ""
+msgstr "Đăng xuất khỏi"
 
 msgid "If you are on a public or shared computer, don’t forget to sign out."
 msgstr ""
+"Nếu bạn đang dùng máy tính công cộng hoặc máy tính dùng chung, đừng quên "
+"đăng xuất."
 
 msgid "Review terms"
 msgstr ""

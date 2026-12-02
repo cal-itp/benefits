@@ -153,21 +153,24 @@ msgid "Apply"
 msgstr ""
 
 msgid "Thank you for applying"
-msgstr ""
+msgstr "ขอบคุณที่สมัครใช้งาน"
 
 msgid "We got your application, and you’re all set."
-msgstr ""
+msgstr "เราได้รับใบสมัครของคุณแล้ว ทุกอย่างเรียบร้อยดี"
 
 msgid ""
 "We’ll email you if you are randomly selected to get a Mobility Wallet. "
 "Notifications will start in the spring of 2027."
 msgstr ""
+"เราจะส่งอีเมลแจ้งให้ทราบหากคุณได้รับการสุ่มเลือกให้ได้รับ Mobility Wallet "
+"โดยจะเริ่มการแจ้งเตือนในช่วงฤดูใบไม้ผลิปี 2027"
 
 msgid "Sign out of"
-msgstr ""
+msgstr "ลงชื่อออกจากระบบของ"
 
 msgid "If you are on a public or shared computer, don’t forget to sign out."
 msgstr ""
+"หากคุณกำลังใช้งานคอมพิวเตอร์สาธารณะหรือคอมพิวเตอร์ที่ใช้ร่วมกับผู้อื่น อย่าลืมลงชื่อออกจากระบบ"
 
 msgid "Review terms"
 msgstr ""

@@ -154,21 +154,25 @@ msgid "Apply"
 msgstr ""
 
 msgid "Thank you for applying"
-msgstr ""
+msgstr "Gracias por hacer su solicitud"
 
 msgid "We got your application, and you’re all set."
-msgstr ""
+msgstr "Recibimos su solicitud. Ya está todo listo."
 
 msgid ""
 "We’ll email you if you are randomly selected to get a Mobility Wallet. "
 "Notifications will start in the spring of 2027."
 msgstr ""
+"Le enviaremos un correo electrónico si le seleccionan aleatoriamente para "
+"obtener una Mobility Wallet. Las notificaciones comenzarán en la primavera "
+"de 2027."
 
 msgid "Sign out of"
-msgstr ""
+msgstr "Cerrar sesión de"
 
 msgid "If you are on a public or shared computer, don’t forget to sign out."
 msgstr ""
+"Si está en una computadora pública o compartida, no olvide cerrar sesión."
 
 msgid "Review terms"
 msgstr ""

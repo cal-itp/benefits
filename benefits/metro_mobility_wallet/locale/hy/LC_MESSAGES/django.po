@@ -153,21 +153,26 @@ msgid "Apply"
 msgstr ""
 
 msgid "Thank you for applying"
-msgstr ""
+msgstr "Շնորհակալություն դիմելու համար"
 
 msgid "We got your application, and you’re all set."
-msgstr ""
+msgstr "Ձեր դիմումը ստացված է, և ամեն ինչ կարգին է։"
 
 msgid ""
 "We’ll email you if you are randomly selected to get a Mobility Wallet. "
 "Notifications will start in the spring of 2027."
 msgstr ""
+"Մենք ձեզ էլ․նամակով կտեղեկացնենք, եթե պատահական ընտրության շնորհիվ ընտրվեք "
+"Mobility Wallet ծրագրին մասնակցելու համար։ Ծանուցումները կուղարկվեն 2027 "
+"թվականի գարնանից սկսած:"
 
 msgid "Sign out of"
-msgstr ""
+msgstr "Դուրս գալ"
 
 msgid "If you are on a public or shared computer, don’t forget to sign out."
 msgstr ""
+"Եթե օգտվում եք հանրային կամ ընդհանուր օգտագործման համակարգչից, չմոռանաք "
+"դուրս գալ համակարգից։"
 
 msgid "Review terms"
 msgstr ""
