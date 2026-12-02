@@ -82,7 +82,7 @@
 
       // Add invalid listeners to fields
       emailErrorSummaryListItem = '<li>{{ email_summary_msg|escapejs }}</li>';
-      emailErrorInline = '<ul class="errorlist" id="id_email_error"><li>Please enter a valid email address. Example: name@example.com.</li></ul>';
+      emailErrorInline = '<ul class="errorlist" id="id_email_error"><li>{{ form.email_message|escapejs }}</li></ul>';
       emailInput.addEventListener("invalid", function () {
         event.preventDefault();
 
@@ -100,7 +100,7 @@
         }
       });
       phoneErrorSummaryListItem = '<li>{{ phone_summary_msg|escapejs }}</li>';
-      phoneErrorInline = '<ul class="errorlist" id="id_phone_error"><li>Please enter a valid U.S. phone number with 10 digits.</li></ul>';
+      phoneErrorInline = '<ul class="errorlist" id="id_phone_error"><li>{{ form.phone_message|escapejs }}</li></ul>';
       phoneInput.addEventListener("invalid", function () {
         event.preventDefault();
 
