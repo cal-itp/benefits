@@ -1,1 +1,24 @@
-Success
+{% extends "metro_mobility_wallet/base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  {% translate "Thank you for applying" %}
+{% endblock page-title %}
+
+{% block headline %}
+  {% include "core/includes/icon.html" with name="success" %}
+  <h1 class="pt-0">{% translate "Thank you for applying" %}</h1>
+{% endblock headline %}
+
+{% block inner-content %}
+  <p class="mt-4">{% translate "We got your application, and you’re all set." %}</p>
+  <p>{% translate "We’ll email you if you are randomly selected to get a Mobility Wallet. Notifications will start in the spring of 2027." %}</p>
+{% endblock inner-content %}
+
+{% block call-to-action-button %}
+  {% translate "Sign out of" as button_text %}
+  <a href="{% url routes.OAUTH_LOGOUT %}" class="btn btn-lg btn-outline-dark login">
+    {{ button_text }} <span class="fallback-text color-logo">Login.gov</span>
+  </a>
+  <p class="sign-out-reminder">{% translate "If you are on a public or shared computer, don’t forget to sign out." %}</p>
+{% endblock call-to-action-button %}

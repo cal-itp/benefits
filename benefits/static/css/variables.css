@@ -16,7 +16,7 @@
   --bs-body-font-family: var(--bs-font-sans-serif);
   --bs-body-line-height: 1.5; /* Displayed as 150% on Figma */
   --heading-line-height: 1.25; /* Displayed as 125% on Figma */
-  --form-field-text-line-height: 1.25; /*Displayed as 125% on Figma */
+  --form-field-text-line-height: 1.25; /* Displayed as 125% on Figma */
   --h4-line-height: 1.2; /* Displayed as 120% on Figma */
   --dark-color: #212121;
   --hover-color: #044869;
@@ -48,6 +48,9 @@
   --focus-outline-offset: calc(2rem / 16);
   --focus-outline-width: calc(2rem / 16);
   --grid-spacer: calc(1rem / 2); /* 8px */
+  --body-vertical-padding: calc(var(--grid-spacer) * 5); /* Named in Figma as "body-to-footer padding", but also applies to header. */
+  --btn-vertical-margin: calc(var(--grid-spacer) * 5); /* Named in Figma as "main button padding" */
+  --icon-bottom-margin: calc(var(--grid-spacer) * 3);
 
   /* until we start importing DSDL in benefits  */
   --dsdl-black: var(--dsdl-slate-100);
@@ -57,4 +60,12 @@
   --dsdl-red-10: #fef5f5;
   --dsdl-red-60: #de0e10;
   --dsdl-slate-100: #121416;
+}
+
+@media (min-width: 992px) {
+  :root {
+    --body-vertical-padding: calc(var(--grid-spacer) * 10);
+    --btn-vertical-margin: calc(var(--grid-spacer) * 6);
+    --icon-bottom-margin: calc(var(--grid-spacer) * 4);
+  }
 }

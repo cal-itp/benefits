@@ -154,6 +154,28 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+msgid "Thank you for applying"
+msgstr "Спасибо за подачу заявки"
+
+msgid "We got your application, and you’re all set."
+msgstr "Мы получили вашу заявку, и всё готово."
+
+msgid ""
+"We’ll email you if you are randomly selected to get a Mobility Wallet. "
+"Notifications will start in the spring of 2027."
+msgstr ""
+"Мы отправим вам электронное письмо, если вы будете случайным образом выбраны "
+"для получения Mobility Wallet. Рассылка уведомлений начнется весной 2027 "
+"года."
+
+msgid "Sign out of"
+msgstr "Выйти из"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+"Если вы используете публичный или общий компьютер, не забудьте выйти из "
+"системы."
+
 msgid "Review terms"
 msgstr ""
 

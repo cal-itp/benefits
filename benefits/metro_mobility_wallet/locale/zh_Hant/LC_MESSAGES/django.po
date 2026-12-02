@@ -152,6 +152,25 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+msgid "Thank you for applying"
+msgstr "感謝您的申請"
+
+msgid "We got your application, and you’re all set."
+msgstr "我們已收到您的申請，一切已就緒。"
+
+msgid ""
+"We’ll email you if you are randomly selected to get a Mobility Wallet. "
+"Notifications will start in the spring of 2027."
+msgstr ""
+"如果您隨機獲選為 Mobility Wallet 的參與對象，我們會以電子郵件通知您。通知將"
+"於 2027 年春季開始傳送。"
+
+msgid "Sign out of"
+msgstr "登出"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr "若您使用公用或共用電腦，別忘了登出。"
+
 msgid "Review terms"
 msgstr ""
 

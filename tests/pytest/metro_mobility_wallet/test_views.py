@@ -6,6 +6,7 @@ from django.urls import reverse
 import benefits.metro_mobility_wallet.views as views
 from benefits.core.models.enrollment import EnrollmentFlow, SystemName
 from benefits.metro_mobility_wallet.session import Session
+from benefits.routes import routes
 
 
 @pytest.fixture
@@ -225,5 +226,22 @@ class TestSuccessView:
         v.setup(app_request)
         return v
 
-    def test_template_name(self, view):
-        assert view.template_name == "metro_mobility_wallet/success.html"
+    def test_get_logged_in(self, view, app_request, mocker):
+        mock_session = mocker.patch("benefits.metro_mobility_wallet.views.enrollment.session")
+        mock_session.logged_in.return_value = True
+
+        response = view.get(app_request)
+
+        assert response.status_code == 200
+        assert response.template_name == ["metro_mobility_wallet/success.html"]
+        assert {"origin": reverse(routes.LOGGED_OUT)} in mock_session.update.call_args
+
+    def test_get_not_logged_in(self, view, app_request, mocker):
+        mock_session = mocker.patch("benefits.metro_mobility_wallet.views.enrollment.session")
+        mock_session.logged_in.return_value = False
+
+        response = view.get(app_request)
+
+        assert response.status_code == 200
+        assert response.template_name == ["metro_mobility_wallet/success.html"]
+        assert {"origin": reverse("metro_mobility_wallet:success")} in mock_session.update.call_args

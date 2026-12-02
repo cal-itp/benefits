@@ -1,3 +1,26 @@
+.container,
+.row {
+  --bs-gutter-x: calc(var(--grid-spacer) * 4);
+}
+
+main {
+  padding: var(--body-vertical-padding) 0;
+}
+
+.my-cta {
+  margin-top: var(--btn-vertical-margin);
+  margin-bottom: var(--btn-vertical-margin);
+}
+
+footer {
+  margin-top: 0;
+}
+
+.icon {
+  display: block;
+  margin: 0 auto var(--icon-bottom-margin);
+}
+
 /* Mobile */
 .metro-branding img {
   width: 59px;
@@ -6,10 +29,6 @@
 .metro-branding span {
   border-left: none;
   font-size: var(--font-size-16px);
-}
-
-.pt-cta {
-  padding-top: 40px;
 }
 
 /* Language dropdown containment and positioning */
@@ -37,10 +56,6 @@
     border-left: 1px solid #ffffff;
     font-size: var(--font-size-20px);
     line-height: 1.25;
-  }
-
-  .pt-cta {
-    padding-top: 48px;
   }
 
   /* Language dropdown containment and positioning */
