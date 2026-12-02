@@ -12,6 +12,16 @@ Most months we send a newsletter to share product updates, adoption metrics, and
 
     ## 2026 {.sr-only .insertion-point}
 
+    -   ### :material-email-newsletter: November 2026
+
+          *Upcoming enhancements to in-person enrollments*
+
+          ---
+
+          Three key enhancements to in-person enrollments will be available in early 2027. Agency staff will be able to verify eligibility and enroll U.S. Veterans with physical documentation. A new step in the current agency card in-person enrollment flow will let agency staff set an expiration date for tap-to-pay transit benefits that matches a rider's agency card. In-person enrollment will add support for Disabled U.S. Veterans, expanding the product's coverage for people with disabilities.
+
+        [Read full newsletter →](2026-11/)
+
     -   ### :material-email-newsletter: October 2026
 
           *Healthy growth in enrollments*
