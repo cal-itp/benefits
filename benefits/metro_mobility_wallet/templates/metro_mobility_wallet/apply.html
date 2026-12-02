@@ -3,22 +3,22 @@
 {% load static %}
 
 {% block page-title %}
-  {% translate "Applying with Login.gov" %}
+  {% translate "How to apply" %}
 {% endblock page-title %}
 
 {% block headline %}
-  {% translate "Applying with Login.gov" as headline_text %}
+  {% translate "How to apply" as headline_text %}
   {% include "core/includes/badged-headline.html" with headline=headline_text %}
 {% endblock headline %}
 
 {% block inner-content %}
-  <p class="pt-3">{% translate "We’ll use your Login.gov account to complete the following tasks:" %}</p>
+  <p class="pt-3">{% translate "We’ll use your Login.gov account and AccessCA to complete the following tasks:" %}</p>
   <ul class="pb-3">
     <li>{% translate "Verify your identity." %}</li>
     <li>{% translate "Get the details we need to check your CalFresh status." %}</li>
     <li>{% translate "Fill out your application." %}</li>
   </ul>
-  <details class="accordion">
+  <details class="accordion mb-4">
     <summary class="p-3 d-flex align-items-center justify-content-between">
       {% translate "Don’t have a Login.gov account?" %}
     </summary>
@@ -48,22 +48,33 @@
       <button type="button" class="accordion-close-btn">{% translate "Close" %}</button>
     </div>
   </details>
+  <details class="accordion">
+    <summary class="p-3 d-flex align-items-center justify-content-between">{% translate "About AccessCA" %}</summary>
+    <div class="accordion-item-body px-3 py-4">
+      <img src="{% static 'img/access-ca.svg' %}" alt="" class="d-block mb-4" height="33">
+      <p>{% translate "AccessCA is California’s digital identity program. (It was previously called the California Identity Gateway.)" %}</p>
+      <p class="my-4">{% translate "It lets you sign in to services and verify your identity privately and securely. The platform uses your personal information to check if you are eligible without retaining data." %}</p>
+      <button type="button" class="accordion-close-btn">{% translate "Close" %}</button>
+    </div>
+  </details>
 
   <script nonce="{{ request.csp_nonce }}">
   ready(function() {
-    const closeButton = document.querySelector(".accordion-close-btn");
-    const accordion = document.querySelector(".accordion");
-    const summary = document.querySelector(".accordion summary");
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach((accordion) => {
+      const closeButton = accordion.querySelector(".accordion-close-btn");
+      const summary = accordion.querySelector("summary");
 
-    if (closeButton && accordion) {
-      closeButton.addEventListener("click", function() {
-        accordion.open = false;
+      if (closeButton) {
+        closeButton.addEventListener("click", function() {
+          accordion.open = false;
 
-        if (summary) {
-          summary.focus();
-        }
-      });
-    }
+          if (summary) {
+            summary.focus();
+          }
+        });
+      }
+    });
   });
   </script>
 {% endblock inner-content %}

@@ -28,7 +28,7 @@ class ApplyView(TermsAcceptanceRequiredMixin, TemplateView):
 
         apply_context = {
             "call_to_action_button": CTAButton(
-                text=_("Apply with"),
+                text=_("Get started with"),
                 fallback_text="Login.gov",
                 route="metro_mobility_wallet:cdt:login",
                 extra_classes="login",
