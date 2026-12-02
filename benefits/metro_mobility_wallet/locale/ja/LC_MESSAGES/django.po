@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 16:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:31+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,19 +14,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Submit"
-msgstr ""
+msgstr "送信"
 
 msgid "Please wait…"
 msgstr ""
 
 msgid "Please make sure your email and phone number are correct."
-msgstr ""
+msgstr "メールアドレスと電話番号が正しいことを確認してください。"
 
 msgid "Please enter a valid email address. Example: name@example.com."
-msgstr ""
+msgstr "有効なメールアドレスを入力してください。例：name@example.com."
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
-msgstr ""
+msgstr "10 桁の有効な米国電話番号を入力してください。"
 
 msgid "How to apply"
 msgstr "Login.gov で申請しています"
@@ -131,21 +131,21 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr ""
+msgstr "資格要件の確認"
 
 msgid "You are eligible to apply!"
-msgstr ""
+msgstr "申請の資格を満たしています！"
 
 msgid "There was a problem"
 msgstr "問題が発生しました"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
-msgstr ""
+msgstr "有効な<a href=\"#%(field_id)s\">メールアドレス</a>を入力してください。"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
-msgstr ""
+msgstr "有効な<a href=\"#%(field_id)s\">電話番号</a>を入力してください。"
 
 msgid "Translate"
 msgstr ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 16:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:31+0000\n"
 "Language: Thai\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,19 +14,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Submit"
-msgstr ""
+msgstr "ส่ง"
 
 msgid "Please wait…"
 msgstr ""
 
 msgid "Please make sure your email and phone number are correct."
-msgstr ""
+msgstr "โปรดตรวจสอบให้แน่ใจว่าอีเมลและหมายเลขโทรศัพท์ของคุณถูกต้อง"
 
 msgid "Please enter a valid email address. Example: name@example.com."
-msgstr ""
+msgstr "โปรดระบุที่อยู่อีเมลที่ถูกต้อง ตัวอย่างเช่น name@example.com"
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
-msgstr ""
+msgstr "โปรดระบุหมายเลขโทรศัพท์ในสหรัฐอเมริกาที่ถูกต้อง โดยต้องมี 10 หลัก"
 
 msgid "How to apply"
 msgstr "การสมัครโดยใช้ Login.gov"
@@ -129,21 +129,21 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr ""
+msgstr "การยืนยันสิทธิ์"
 
 msgid "You are eligible to apply!"
-msgstr ""
+msgstr "คุณมีสิทธิ์สมัคร!"
 
 msgid "There was a problem"
 msgstr "มีปัญหาเกิดขึ้น"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
-msgstr ""
+msgstr "ระบุ<a href=\"#%(field_id)s\">อีเมล</a>ที่ถูกต้อง"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
-msgstr ""
+msgstr "ระบุ<a href=\"#%(field_id)s\">หมายเลขโทรศัพท์</a>ที่ถูกต้อง"
 
 msgid "Translate"
 msgstr ""

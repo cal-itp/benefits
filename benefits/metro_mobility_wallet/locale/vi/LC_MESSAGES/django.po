@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 16:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:31+0000\n"
 "Language: Vietnamese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,19 +14,19 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Submit"
-msgstr ""
+msgstr "Nộp đơn đăng ký"
 
 msgid "Please wait…"
 msgstr ""
 
 msgid "Please make sure your email and phone number are correct."
-msgstr ""
+msgstr "Vui lòng đảm bảo email và số điện thoại của bạn chính xác."
 
 msgid "Please enter a valid email address. Example: name@example.com."
-msgstr ""
+msgstr "Vui lòng nhập địa chỉ email hợp lệ. Ví dụ: name@example.com."
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
-msgstr ""
+msgstr "Vui lòng nhập số điện thoại hợp lệ của Hoa Kỳ với 10 chữ số."
 
 msgid "How to apply"
 msgstr "Đăng ký bằng Login.gov"
@@ -131,21 +131,21 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr ""
+msgstr "Xác nhận đủ điều kiện"
 
 msgid "You are eligible to apply!"
-msgstr ""
+msgstr "Bạn đủ điều kiện để nộp đơn đăng ký!"
 
 msgid "There was a problem"
 msgstr "Đã xảy ra sự cố"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
-msgstr ""
+msgstr "Nhập <a href=\"#%(field_id)s\">email</a> hợp lệ."
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
-msgstr ""
+msgstr "Nhập <a href=\"#%(field_id)s\">số điện thoại</a> hợp lệ."
 
 msgid "Translate"
 msgstr ""

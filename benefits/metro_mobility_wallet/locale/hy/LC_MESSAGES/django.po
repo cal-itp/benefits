@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 16:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:31+0000\n"
 "Language: Armenian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,19 +14,20 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Submit"
-msgstr ""
+msgstr "Ներկայացնել"
 
 msgid "Please wait…"
 msgstr ""
 
 msgid "Please make sure your email and phone number are correct."
-msgstr ""
+msgstr "Խնդրում ենք համոզվել, որ ձեր էլ․փոստը և հեռախոսահամարը ճիշտ են:"
 
 msgid "Please enter a valid email address. Example: name@example.com."
 msgstr ""
+"Խնդրում ենք մուտքագրել գործող էլեկտրոնային հասցե: Օրինակ, name@example.com։"
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
-msgstr ""
+msgstr "Խնդրում ենք մուտքագրել 10-նիշանոց ԱՄՆ վավեր հեռախոսահամար:"
 
 msgid "How to apply"
 msgstr "Դիմել Login.gov-ով"
@@ -134,21 +135,21 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr ""
+msgstr "Համապատասխանության հաստատում"
 
 msgid "You are eligible to apply!"
-msgstr ""
+msgstr "Դուք իրավասո՜ւ եք այս ծրագրին մասնակցելու համար"
 
 msgid "There was a problem"
 msgstr "Խնդիր կար"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
-msgstr ""
+msgstr "Մուտքագրեք վավեր <a href=\"#%(field_id)s\">էլ.հասցե</a>։"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
-msgstr ""
+msgstr "Մուտքագրեք վավեր <a href=\"#%(field_id)s\">հեռախոսահամար</a>:"
 
 msgid "Translate"
 msgstr ""
