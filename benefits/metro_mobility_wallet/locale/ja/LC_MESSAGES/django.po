@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-02 21:05+0000\n"
+"POT-Creation-Date: 2026-12-02 04:03+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -127,7 +127,7 @@ msgid "You are eligible to apply!"
 msgstr ""
 
 msgid "There was a problem"
-msgstr ""
+msgstr "問題が発生しました"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
@@ -177,23 +177,25 @@ msgid "Review terms"
 msgstr ""
 
 msgid "Review and accept program terms"
-msgstr ""
+msgstr "プログラム利用規約を確認し、同意します"
 
 #, python-format
 msgid "Add your <a href=\"#%(field_id)s\">signature</a>"
-msgstr ""
+msgstr "<a href=\"#%(field_id)s\">署名</a>を追加してください"
 
 msgid "Signature"
-msgstr ""
+msgstr "署名"
 
 #, python-format
 msgid ""
 "I have read and agree to the <a href=\"%(url_terms)s\">Mobility Wallet "
 "Program Terms.</a>"
 msgstr ""
+"<a href=\"%(url_terms)s\">モビリティ ウォレット プログラムの利用規約</a>を読"
+"み、同意しました。"
 
 msgid "Next"
-msgstr ""
+msgstr "次へ"
 
 msgid "Get started with"
 msgstr ""
