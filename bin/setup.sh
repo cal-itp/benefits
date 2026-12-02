@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -ex
 
- # Ensure databases, users, migrations, and superuser are set up
+# Ensure databases, users, migrations, and superuser are set up
 should_reset=${REMOTE_CONTAINERS:-false}
 if [[ $should_reset == "true" ]]; then
     # running in a devcontainer, reset the DB
@@ -9,6 +9,9 @@ if [[ $should_reset == "true" ]]; then
 else
     python manage.py ensure_db
 fi
+
+# Generate language *.mo files for use by Django
+python manage.py compilemessages
 
 valid_fixtures=$(echo "$DJANGO_DB_FIXTURES" | grep -e fixtures\.json$ || test $? = 1)
 

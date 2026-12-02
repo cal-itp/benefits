@@ -8,6 +8,9 @@
     "djlint.enableLinting": true,
     "djlint.profile": "django"
   },
+  "editor.rulers": [
+    127
+  ],
   "files.associations": {
     ".pages": "yaml"
   },
@@ -21,9 +24,11 @@
     "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
   },
   "python.languageServer": "Pylance",
+  "python.terminal.useEnvFile": true,
   "python.testing.pytestArgs": ["tests/pytest"],
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
+  "python-envs.defaultEnvManager": "ms-python.python:system",
   "[terraform]": {
     "editor.defaultFormatter": "hashicorp.terraform",
     "editor.formatOnSave": true
