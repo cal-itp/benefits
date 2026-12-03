@@ -1,0 +1,30 @@
+{% extends "error-base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  {% translate "Access denied" %}
+{% endblock page-title %}
+
+{% block icon %}
+  {% include "core/includes/icon.html" with name="idcardquestion" %}
+{% endblock icon %}
+
+{% block headline-text %}
+  {% translate "We couldn’t confirm your identity" %}
+{% endblock headline-text %}
+
+{% block paragraphs %}
+  <p>{% translate "We couldn't complete your identity check on Login.gov. We need to do so to verify your eligibility." %}</p>
+  <p>{% translate "This could be for a variety of issues, such as incorrect information or technical difficulties." %}</p>
+  <p>
+    {% translate "If you need help with Login.gov, please review their" %}
+    <a href="https://www.login.gov/help/verify-your-identity/overview/">{% translate "”Verify my identity” help guide" %}</a> {% translate "or" %}
+    <a href="https://login.gov/contact/">{% translate "contact them" %}</a> {% translate "directly" %}.
+  </p>
+{% endblock paragraphs %}
+
+{% block call-to-action-button %}
+  <a href="{% url routes.OAUTH_LOGIN %}" class="btn btn-lg btn-primary p-2">{% translate "Try again" %}</a>
+  {% translate "See other ways to enroll" as other_text %}
+  <a href="{% url routes.ELIGIBILITY_INDEX %}" class="btn btn-lg btn-outline-light">{{ other_text }}</a>
+{% endblock call-to-action-button %}
