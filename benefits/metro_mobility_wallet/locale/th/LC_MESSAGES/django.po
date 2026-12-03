@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 02:58+0000\n"
+"POT-Creation-Date: 2026-12-03 19:52+0000\n"
 "Language: Thai\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -135,7 +135,7 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr "การยืนยันสิทธิ์"
+msgstr "การยืนยันคุณสมบัติ"
 
 msgid "You are eligible to apply!"
 msgstr "คุณมีสิทธิ์สมัคร!"
