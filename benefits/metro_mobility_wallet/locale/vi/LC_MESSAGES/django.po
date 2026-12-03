@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-02 21:05+0000\n"
+"POT-Creation-Date: 2026-12-02 21:47+0000\n"
 "Language: Vietnamese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -127,7 +127,7 @@ msgid "You are eligible to apply!"
 msgstr ""
 
 msgid "There was a problem"
-msgstr ""
+msgstr "Đã xảy ra sự cố"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
@@ -174,26 +174,28 @@ msgstr ""
 "đăng xuất."
 
 msgid "Review terms"
-msgstr ""
+msgstr "Xem xét điều khoản"
 
 msgid "Review and accept program terms"
-msgstr ""
+msgstr "Xem xét và chấp nhận các điều khoản chương trình"
 
 #, python-format
 msgid "Add your <a href=\"#%(field_id)s\">signature</a>"
-msgstr ""
+msgstr "Thêm <a href=\"#%(field_id)s\">chữ ký</a> của bạn"
 
 msgid "Signature"
-msgstr ""
+msgstr "Chữ ký"
 
 #, python-format
 msgid ""
 "I have read and agree to the <a href=\"%(url_terms)s\">Mobility Wallet "
 "Program Terms.</a>"
 msgstr ""
+"Tôi đã đọc và đồng ý với các Điều khoản của Chương trình <a "
+"href=\"%(url_terms)s\">Mobility Wallet.</a>"
 
 msgid "Next"
-msgstr ""
+msgstr "Tiếp theo"
 
 msgid "Get started with"
 msgstr ""
