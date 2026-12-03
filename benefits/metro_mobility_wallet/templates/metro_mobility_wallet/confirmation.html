@@ -165,9 +165,6 @@
     });
   </script>
 
-  {% if request.recaptcha %}
-    {% include "core/includes/recaptcha.html" %}
-  {% endif %}
 {% endblock inner-content %}
 
 {# Override with empty block to prevent rendering empty divs #}
