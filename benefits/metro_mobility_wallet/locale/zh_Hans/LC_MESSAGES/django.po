@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 02:58+0000\n"
+"POT-Creation-Date: 2026-12-03 17:30+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -112,6 +112,9 @@ msgid ""
 msgstr ""
 "它让您可以私密且安全地登录服务并验证身份。该平台利用您的个人信息来检查您是否"
 "符合资格，且不保留数据。"
+
+msgid "See other ways to apply"
+msgstr "查看其他申请方式"
 
 msgid ""
 "The Mobility Wallet pilot program encourages transportation equity by "

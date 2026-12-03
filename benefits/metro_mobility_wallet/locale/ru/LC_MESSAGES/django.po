@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 02:58+0000\n"
+"POT-Creation-Date: 2026-12-03 17:30+0000\n"
 "Language: Russian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -125,6 +125,9 @@ msgstr ""
 "Она обеспечивает вход в сервисы, конфиденциальное и безопасное подтверждение "
 "личности. Платформа использует ваши персональные данные для подтверждения "
 "соответствия требованиям и не сохраняет данные."
+
+msgid "See other ways to apply"
+msgstr "Изучите другие способы подачи заявки"
 
 msgid ""
 "The Mobility Wallet pilot program encourages transportation equity by "
