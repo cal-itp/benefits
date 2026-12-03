@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 02:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:58+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,6 +27,12 @@ msgstr "请输入有效的电子邮箱地址。示例：name@example.com。"
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
 msgstr "请输入有效的美国电话号码，包含 10 位数字。"
+
+msgid "Email"
+msgstr "电子邮箱"
+
+msgid "Phone number"
+msgstr "电话号码"
 
 msgid "How to apply"
 msgstr "通过 Login.gov 申请"

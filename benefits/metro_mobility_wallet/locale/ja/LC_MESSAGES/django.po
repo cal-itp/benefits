@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 02:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:58+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,6 +27,12 @@ msgstr "有効なメールアドレスを入力してください。例：name@e
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
 msgstr "10 桁の有効な米国電話番号を入力してください。"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "Phone number"
+msgstr "電話番号"
 
 msgid "How to apply"
 msgstr "Login.gov で申請しています"
