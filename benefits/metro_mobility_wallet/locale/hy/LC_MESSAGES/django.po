@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 15:38+0000\n"
+"POT-Creation-Date: 2026-12-03 16:31+0000\n"
 "Language: Armenian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -29,81 +29,94 @@ msgid "Please enter a valid U.S. phone number with 10 digits."
 msgstr ""
 
 msgid "How to apply"
-msgstr ""
+msgstr "Դիմել Login.gov-ով"
 
 msgid ""
 "We’ll use your Login.gov account and AccessCA to complete the following "
 "tasks:"
 msgstr ""
+"Մենք կօգտագործենք ձեր Login.gov օգտահաշիվը և AccessCA-ը՝ հետևյալ "
+"գործողությունները կատարելու համար."
 
 msgid "Verify your identity."
-msgstr ""
+msgstr "Հաստատեք ձեր ինքնությունը."
 
 msgid "Get the details we need to check your CalFresh status."
 msgstr ""
+"Տրամադրեք տվյալներ, որոնք անհրաժեշտ են ձեր CalFresh-ի համար դիմելու "
+"պարագայում ձեր համապատասխանությունը ստուգելու նպատակով։"
 
 msgid "Fill out your application."
-msgstr ""
+msgstr "Լրացրեք ձեր դիմումը:"
 
 msgid "Don’t have a Login.gov account?"
-msgstr ""
+msgstr "Չունե՞ք Login.gov օգտահաշիվ։"
 
 msgid ""
 "If you don’t have a Login.gov account, we’ll have you create one to get "
 "started."
 msgstr ""
+"Եթե չունեք Login.gov-ի օգտահաշիվ, ապա գործընթացն սկսելու համար ձեզ անհրաժեշտ "
+"է բացել այն։"
 
 msgid "You’ll need to complete two steps."
-msgstr ""
+msgstr "Դուք պետք է կատարեք երկու քայլ:"
 
 msgid "Create a Login.gov account"
-msgstr ""
+msgstr "Ստեղծել Login.gov օգտահաշիվ"
 
 msgid "Click “Apply with Login.gov.”"
-msgstr ""
+msgstr "Կտտացրեք «Դիմել Login.gov միջոցով»-ի վրա։ "
 
 msgid "Enter a personal email address."
-msgstr ""
+msgstr "Մուտքագրեք անձնական էլ․փոստի հասցեն:"
 
 msgid "Enter a password."
-msgstr ""
+msgstr "Մուտքագրեք գաղտնաբառ:"
 
 msgid "Select a way to authenticate your account."
-msgstr ""
+msgstr "Ընտրեք ձեր օգտահաշվի նույնականացման եղանակը. "
 
 msgid "Verify your identity"
-msgstr ""
+msgstr "Հաստատեք ձեր ինքնությունը"
 
 msgid ""
 "After you create your Login.gov account, you have to verify your identity. "
 "The process asks you to:"
 msgstr ""
+"Ձեր Login.gov օգտահաշիվը ստեղծելուց հետո դուք պետք է ստուգեք ձեր "
+"ինքնությունը։ Գործընթացը պահանջում է, որ դուք․"
 
 msgid "Upload a picture of your ID."
-msgstr ""
+msgstr "Վերբեռնեք ձեր անձը հաստատող թաստաթղթի նկարը."
 
 msgid "Enter your Social Security number."
-msgstr ""
+msgstr "Մուտքագրեք ձեր սոցիալական ապահովության համարը:"
 
 msgid "Verify your phone number."
-msgstr ""
+msgstr "Հաստատեք ձեր հեռախոսահամարը:"
 
 msgid "Close"
-msgstr ""
+msgstr "Փակել"
 
 msgid "About AccessCA"
-msgstr ""
+msgstr "AccessCA-ի մասին"
 
 msgid ""
 "AccessCA is California’s digital identity program. (It was previously called "
 "the California Identity Gateway.)"
 msgstr ""
+"AccessCA is California’s digital identity program. (It was previously called "
+"the California Identity Gateway.)"
 
 msgid ""
 "It lets you sign in to services and verify your identity privately and "
 "securely. The platform uses your personal information to check if you are "
 "eligible without retaining data."
 msgstr ""
+"It lets you sign in to services and verify your identity privately and "
+"securely. The platform uses your personal information to check if you are "
+"eligible without retaining data."
 
 msgid ""
 "The Mobility Wallet pilot program encourages transportation equity by "
