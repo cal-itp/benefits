@@ -33,6 +33,7 @@ class ContactInfoConfirmationForm(ValidateRecaptchaMixin, forms.Form):
     phone_message = _("Please enter a valid U.S. phone number with 10 digits.")
 
     email = forms.EmailField(
+        label=_("Email"),
         required=True,
         widget=FormControlEmailInput(),
         error_messages={
@@ -46,6 +47,7 @@ class ContactInfoConfirmationForm(ValidateRecaptchaMixin, forms.Form):
     us_phone_pattern_py = rf"^{us_phone_pattern_js}$"
 
     phone_number = forms.RegexField(
+        label=_("Phone number"),
         required=True,
         widget=FormControlTelInput(pattern=us_phone_pattern_js),  # sent to <input> pattern attribute
         regex=us_phone_pattern_py,  # validated by Django

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-03 16:31+0000\n"
+"POT-Creation-Date: 2026-12-03 02:58+0000\n"
 "Language: Chinese traditional\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,19 +14,25 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Submit"
-msgstr ""
+msgstr "提交"
 
 msgid "Please wait…"
 msgstr ""
 
 msgid "Please make sure your email and phone number are correct."
-msgstr ""
+msgstr "請確認您的電子郵件和電話號碼正確無誤。"
 
 msgid "Please enter a valid email address. Example: name@example.com."
-msgstr ""
+msgstr "請輸入有效電子郵件地址。範例：name@example.com。"
 
 msgid "Please enter a valid U.S. phone number with 10 digits."
-msgstr ""
+msgstr "請輸入有效的美國電話號碼，且需為 10 位數。"
+
+msgid "Email"
+msgstr "電子郵件"
+
+msgid "Phone number"
+msgstr "電話號碼"
 
 msgid "How to apply"
 msgstr "透過 Login.gov 申請"
@@ -125,21 +131,21 @@ msgid "Metro logo"
 msgstr ""
 
 msgid "Eligibility confirmation"
-msgstr ""
+msgstr "資格確認"
 
 msgid "You are eligible to apply!"
-msgstr ""
+msgstr "您符合申請資格！"
 
 msgid "There was a problem"
 msgstr "發生問題"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">email</a>."
-msgstr ""
+msgstr "輸入有效<a href=\"#%(field_id)s\">電子郵件</a>。"
 
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
-msgstr ""
+msgstr "輸入有效<a href=\"#%(field_id)s\">電話號碼</a>。"
 
 msgid "Translate"
 msgstr ""

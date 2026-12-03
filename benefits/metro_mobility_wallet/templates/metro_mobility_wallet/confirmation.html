@@ -40,6 +40,13 @@
 
   {% include "core/includes/form.html" with form=form novalidate=True %}
 
+  {% blocktranslate trimmed with field_id=form.email.id_for_label asvar email_summary_msg %}
+    Enter a valid <a href="#{{ field_id }}">email</a>.
+  {% endblocktranslate %}
+  {% blocktranslate trimmed with field_id=form.phone_number.id_for_label asvar phone_summary_msg %}
+    Enter a valid <a href="#{{ field_id }}">phone number</a>.
+  {% endblocktranslate %}
+
   <script nonce="{{ request.csp_nonce }}">
     ready(function() {
       const form = document.querySelector("#form-confirm-info");
@@ -74,8 +81,8 @@
       }
 
       // Add invalid listeners to fields
-      emailErrorSummaryListItem = '<li>Enter a valid <a href="#{{ form.email.id_for_label }}">email</a>.</li>';
-      emailErrorInline = '<ul class="errorlist" id="id_email_error"><li>Please enter a valid email address. Example: name@example.com.</li></ul>';
+      emailErrorSummaryListItem = '<li>{{ email_summary_msg|escapejs }}</li>';
+      emailErrorInline = '<ul class="errorlist" id="id_email_error"><li>{{ form.email_message|escapejs }}</li></ul>';
       emailInput.addEventListener("invalid", function () {
         event.preventDefault();
 
@@ -92,8 +99,8 @@
           this.insertAdjacentHTML("afterend", emailErrorInline);
         }
       });
-      phoneErrorSummaryListItem = '<li>Enter a valid <a href="#{{ form.phone_number.id_for_label }}">phone number</a>.</li>';
-      phoneErrorInline = '<ul class="errorlist" id="id_phone_error"><li>Please enter a valid U.S. phone number with 10 digits.</li></ul>';
+      phoneErrorSummaryListItem = '<li>{{ phone_summary_msg|escapejs }}</li>';
+      phoneErrorInline = '<ul class="errorlist" id="id_phone_error"><li>{{ form.phone_message|escapejs }}</li></ul>';
       phoneInput.addEventListener("invalid", function () {
         event.preventDefault();
 
@@ -158,9 +165,6 @@
     });
   </script>
 
-  {% if request.recaptcha %}
-    {% include "core/includes/recaptcha.html" %}
-  {% endif %}
 {% endblock inner-content %}
 
 {# Override with empty block to prevent rendering empty divs #}
