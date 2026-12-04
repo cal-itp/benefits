@@ -92,36 +92,38 @@
       {% endblock main-content %}
     </main>
 
-    <footer id="footer" class="d-none d-md-flex align-items-start justify-content-between">
-      <nav aria-label="Secondary" class="navbar footer-links">
-        <ul class="list-unstyled gap-3">
-          <li>
-            <a class="footer-link" href="mailto:mobilitywallet@metro.net">{% translate "Help" %}</a>
-          </li>
-          <li>
-            <a class="footer-link" href target="_blank">{% translate "Program terms" %}</a>
-          </li>
-          <li>
-            <a class="footer-link"
-               href="https://cdt.ca.gov/privacy-policy/"
-               target="_blank">{% translate "Privacy policy" %}</a>
-          </li>
-        </ul>
-      </nav>
-      <div class="blurb footer-links">
-        <p class="pb-3">{% translate "This application is a partnership between Metro, the California Department of Transportation, and the California Department of Technology." %}</p>
-        <p>
-          {% translate "Powered by" %}
-          <img src="{% static 'img/access-ca.svg' %}" alt="" class="ms-1 mb-1 access-ca-logo" height="16">
-        </p>
-        <p>
-          {% blocktranslate trimmed %}
-            Built by <a class="footer-link"
-                        href="https://compiler.la"
-                        target="_blank"
-                        rel="noopener noreferrer">Compiler LLC</a>
-          {% endblocktranslate %}
-        </p>
+    <footer id="footer">
+      <div class="container d-none d-md-flex align-items-start justify-content-between py-5">
+        <nav aria-label="Secondary" class="navbar footer-links">
+          <ul class="list-unstyled gap-3">
+            <li>
+              <a class="footer-link" href="mailto:mobilitywallet@metro.net">{% translate "Help" %}</a>
+            </li>
+            <li>
+              <a class="footer-link" href target="_blank">{% translate "Program terms" %}</a>
+            </li>
+            <li>
+              <a class="footer-link"
+                 href="https://cdt.ca.gov/privacy-policy/"
+                 target="_blank">{% translate "Privacy policy" %}</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="blurb footer-links">
+          <p class="pb-3">{% translate "This application is a partnership between Metro, the California Department of Transportation, and the California Department of Technology." %}</p>
+          <p>
+            {% translate "Powered by" %}
+            <img src="{% static 'img/access-ca.svg' %}" alt="" class="ms-1 mb-1 access-ca-logo" height="16">
+          </p>
+          <p>
+            {% blocktranslate trimmed %}
+              Built by <a class="footer-link"
+                          href="https://compiler.la"
+                          target="_blank"
+                          rel="noopener noreferrer">Compiler LLC</a>
+            {% endblocktranslate %}
+          </p>
+        </div>
       </div>
     </footer>
 

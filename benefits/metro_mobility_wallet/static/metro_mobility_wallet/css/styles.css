@@ -196,14 +196,13 @@ footer {
 /* Footer */
 
 :root {
-  /* 100vh - header - (footer + top margin) */
-  --main-content-min-height: calc(100vh - 80px - 240px - 64px);
+  /* 100vh - header - footer */
+  --main-content-min-height: calc(100vh - 80px - 254px);
 }
 
-footer {
+footer .container {
   color: #fff;
-  padding: 40px 72px;
-  min-height: 240px;
+  padding: 40px 0;
 }
 
 footer .navbar {
