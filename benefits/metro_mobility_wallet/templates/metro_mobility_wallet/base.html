@@ -7,11 +7,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {% blocktranslate trimmed asvar description %}
-      The Mobility Wallet pilot program encourages transportation equity by promoting access to opportunities, reducing gas emissions and improving economic and health outcomes for people in Los Angeles County.
+      CalFresh cardholders can apply to the Mobility Wallet pilot program through a partnership with Cal-ITP Benefits.
     {% endblocktranslate %}
     <meta name="description" content="{{ description }}">
     {# djlint:off #}
-    <title>{% block page-title %}{% endblock page-title %}| {% translate "Mobility Wallet" %}</title>
+    <title>{% block page-title %}{% endblock page-title %}| {% translate "Metro Mobility Wallet" %}</title>
     {# djlint:on #}
 
     {% block preload %}
@@ -24,7 +24,7 @@
     {% include "core/includes/bootstrap-css.html" %}
     <link href="{% static "css/styles.css" %}" rel="stylesheet">
     <link href="{% static "metro_mobility_wallet/css/styles.css" %}" rel="stylesheet">
-    <link href="{% static "metro_mobility_wallet/img/metro_logo.png" %}" rel="icon" type="image/png" />
+    <link href="{% static "metro_mobility_wallet/img/favicon.ico" %}" rel="icon" type="image/x-icon" />
 
     {% include "core/includes/ready-js.html" %}
     {% include "core/includes/analytics.html" with api_key=analytics.api_key uid=analytics.uid did=analytics.did %}
