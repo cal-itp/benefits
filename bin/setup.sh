@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -ex
 
+# Ensure that the latest changes from the .env are loaded
+if [ -f .env ]; then
+  set -a            # Automatically export all variables
+  source .env
+  set +a            # Disable automatic exporting
+fi
+
 # Ensure databases, users, migrations, and superuser are set up
 should_reset=${REMOTE_CONTAINERS:-false}
 if [[ $should_reset == "true" ]]; then
