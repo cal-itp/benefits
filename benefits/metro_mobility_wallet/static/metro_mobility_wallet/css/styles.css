@@ -222,3 +222,8 @@ footer p,
 footer .footer-links p > a.footer-link {
   font-size: var(--font-size-14px);
 }
+
+/* monochrome */
+footer .access-ca-logo {
+  filter: brightness(0) invert(1);
+}
