@@ -1,4 +1,5 @@
 @import "variables.css";
+@import "shared.css";
 
 html {
   overflow-y: auto;
@@ -939,66 +940,6 @@ input[type="checkbox"]:focus {
   padding: calc(var(--grid-spacer) / 2) var(--grid-spacer);
 }
 
-/* Inline Collect.js tokenization card details form */
-
-.cjs-error-banner {
-  background: var(--dsdl-red-10);
-  border-left: var(--grid-spacer) solid var(--dsdl-red-60);
-}
-
-.cjs-error {
-  color: var(--dsdl-red-60);
-  font-size: var(--font-size-14px);
-  font-weight: var(--semi-bold-font-weight);
-}
-
-.cjs-input input {
-  border: 1px solid var(--dsdl-black);
-  border-radius: 3px;
-  box-sizing: border-box;
-  font-size: var(--font-size-18px);
-  margin: var(--grid-spacer) 0;
-  padding: var(--grid-spacer);
-  transition: border-color 0.3s ease;
-}
-
-.cjs-wrapper span {
-  font-weight: var(--semi-bold-font-weight);
-}
-
-/* it takes an extra beat for Collect.js to inject and style the <iframe>d cc inputs
-we display a loading skeleton in the meantime in the exact same position on screen
-*/
-.cjs-stack {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-}
-
-/* stack both elements directly on top of each other */
-.cjs-stack > .cjs-placeholder,
-.cjs-stack > .cjs-input {
-  grid-area: 1 / 1;
-}
-
-.cjs-placeholder {
-  border-radius: 3px;
-  min-height: 45px;
-  margin: 8px 0;
-}
-
-.cjs-ccexp-placeholder,
-.cjs-input #ccexp {
-  width: 100px;
-}
-
-@media (min-width: 992px) {
-  .cjs-ccnum-placeholder,
-  .cjs-input #ccnumber {
-    width: 350px;
-  }
-}
-
 /* Accordion component */
 
 .accordion {
@@ -1102,41 +1043,4 @@ summary:focus {
     height: 90px;
     width: 90px;
   }
-}
-
-/* Pulsing icons */
-
-.icon.pulsing {
-  border-radius: 100%;
-  outline-color: var(--dsdl-cyan-20);
-  outline-style: solid;
-  animation-name: pulse;
-  animation-duration: 0.75s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  animation-direction: alternate;
-}
-
-@keyframes pulse {
-  0% {
-    outline-width: 0;
-  }
-  100% {
-    outline-width: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icon.pulsing {
-    animation-duration: 3s;
-  }
-}
-
-/* Animated loading screen */
-
-.loading-screen {
-  height: 100%;
-}
-.loading-screen p {
-  max-width: 296px;
 }
