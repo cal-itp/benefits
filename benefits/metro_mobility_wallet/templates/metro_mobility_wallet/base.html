@@ -96,26 +96,32 @@
       <nav aria-label="Secondary" class="navbar footer-links">
         <ul class="list-unstyled gap-3">
           <li>
-            <a class="footer-link" href="mailto:mobilitywallet@metro.net">Help</a>
+            <a class="footer-link" href="mailto:mobilitywallet@metro.net">{% translate "Help" %}</a>
           </li>
           <li>
-            <a class="footer-link" href target="_blank">Program terms</a>
+            <a class="footer-link" href target="_blank">{% translate "Program terms" %}</a>
           </li>
           <li>
-            <a class="footer-link" href="https://cdt.ca.gov/privacy-policy/" target="_blank">Privacy policy</a>
+            <a class="footer-link"
+               href="https://cdt.ca.gov/privacy-policy/"
+               target="_blank">{% translate "Privacy policy" %}</a>
           </li>
         </ul>
       </nav>
       <div class="blurb footer-links">
-        <p class="pb-3">This application is a partnership between Metro, the California Department of Transportation, and the California Department of Technology.</p>
+        <p class="pb-3">{% translate "This application is a partnership between Metro, the California Department of Transportation, and the California Department of Technology." %}</p>
         <p>
-          Powered by
+          {% translate "Powered by" %}
           <img src="{% static 'img/access-ca.svg' %}" alt="" class="ms-1 mb-1 access-ca-logo" height="16">
         </p>
-        <p>Built by <a class="footer-link"
-                       href="https://compiler.la"
-                       target="_blank"
-                       rel="noopener noreferrer">Compiler LLC</a></p>
+        <p>
+          {% blocktranslate trimmed %}
+            Built by <a class="footer-link"
+                        href="https://compiler.la"
+                        target="_blank"
+                        rel="noopener noreferrer">Compiler LLC</a>
+          {% endblocktranslate %}
+        </p>
       </div>
     </footer>
 
