@@ -203,8 +203,8 @@ footer {
 footer .container {
   color: #fff;
   /* horizontal padding set by .container itself */
-  padding-bottom: 40px;
-  padding-top: 40px;
+  padding-bottom: calc(var(--grid-spacer) * 5);
+  padding-top: calc(var(--grid-spacer) * 5);
 }
 
 footer .navbar {
@@ -238,7 +238,7 @@ footer .access-ca-logo {
 
 @media (max-width: 575px) {
   footer .container {
-    padding: 16px;
+    padding: calc(var(--grid-spacer) * 2);
   }
 
   footer .blurb {
