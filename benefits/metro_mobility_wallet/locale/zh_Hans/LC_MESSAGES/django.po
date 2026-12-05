@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-04 16:16+0000\n"
+"POT-Creation-Date: 2026-12-04 20:29+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -131,6 +131,32 @@ msgstr ""
 
 msgid "Metro logo"
 msgstr ""
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Program terms"
+msgstr "计划条款"
+
+msgid "Privacy policy"
+msgstr "隐私政策"
+
+msgid ""
+"This application is a partnership between Metro, the California Department "
+"of Transportation, and the California Department of Technology."
+msgstr ""
+"本次申请的计划是洛杉矶县都会运输局 (Metro)、加州运输部和加州科技部之间的合作"
+"项目。"
+
+msgid "Powered by"
+msgstr "技术支持："
+
+msgid ""
+"Built by <a class=\"footer-link\" href=\"https://compiler.la\" "
+"target=\"_blank\" rel=\"noopener noreferrer\">Compiler LLC</a>"
+msgstr ""
+"由 <a class=\"footer-link\" href=\"https://compiler.la\" target=\"_blank\" "
+"rel=\"noopener noreferrer\">Compiler LLC</a> 打造"
 
 msgid "Eligibility confirmation"
 msgstr "资格确认"

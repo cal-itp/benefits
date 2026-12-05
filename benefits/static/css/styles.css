@@ -311,7 +311,7 @@ footer {
   margin-top: 64px;
 }
 
-footer .footer-links li a.footer-link {
+footer .footer-links a.footer-link {
   color: var(--footer-link-color);
   font-weight: var(--footer-link-font-weight);
   font-size: var(--bs-body-font-size);
@@ -319,18 +319,18 @@ footer .footer-links li a.footer-link {
   line-height: 50px;
 }
 
-footer .footer-links li a.footer-link:hover {
+footer .footer-links a.footer-link:hover {
   color: var(--footer-link-hover-color);
 }
 
-footer .footer-links li a.footer-link:focus,
-footer .footer-links li a.footer-link:focus-visible {
+footer .footer-links a.footer-link:focus,
+footer .footer-links a.footer-link:focus-visible {
   outline: var(--focus-style-light) !important;
   outline-offset: 2px !important;
 }
 
-footer .footer-links li a.footer-link:active,
-footer .footer-links li a.footer-link:visited {
+footer .footer-links a.footer-link:active,
+footer .footer-links a.footer-link:visited {
   color: var(--footer-link-visited-color);
 }
 
