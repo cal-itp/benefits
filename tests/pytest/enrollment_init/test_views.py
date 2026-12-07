@@ -106,6 +106,7 @@ class TestRegisterView:
         assert handler_kwargs["verified_by"] == view._get_verified_by()
         assert handler_kwargs["enrollment_method"] == models.EnrollmentMethods.SELF_SERVICE
         assert handler_kwargs["route_reenrollment_error"] == routes.ENROLLMENT_REENROLLMENT_ERROR
+        assert handler_kwargs["route_no_transit_account_error"] == routes.ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR
         assert handler_kwargs["route_success"] == routes.ENROLLMENT_SUCCESS
         assert handler_kwargs["route_system_error"] == routes.ENROLLMENT_SYSTEM_ERROR
 

@@ -26,6 +26,9 @@ class Status(Enum):
     # REENROLLMENT_ERROR means that the user tried to re-enroll but is not within the reenrollment window
     REENROLLMENT_ERROR = 4
 
+    # NO_TRANSIT_ACCOUNT means that the user tried to enroll but no associated TransitAccount could be found
+    NO_TRANSIT_ACCOUNT_ERROR = 5
+
 
 @dataclass
 class EnrollmentDecision:
@@ -120,6 +123,7 @@ def handle_enrollment_results(
     route_reenrollment_error=routes.ENROLLMENT_REENROLLMENT_ERROR,
     route_success=routes.ENROLLMENT_SUCCESS,
     route_system_error=routes.ENROLLMENT_SYSTEM_ERROR,
+    route_no_transit_account_error=routes.ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR,
     card_category: str = None,
     card_scheme: str = None,
 ):
@@ -200,3 +204,14 @@ def handle_enrollment_results(
                 enrollment_method=enrollment_method,
             )
             return redirect(route_reenrollment_error)
+
+        case Status.NO_TRANSIT_ACCOUNT_ERROR:
+            analytics.returned_error(
+                request,
+                "No transit account found.",
+                agency=agency,
+                enrollment_group=group_id,
+                transit_processor=agency.transit_processor_system_name,
+                enrollment_method=enrollment_method,
+            )
+            return redirect(route_no_transit_account_error)
