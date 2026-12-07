@@ -46,6 +46,7 @@ class RegisterView(AgencySessionRequiredMixin, FlowSessionRequiredMixin, Recaptc
     route_enrollment_success = routes.ENROLLMENT_SUCCESS
     route_reenrollment_error = routes.ENROLLMENT_REENROLLMENT_ERROR
     route_system_error = routes.ENROLLMENT_SYSTEM_ERROR
+    route_no_transit_account_error = routes.ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR
 
     route_tokenize_success = routes.ENROLLMENT_INIT_REGISTER_CARD
     template_name = "enrollment_init/register-card.html"
@@ -92,6 +93,7 @@ class RegisterView(AgencySessionRequiredMixin, FlowSessionRequiredMixin, Recaptc
             route_reenrollment_error=self.route_reenrollment_error,
             route_success=self.route_enrollment_success,
             route_system_error=self.route_system_error,
+            route_no_transit_account_error=self.route_no_transit_account_error,
         )
 
     def form_invalid(self, form):

@@ -20,6 +20,9 @@ def enroll(request, init_config: InitConfig, flow: EnrollmentFlow, group: InitGr
     exception = None
     try:
         transit_account = _get_transit_account(client, token)
+        if transit_account is None:
+            return Status.NO_TRANSIT_ACCOUNT_ERROR, Exception("No transit account found.")
+
         cardholder = _get_cardholder(client, transit_account)
         already_enrolled = _is_already_enrolled(cardholder, group)
         existing_expiry = cardholder.FareCategoryExpiry if already_enrolled else None

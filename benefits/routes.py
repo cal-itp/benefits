@@ -105,6 +105,11 @@ class Routes:
         return "enrollment:system_error"
 
     @property
+    def ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR(self):
+        """User tried to enroll but no associated TransitAccount could be found."""
+        return "enrollment:no_transit_account_error"
+
+    @property
     def ADMIN_INDEX(self):
         """Admin index page"""
         return "admin:index"
