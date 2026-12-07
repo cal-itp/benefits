@@ -37,7 +37,7 @@ urlpatterns = [
     ),
     path(
         "enrollment/init",
-        admin.site.admin_view(views.InitEnrollmentView.as_view()),
+        admin.site.admin_view(views.InitIndexView.as_view()),
         name=routes.name(init_routes.IN_PERSON_ENROLLMENT_INIT),
     ),
     path(

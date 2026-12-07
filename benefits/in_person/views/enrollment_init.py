@@ -8,7 +8,7 @@ from benefits.in_person import mixins
 from benefits.routes import routes
 
 
-class InitEnrollmentView(mixins.CommonContextMixin, InitRegisterView, FormView):
+class IndexView(mixins.CommonContextMixin, InitRegisterView, FormView):
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     form_class = enrollment_forms.CardTokenizeSuccessForm
 
