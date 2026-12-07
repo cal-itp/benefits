@@ -219,6 +219,39 @@ msgstr ""
 msgid "Previous Page"
 msgstr ""
 
+msgid "Enter card details"
+msgstr ""
+
+msgid "There was a problem"
+msgstr ""
+
+msgid ""
+"Enter a <a href=\"#ccnumber\">valid card number</a> from Visa, Discover, or "
+"Mastercard."
+msgstr ""
+
+msgid "Enter a <a href=\"#ccexp\">expiration date</a>."
+msgstr ""
+
+msgid "Card number"
+msgstr ""
+
+msgid ""
+"Please enter a valid credit card number from Visa, Discover, or Mastercard."
+msgstr ""
+
+msgid "Expiration date"
+msgstr ""
+
+msgid "Please enter an expiration date in a MM/YY format."
+msgstr ""
+
+msgid "Register your card"
+msgstr ""
+
+msgid "Registering your card for reduced fares"
+msgstr ""
+
 msgid "Sign out of Login.gov"
 msgstr ""
 
@@ -696,9 +729,6 @@ msgstr ""
 msgid "Please wait..."
 msgstr ""
 
-msgid "Register your card"
-msgstr ""
-
 msgid "Enrollment error"
 msgstr ""
 
@@ -772,36 +802,6 @@ msgid ""
 msgstr ""
 
 msgid "Your card details will be sent to our payment partner, "
-msgstr ""
-
-msgid "Enter card details"
-msgstr ""
-
-msgid "There was a problem"
-msgstr ""
-
-msgid ""
-"Enter a <a href=\"#ccnumber\">valid card number</a> from Visa, Discover, or "
-"Mastercard."
-msgstr ""
-
-msgid "Enter a <a href=\"#ccexp\">expiration date</a>."
-msgstr ""
-
-msgid "Card number"
-msgstr ""
-
-msgid ""
-"Please enter a valid credit card number from Visa, Discover, or Mastercard."
-msgstr ""
-
-msgid "Expiration date"
-msgstr ""
-
-msgid "Please enter an expiration date in a MM/YY format."
-msgstr ""
-
-msgid "Registering your card for reduced fares"
 msgstr ""
 
 msgid "Service is down"

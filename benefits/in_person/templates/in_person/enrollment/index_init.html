@@ -1,0 +1,14 @@
+{% extends "admin/flow-base.html" %}
+
+{% block title %}
+  {{ title }}
+{% endblock title %}
+
+{% block flow-content %}
+  {% include "core/includes/collect-js-scripts.html" %}
+  <div class="p-4">{% include "core/includes/collect-js-form.html" %}</div>
+
+  {% for f in forms %}
+    {% include "core/includes/form.html" with form=f suppress_recaptcha=True %}
+  {% endfor %}
+{% endblock flow-content %}
