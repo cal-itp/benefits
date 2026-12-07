@@ -61,7 +61,7 @@
 | benefits/enrollment\_init/migrations/0002\_initgroup.py                                  |        5 |        0 |        0 |        0 |    100% |           |
 | benefits/enrollment\_init/migrations/\_\_init\_\_.py                                     |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/enrollment\_init/models.py                                                      |       32 |        0 |        4 |        0 |    100% |           |
-| benefits/enrollment\_init/routes.py                                                      |        9 |        0 |        0 |        0 |    100% |           |
+| benefits/enrollment\_init/routes.py                                                      |       12 |        0 |        0 |        0 |    100% |           |
 | benefits/enrollment\_init/urls.py                                                        |        5 |        0 |        0 |        0 |    100% |           |
 | benefits/enrollment\_init/views.py                                                       |       46 |        0 |        2 |        0 |    100% |           |
 | benefits/enrollment\_littlepay/\_\_init\_\_.py                                           |        0 |        0 |        0 |        0 |    100% |           |
@@ -95,8 +95,8 @@
 | benefits/in\_person/apps.py                                                              |        4 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/forms.py                                                             |       39 |        9 |        6 |        0 |     71% |     59-70 |
 | benefits/in\_person/mixins.py                                                            |        7 |        0 |        0 |        0 |    100% |           |
-| benefits/in\_person/urls.py                                                              |        8 |        0 |        0 |        0 |    100% |           |
-| benefits/in\_person/views.py                                                             |      120 |        1 |        8 |        1 |     98% |       213 |
+| benefits/in\_person/urls.py                                                              |        9 |        0 |        0 |        0 |    100% |           |
+| benefits/in\_person/views.py                                                             |      132 |        1 |        8 |        1 |     99% |       216 |
 | benefits/locale/\_\_init\_\_.py                                                          |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/locale/en/\_\_init\_\_.py                                                       |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/locale/en/formats.py                                                            |        1 |        0 |        0 |        0 |    100% |           |
@@ -144,7 +144,7 @@
 | benefits/urls.py                                                                         |       51 |       11 |       10 |        4 |     72% |46-\>49, 49-\>88, 63, 66, 69, 72, 75-77, 89-91, 94-\>106, 100-102 |
 | benefits/views.py                                                                        |       33 |        0 |        0 |        0 |    100% |           |
 | benefits/wsgi.py                                                                         |        4 |        4 |        0 |        0 |      0% |     10-16 |
-| **TOTAL**                                                                                | **4062** |  **163** |  **626** |   **65** | **94%** |           |
+| **TOTAL**                                                                                | **4078** |  **163** |  **626** |   **65** | **94%** |           |
 
 
 ## Setup coverage badge
