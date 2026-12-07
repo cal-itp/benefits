@@ -21,7 +21,7 @@ def invalid_form_data():
 
 @pytest.fixture
 def mocked_eligibility_analytics_module(mocker):
-    return mocker.patch.object(views, "eligibility_analytics")
+    return mocker.patch.object(views.eligibility, "eligibility_analytics")
 
 
 @pytest.fixture
@@ -36,12 +36,12 @@ def mocked_sentry_sdk_module(mocker):
 
 @pytest.fixture
 def mocked_session_module(mocker):
-    return mocker.patch.object(views, "session")
+    return mocker.patch.object(views.eligibility, "session")
 
 
 @pytest.fixture
 def mocked_transit_agency_class(mocker):
-    return mocker.patch.object(views, "TransitAgency")
+    return mocker.patch.object(views.eligibility, "TransitAgency")
 
 
 @pytest.fixture
@@ -101,8 +101,8 @@ class TestEligibilityView:
         assert "title" in context_data
 
     def test_dispatch(self, view, mocker):
-        littlepay_session = mocker.patch.object(views, "LittlepaySession")
-        switchio_session = mocker.patch.object(views, "SwitchioSession")
+        littlepay_session = mocker.patch.object(views.eligibility, "LittlepaySession")
+        switchio_session = mocker.patch.object(views.eligibility, "SwitchioSession")
 
         view.dispatch(view.request)
 
