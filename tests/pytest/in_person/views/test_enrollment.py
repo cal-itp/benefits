@@ -13,10 +13,10 @@ def mocked_session_agency_littlepay(mocker, model_TransitAgency, model_Littlepay
 
 
 @pytest.mark.django_db
-class TestEnrollmentView:
+class TestIndexView:
     @pytest.fixture
     def view(self, app_request, mocked_session_agency_littlepay):
-        v = views.EnrollmentView()
+        v = views.EnrollmentIndexView()
         v.setup(app_request)
         v.agency = mocked_session_agency_littlepay(app_request)
         return v

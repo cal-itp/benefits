@@ -14,7 +14,7 @@ from benefits.in_person import mixins
 from benefits.routes import routes
 
 
-class EnrollmentView(SelfServiceEnrollmentIndexView):
+class IndexView(SelfServiceEnrollmentIndexView):
 
     route_origin = routes.IN_PERSON_ENROLLMENT
 

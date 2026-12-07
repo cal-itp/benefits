@@ -10,7 +10,7 @@ from benefits.in_person import forms, mixins
 from benefits.routes import routes
 
 
-class EligibilityView(mixins.CommonContextMixin, FormView):
+class IndexView(mixins.CommonContextMixin, FormView):
     """CBV for the in-person eligibility flow selection form."""
 
     template_name = "in_person/eligibility.html"

@@ -1,14 +1,21 @@
 from .core import AdditionalAgenciesView
-from .eligibility import EligibilityView
-from .enrollment import EnrollmentView, ReenrollmentErrorView, RetryView, ServerErrorView, SuccessView, SystemErrorView
+from .eligibility import IndexView as EligibilityIndexView
+from .enrollment import (
+    IndexView as EnrollmentIndexView,
+    ReenrollmentErrorView,
+    RetryView,
+    ServerErrorView,
+    SuccessView,
+    SystemErrorView,
+)
 from .enrollment_init import InitEnrollmentView
 from .enrollment_littlepay import LittlepayEnrollmentView, LittlepayTokenView
 from .enrollment_switchio import SwitchioEnrollmentIndexView, SwitchioGatewayUrlView
 
 __all__ = [
     "AdditionalAgenciesView",
-    "EligibilityView",
-    "EnrollmentView",
+    "EligibilityIndexView",
+    "EnrollmentIndexView",
     "InitEnrollmentView",
     "LittlepayEnrollmentView",
     "LittlepayTokenView",

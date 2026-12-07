@@ -22,13 +22,13 @@ def mocked_transit_agency_class(mocker):
 
 
 @pytest.mark.django_db
-class TestEligibilityView:
+class TestIndexView:
     @pytest.fixture
     def view(self, model_User, app_request, mocked_session_agency):
         # manually attach a logged-in user to the request
         app_request.user = model_User
 
-        v = views.EligibilityView()
+        v = views.EligibilityIndexView()
         v.setup(app_request)
         v.agency = mocked_session_agency(app_request)
         return v
