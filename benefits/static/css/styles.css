@@ -577,6 +577,7 @@ input[type="checkbox"] {
   height: calc(24rem / 16);
   border-radius: var(--border-radius);
   border: var(--radio-check-border-width) solid var(--standout-color);
+  flex-shrink: 0; /* to prevent shrinking on mobile */
 }
 input[type="checkbox"]:checked {
   background-color: var(--standout-color);
