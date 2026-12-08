@@ -13,6 +13,12 @@
 {% endblock nav-buttons %}
 
 {% block headline %}
+  <div class="loading-wrapper" aria-live="polite">
+    {% translate "Confirming your identity and eligibility" as verifying %}
+    {% include "core/includes/loading-screen.html" with id="loading_verifying" text=verifying state=loading_verifying_state %}
+    {% translate "Registering your card for reduced fares" as registering %}
+    {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering state=loading_registering_state %}
+  </div>
   {% translate "You are eligible for a reduced fare!" as headline_text %}
   {% include "core/includes/badged-headline.html" with headline=headline_text %}
 {% endblock headline %}
@@ -48,14 +54,10 @@
 {% endblock inner-content %}
 
 {% block call-to-action-button %}
-  <button type="button" class="btn btn-primary btn-lg loading" role="status" disabled>{% translate "Please wait..." %}</button>
+  <button type="button" class="btn btn-primary btn-lg loading" role="status" disabled>{% translate "Please wait…" %}</button>
   <div class="enroll-button invisible">
     <button id="{{ cta_button }}" href="#{{ cta_button }}" class="btn btn-lg btn-primary" type="button">
       {% translate "Register your card" %}
     </button>
   </div>
-  {% translate "Confirming your identity and eligibility" as verifying %}
-  {% include "core/includes/loading-screen.html" with id="loading_verifying" text=verifying state=loading_verifying_state %}
-  {% translate "Registering your card for reduced fares" as registering %}
-  {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering state=loading_registering_state %}
 {% endblock call-to-action-button %}

@@ -6,8 +6,7 @@
             position-absolute top-0 start-0 w-100 pt-5
             bg-white
             z-3
-            {{ state|default:"invisible" }}"
-     aria-live="polite">
+            {{ state|default:"invisible" }}">
   <p class="h2 mt-5 text-center">{{ text|default:"Please wait…" }}</p>
   {% include "core/includes/icon.html" with name="happybus" size=150 pulse=True %}
 </div>
