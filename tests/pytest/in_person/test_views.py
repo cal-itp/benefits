@@ -6,18 +6,8 @@ from benefits.routes import routes
 
 
 @pytest.fixture
-def card_tokenize_form_data():
-    return {"card_token": "tokenized_card"}
-
-
-@pytest.fixture
 def invalid_form_data():
     return {"invalid": "data"}
-
-
-@pytest.fixture
-def mocked_enrollment_analytics_module(mocker):
-    return mocker.patch.object(views, "enrollment_analytics")
 
 
 @pytest.fixture

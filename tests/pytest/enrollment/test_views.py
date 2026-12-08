@@ -8,11 +8,6 @@ from benefits.routes import routes
 
 
 @pytest.fixture
-def card_tokenize_form_data():
-    return {"card_token": "tokenized_card"}
-
-
-@pytest.fixture
 def invalid_form_data():
     return {"invalid": "data"}
 
