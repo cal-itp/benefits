@@ -45,6 +45,8 @@
     </div>
   </div>
   <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{% translate "Register your card" %}</button>
-  {% translate "Registering your card for reduced fares" as registering %}
-  {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
+  <div aria-live="polite">
+    {% translate "Registering your card for reduced fares" as registering %}
+    {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
+  </div>
 </form>

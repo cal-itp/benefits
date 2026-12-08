@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-04 12:29-0800\n"
+"POT-Creation-Date: 2026-12-08 07:56-0800\n"
 "Language: English\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -705,6 +705,9 @@ msgstr ""
 msgid "Eligibility confirmation"
 msgstr ""
 
+msgid "Confirming your identity and eligibility"
+msgstr ""
+
 msgid "You are eligible for a reduced fare!"
 msgstr ""
 
@@ -726,7 +729,7 @@ msgstr ""
 msgid "Please use a contactless debit or credit card by:"
 msgstr ""
 
-msgid "Please wait..."
+msgid "Please wait…"
 msgstr ""
 
 msgid "Enrollment error"
@@ -802,6 +805,9 @@ msgid ""
 msgstr ""
 
 msgid "Your card details will be sent to our payment partner, "
+msgstr ""
+
+msgid "Registering your card for reduced fares…"
 msgstr ""
 
 msgid "Service is down"
