@@ -1,11 +1,11 @@
 from benefits.core import models
 from benefits.enrollment_littlepay.routes import routes as littlepay_routes
-from benefits.enrollment_littlepay.views import IndexView as LittlepayIndexView, TokenView
+from benefits.enrollment_littlepay.views import IndexView as SelfServiceIndexView, TokenView as SelfServiceTokenView
 from benefits.in_person import mixins
 from benefits.routes import routes
 
 
-class LittlepayTokenView(TokenView):
+class TokenView(SelfServiceTokenView):
     """View handler for the enrollment auth token."""
 
     enrollment_method = models.EnrollmentMethods.IN_PERSON
@@ -13,7 +13,7 @@ class LittlepayTokenView(TokenView):
     route_server_error = routes.IN_PERSON_SERVER_ERROR
 
 
-class LittlepayEnrollmentView(mixins.CommonContextMixin, LittlepayIndexView):
+class IndexView(mixins.CommonContextMixin, SelfServiceIndexView):
     """View handler for the in-person enrollment page."""
 
     enrollment_method = models.EnrollmentMethods.IN_PERSON

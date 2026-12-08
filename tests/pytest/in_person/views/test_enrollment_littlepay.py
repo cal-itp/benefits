@@ -5,11 +5,11 @@ from benefits.enrollment_littlepay.routes import routes as littlepay_routes
 
 
 @pytest.mark.django_db
-class TestLittlepayEnrollmentView:
+class TestIndexView:
     @pytest.fixture
     def view(self, app_request, model_TransitAgency, model_LittlepayConfig, model_EnrollmentFlow, model_User):
         app_request.user = model_User
-        v = views.LittlepayEnrollmentView()
+        v = views.LittlepayIndexView()
         v.setup(app_request)
         v.agency = model_TransitAgency
         v.flow = model_EnrollmentFlow

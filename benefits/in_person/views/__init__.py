@@ -9,7 +9,7 @@ from .enrollment import (
     SystemErrorView,
 )
 from .enrollment_init import IndexView as InitIndexView
-from .enrollment_littlepay import LittlepayEnrollmentView, LittlepayTokenView
+from .enrollment_littlepay import IndexView as LittlepayIndexView, TokenView as LittlepayTokenView
 from .enrollment_switchio import SwitchioEnrollmentIndexView, SwitchioGatewayUrlView
 
 __all__ = [
@@ -17,7 +17,7 @@ __all__ = [
     "EligibilityIndexView",
     "EnrollmentIndexView",
     "InitIndexView",
-    "LittlepayEnrollmentView",
+    "LittlepayIndexView",
     "LittlepayTokenView",
     "ReenrollmentErrorView",
     "RetryView",

@@ -42,7 +42,7 @@ urlpatterns = [
     ),
     path(
         "enrollment/littlepay",
-        admin.site.admin_view(views.LittlepayEnrollmentView.as_view()),
+        admin.site.admin_view(views.LittlepayIndexView.as_view()),
         name=routes.name(littlepay_routes.IN_PERSON_ENROLLMENT_LITTLEPAY_INDEX),
     ),
     path(
