@@ -4,7 +4,7 @@ The metro_mobility_wallet application: URLConf for the metro_mobility_wallet app
 
 from cdt_identity import views as cdt_identity_views
 from cdt_identity.routes import Routes as OAuthRoutes
-from django.urls import include, path
+from django.urls import include, path, re_path
 from django.utils.decorators import decorator_from_middleware
 
 from benefits.oauth.middleware import FlowUsesClaimsVerificationSessionRequired
@@ -39,4 +39,6 @@ urlpatterns = [
     #
     # This results in OAuth URLs in the form `metro-mobility-wallet/oauth/*` with names of `metro_mobility_wallet:cdt:*`
     path("oauth/", include((oauth_patterns, "cdt"), namespace="cdt")),
+    # Catch 404s in  /metro-mobility-wallet/ before they get to Benefits' handler404
+    re_path(r"^.*$", views.NotFoundView.as_view(), name="mmw_not_found"),
 ]
