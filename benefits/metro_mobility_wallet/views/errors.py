@@ -7,6 +7,21 @@ class SystemErrorView(TemplateView):
     pass
 
 
+class BadRequestView(BaseErrorView):
+    status_code = 400
+    template_name = "metro_mobility_wallet/400.html"
+
+
+class ForbiddenView(BaseErrorView):
+    status_code = 403
+    template_name = "metro_mobility_wallet/400.html"
+
+
 class NotFoundView(BaseErrorView):
     status_code = 404
     template_name = "metro_mobility_wallet/404.html"
+
+
+class ServerErrorView(BaseErrorView):
+    status_code = 500
+    template_name = "metro_mobility_wallet/500.html"
