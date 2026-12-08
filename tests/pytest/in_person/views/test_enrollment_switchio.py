@@ -9,7 +9,7 @@ from benefits.routes import routes
 
 
 @pytest.mark.django_db
-class TestSwitchioGatewayUrlView:
+class TestGatewayUrlView:
     @pytest.fixture
     def view(self, app_request, model_TransitAgency, model_SwitchioConfig):
         v = views.SwitchioGatewayUrlView()
@@ -25,7 +25,7 @@ class TestSwitchioGatewayUrlView:
 
 
 @pytest.mark.django_db
-class TestSwitchioEnrollmentIndexView:
+class TestIndexView:
     @pytest.fixture
     def view(self, app_request, model_TransitAgency, model_SwitchioConfig, model_EnrollmentFlow, model_User):
         app_request.user = model_User

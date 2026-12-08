@@ -2,19 +2,19 @@ from django.shortcuts import redirect
 
 from benefits.core import models
 from benefits.enrollment_switchio.routes import routes as switchio_routes
-from benefits.enrollment_switchio.views import GatewayUrlView, IndexView as SwitchioIndexView
+from benefits.enrollment_switchio.views import GatewayUrlView as SelfServiceGatewayUrlView, IndexView as SelfServiceIndexView
 from benefits.in_person import forms, mixins
 from benefits.routes import routes
 
 
-class SwitchioGatewayUrlView(GatewayUrlView):
+class GatewayUrlView(SelfServiceGatewayUrlView):
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     route_redirect = switchio_routes.IN_PERSON_ENROLLMENT_SWITCHIO_INDEX
     route_server_error = routes.IN_PERSON_SERVER_ERROR
     route_system_error = routes.IN_PERSON_ENROLLMENT_SYSTEM_ERROR
 
 
-class SwitchioEnrollmentIndexView(mixins.CommonContextMixin, SwitchioIndexView):
+class IndexView(mixins.CommonContextMixin, SelfServiceIndexView):
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     form_class = forms.CardTokenizeSuccessForm
     route_enrollment_success = routes.IN_PERSON_ENROLLMENT_SUCCESS
