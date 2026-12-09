@@ -9,12 +9,14 @@ from benefits.core.mixins import EligibleSessionRequiredMixin, RecaptchaEnabledM
 from benefits.eligibility.views import CTAButton
 from benefits.metro_mobility_wallet.api import Client
 from benefits.metro_mobility_wallet.forms import ContactInfoConfirmationForm
-from benefits.metro_mobility_wallet.mixins import TermsAcceptanceRequiredMixin
+from benefits.metro_mobility_wallet.mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 from benefits.metro_mobility_wallet.models import SubmittableConfig
 from benefits.routes import routes
 
 
-class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixin, RecaptchaEnabledMixin, FormView):
+class ConfirmationView(
+    EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixin, RecaptchaEnabledMixin, MMWErrorHandlerMixin, FormView
+):
     template_name = "metro_mobility_wallet/confirmation.html"
     form_class = ContactInfoConfirmationForm
 
@@ -75,7 +77,7 @@ class ConfirmationView(EligibleSessionRequiredMixin, TermsAcceptanceRequiredMixi
         return super().form_invalid(form)
 
 
-class SuccessView(EligibleSessionRequiredMixin, TemplateView):
+class SuccessView(EligibleSessionRequiredMixin, MMWErrorHandlerMixin, TemplateView):
     template_name = "metro_mobility_wallet/success.html"
 
     def get(self, request, *args, **kwargs):
