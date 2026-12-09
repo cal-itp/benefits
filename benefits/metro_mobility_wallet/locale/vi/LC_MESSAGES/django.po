@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"POT-Creation-Date: 2026-12-09 20:30+0000\n"
 "Language: Vietnamese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,41 @@ msgstr "Email"
 
 msgid "Phone number"
 msgstr "Số điện thoại"
+
+msgid "Service is down"
+msgstr "Dịch vụ đang gián đoạn"
+
+msgid "Sorry! Service for this site is down."
+msgstr "Xin lỗi! Dịch vụ cho trang web này đang bị gián đoạn."
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr ""
+"Hệ thống sẽ sớm hoạt động trở lại. Vui lòng tải lại trang sau vài phút. "
+
+msgid "Page not found"
+msgstr "Không tìm thấy trang"
+
+msgid "Sorry! We can’t find that page."
+msgstr "Xin lỗi! Chúng tôi không tìm thấy trang đó."
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr ""
+"Trang bạn đang tìm kiếm có thể đã được chuyển sang vị trí khác hoặc không "
+"còn tồn tại. "
+
+msgid "We’re working on fixing a problem"
+msgstr "Chúng tôi đang nỗ lực khắc phục một sự cố."
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr ""
+"Ứng dụng Metro Mobility Wallet đang gặp lỗi và chúng tôi đang nỗ lực khắc "
+"phục. Vui lòng thử lại sau một thời gian ngắn. "
 
 msgid "How to apply"
 msgstr "Cách đăng ký"
@@ -182,6 +217,9 @@ msgstr "Nhập <a href=\"#%(field_id)s\">email</a> hợp lệ."
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "Nhập <a href=\"#%(field_id)s\">số điện thoại</a> hợp lệ."
+
+msgid "Try again"
+msgstr "Hãy thử lại"
 
 msgid "Translate"
 msgstr ""

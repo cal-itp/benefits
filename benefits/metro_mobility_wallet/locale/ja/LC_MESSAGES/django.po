@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 12:29+0000\n"
+"POT-Creation-Date: 2026-12-09 20:30+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,39 @@ msgstr "メール"
 
 msgid "Phone number"
 msgstr "電話番号"
+
+msgid "Service is down"
+msgstr "サービスがダウンしています"
+
+msgid "Sorry! Service for this site is down."
+msgstr "申し訳ありません！現在、このサイトのサービスはダウン’しています。"
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr ""
+"まもなくサービスが再開されます。数分後にページを再読み込みしてください。"
+
+msgid "Page not found"
+msgstr "ページが見つかりません"
+
+msgid "Sorry! We can’t find that page."
+msgstr "申し訳ありません！そのページが見つかりません。"
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr "お探しのページは別の場所にあるか、既に存在しない可能性があります。"
+
+msgid "We’re working on fixing a problem"
+msgstr "問題の修正に取り組んでいます。"
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr ""
+"Metro Mobility Wallet アプリに問題が発生しており、現在修正を行っております。"
+"しばらくしてからもう一度お試しください。"
 
 msgid "How to apply"
 msgstr "申請方法"
@@ -180,6 +213,9 @@ msgstr "有効な<a href=\"#%(field_id)s\">メールアドレス</a>を入力し
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "有効な<a href=\"#%(field_id)s\">電話番号</a>を入力してください。"
+
+msgid "Try again"
+msgstr "もう一度お試しください"
 
 msgid "Translate"
 msgstr ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"POT-Creation-Date: 2026-12-09 20:30+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,36 @@ msgstr "电子邮箱"
 
 msgid "Phone number"
 msgstr "电话号码"
+
+msgid "Service is down"
+msgstr "服务中断"
+
+msgid "Sorry! Service for this site is down."
+msgstr "抱歉！本站点的服务已中断。"
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr "系统应该很快恢复正常。请几分钟后刷新页面。"
+
+msgid "Page not found"
+msgstr "页面未找到"
+
+msgid "Sorry! We can’t find that page."
+msgstr "抱歉！无法找到该页面。"
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr "您要找的页面可能已经移动，或者已经不存在。"
+
+msgid "We’re working on fixing a problem"
+msgstr "我们正在努力解决一个问题。"
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr "Metro Mobility Wallet 应用程序出现问题，我们正在努力修复。请稍后再试。"
 
 msgid "How to apply"
 msgstr "如何申请"
@@ -174,6 +204,9 @@ msgstr "输入有效的<a href=\"#%(field_id)s\">电子邮箱</a>。"
 #, python-format
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "输入有效的<a href=\"#%(field_id)s\">电话号码</a>。"
+
+msgid "Try again"
+msgstr "再试一次"
 
 msgid "Translate"
 msgstr ""
