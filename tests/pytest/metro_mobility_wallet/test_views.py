@@ -245,3 +245,48 @@ class TestSuccessView:
         assert response.status_code == 200
         assert response.template_name == ["metro_mobility_wallet/success.html"]
         assert {"origin": reverse("metro_mobility_wallet:success")} in mock_session.update.call_args
+
+
+@pytest.mark.django_db
+class TestBaseErrorView:
+
+    @pytest.fixture
+    def view(self, app_request):
+        v = views.BaseErrorView()
+        v.setup(app_request)
+        return v
+
+    def test_template_inference(self):
+        v = views.BaseErrorView(status_code=420)
+        assert v.template_name == "420.html"
+
+    def test_dispatch__pageview_decorator(self, view, app_request, mocker):
+        """Verify pageview_decorator triggers analytics event."""
+        # patch the analytics module where it is USED (in middleware)
+        # to ensure the middleware instance sees the mock
+        mock_send = mocker.patch("benefits.core.middleware.analytics.send_event")
+
+        # mock the event creation itself to ensure it doesn't
+        # fail silently if app_request is missing analytics context.
+        mock_event = mocker.patch("benefits.core.middleware.analytics.ViewedPageEvent").return_value
+
+        # calling dispatch triggers the decorator chain
+        response = view.dispatch(app_request)
+
+        # TemplateResponses are lazy; rendering them ensures the
+        # decorator's process_response logic is fully realized.
+        if hasattr(response, "render"):
+            response.render()
+
+        mock_send.assert_called_once_with(mock_event)
+
+    def test_render_to_response__injects_status(self, view):
+        """Verifies the status code is correctly passed to the TemplateResponse."""
+        view.status_code = 420
+        response = view.render_to_response({})
+        assert response.status_code == 420
+
+    def test_post_is_get(self, view, app_request_post, mocker):
+        spy = mocker.patch.object(view, "get")
+        view.post(app_request_post)
+        spy.assert_called_once()
