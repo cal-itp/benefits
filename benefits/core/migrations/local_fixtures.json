@@ -202,6 +202,7 @@
       "supports_expiration": false,
       "expiration_days": null,
       "expiration_reenrollment_days": null,
+      "supports_custom_expiration": false,
       "display_order": 2
     }
   },
@@ -230,6 +231,7 @@
       "supports_expiration": false,
       "expiration_days": null,
       "expiration_reenrollment_days": null,
+      "supports_custom_expiration": false,
       "display_order": 4
     }
   },
@@ -259,6 +261,7 @@
       "supports_expiration": false,
       "expiration_days": null,
       "expiration_reenrollment_days": null,
+      "supports_custom_expiration": true,
       "display_order": 5
     }
   },
@@ -287,6 +290,7 @@
       "supports_expiration": true,
       "expiration_days": 5,
       "expiration_reenrollment_days": 3,
+      "supports_custom_expiration": false,
       "display_order": 3
     }
   },
@@ -316,6 +320,7 @@
       "supports_expiration": false,
       "expiration_days": null,
       "expiration_reenrollment_days": null,
+      "supports_custom_expiration": false,
       "display_order": 1
     }
   },
@@ -345,6 +350,7 @@
       "supports_expiration": false,
       "expiration_days": null,
       "expiration_reenrollment_days": null,
+      "supports_custom_expiration": true,
       "display_order": 6
     }
   },
