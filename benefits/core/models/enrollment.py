@@ -159,7 +159,8 @@ class EnrollmentFlow(models.Model):
     )
     supports_expiration = models.BooleanField(
         default=False,
-        help_text="Indicates if the enrollment expires on an automatically calculated timeframe. If selected, the two fields below must also be populated.",  # noqa: 501
+        verbose_name="Supports automatically calculated expiration",
+        help_text="Indicates if the enrollment expires on an automatically calculated timeframe. If selected, the two fields below must also be populated. Applies to both self-service and in-person (when “Supports manually entered expiration” is not checked below) enrollments.",  # noqa: 501
     )
     expiration_days = models.PositiveSmallIntegerField(
         null=True,
@@ -169,11 +170,12 @@ class EnrollmentFlow(models.Model):
     expiration_reenrollment_days = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
-        help_text="If the enrollment supports calculated expiration, number of days preceding the expiration date during which a user can re-enroll in the eligibilty.",  # noqa: E501
+        help_text="If the enrollment supports calculated expiration, number of days preceding the expiration date during which a user can re-enroll.",  # noqa: E501
     )
     supports_custom_expiration = models.BooleanField(
         default="False",
-        help_text="Indicates that a staff user should manually enter an expiration date during the in-person enrollment process. Ignored for self-service enrollments.",  # noqa: 501
+        verbose_name="Supports manually entered expiration",
+        help_text="Indicates that a staff user must enter an expiration date during the in-person enrollment process. Ignored for self-service enrollments.",  # noqa: 501
     )
     display_order = models.PositiveSmallIntegerField(default=0, blank=False, null=False)
 
