@@ -30,7 +30,6 @@ class InPersonEligibilityForm(forms.Form):
     cancel_url = routes.ADMIN_INDEX
 
     flow_field_error_message = "Choose an eligibility type"
-    verified_field_error_message = "Check the box to verify you have confirmed eligibility"
 
     def __init__(self, agency: models.TransitAgency, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -40,18 +39,6 @@ class InPersonEligibilityForm(forms.Form):
         flow_field = self.fields["flow"]
         flow_field.choices = [(f.id, f.label) for f in flows]
         flow_field.widget.attrs.update({"data-custom-validity": self.flow_field_error_message})
-
-        # dynamically add a BooleanField for each flow
-        for flow in flows:
-            field_id = f"verified_{flow.id}"
-            self.fields[field_id] = forms.BooleanField(
-                required=False,  # `clean()` will handle requiring the specific field
-                label=flow.in_person_policy,
-                widget=forms.widgets.CheckboxInput(attrs={"class": "d-none"}),  # start out hidden
-            )
-            field = self.fields[field_id]
-            field.hide = True
-            field.widget.attrs.update({"data-custom-validity": self.verified_field_error_message})
 
         self.use_custom_validity = True
 
@@ -63,8 +50,3 @@ class InPersonEligibilityForm(forms.Form):
 
         if not selected_flow:
             self.add_error(flow_field_name, self.flow_field_error_message)
-        else:
-            verified_field_name = f"verified_{selected_flow}"
-            verified = cleaned_data.get(verified_field_name)
-            if not verified:
-                self.add_error(verified_field_name, self.verified_field_error_message)
