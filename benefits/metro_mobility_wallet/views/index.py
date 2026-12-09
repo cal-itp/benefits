@@ -1,3 +1,4 @@
+from django.urls import reverse
 from django.views.generic import TemplateView
 
 from benefits.core import session
@@ -12,6 +13,7 @@ class IndexView(MMWErrorHandlerMixin, TemplateView):
 
     def get(self, request, *args, **kwargs):
         session.reset(request)
+        session.update(request, origin=reverse("metro_mobility_wallet:index"))
         mmw_session = Session(self.request)
         mmw_session.accepted_terms = False
         return super().get(request, *args, **kwargs)
