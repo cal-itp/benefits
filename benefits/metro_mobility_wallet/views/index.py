@@ -2,8 +2,9 @@ from django.urls import reverse
 from django.views.generic import TemplateView
 
 from benefits.core import session
-from benefits.metro_mobility_wallet.mixins import MMWErrorHandlerMixin
 from benefits.metro_mobility_wallet.session import Session
+
+from .mixins import MMWErrorHandlerMixin
 
 
 class IndexView(MMWErrorHandlerMixin, TemplateView):

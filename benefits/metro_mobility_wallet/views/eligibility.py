@@ -5,8 +5,9 @@ from benefits.core.context_processors import formatted_gettext_lazy as _
 from benefits.core.mixins import RecaptchaEnabledMixin
 from benefits.eligibility.views import CTAButton
 from benefits.metro_mobility_wallet.forms import TermsAcceptanceForm
-from benefits.metro_mobility_wallet.mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 from benefits.metro_mobility_wallet.session import Session
+
+from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 
 
 class TermsView(RecaptchaEnabledMixin, MMWErrorHandlerMixin, FormView):

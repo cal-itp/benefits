@@ -9,9 +9,10 @@ from benefits.core.mixins import EligibleSessionRequiredMixin, RecaptchaEnabledM
 from benefits.eligibility.views import CTAButton
 from benefits.metro_mobility_wallet.api import Client
 from benefits.metro_mobility_wallet.forms import ContactInfoConfirmationForm
-from benefits.metro_mobility_wallet.mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 from benefits.metro_mobility_wallet.models import SubmittableConfig
 from benefits.routes import routes
+
+from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 
 
 class ConfirmationView(

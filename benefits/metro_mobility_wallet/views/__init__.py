@@ -1,7 +1,8 @@
 from .eligibility import ApplyView, TermsView
 from .enrollment import ConfirmationView, SuccessView
-from .errors import BadRequestView, NotFoundView, ServerErrorView, SystemErrorView
+from .errors import BadRequestView, ForbiddenView, NotFoundView, ServerErrorView, SystemErrorView
 from .index import IndexView
+from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 
 __all__ = [
     "IndexView",
@@ -14,4 +15,6 @@ __all__ = [
     "ForbiddenView",
     "NotFoundView",
     "ServerErrorView",
+    "MMWErrorHandlerMixin",
+    "TermsAcceptanceRequiredMixin",
 ]
