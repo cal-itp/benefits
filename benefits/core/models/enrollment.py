@@ -158,15 +158,22 @@ class EnrollmentFlow(models.Model):
         help_text="The Eligibility API request details for this flow.",
     )
     supports_expiration = models.BooleanField(
-        default=False, help_text="Indicates if the enrollment expires or does not expire"
+        default=False,
+        help_text="Indicates if the enrollment expires on an automatically calculated timeframe. If selected, the two fields below must also be populated.",  # noqa: 501
     )
     expiration_days = models.PositiveSmallIntegerField(
-        null=True, blank=True, help_text="If the enrollment supports expiration, number of days before the eligibility expires"
+        null=True,
+        blank=True,
+        help_text="If the flow supports calculated expiration dates, how many days should the enrollment last before it expires?",  # noqa: 501
     )
     expiration_reenrollment_days = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
-        help_text="If the enrollment supports expiration, number of days preceding the expiration date during which a user can re-enroll in the eligibilty",  # noqa: E501
+        help_text="If the enrollment supports calculated expiration, number of days preceding the expiration date during which a user can re-enroll in the eligibilty.",  # noqa: E501
+    )
+    supports_custom_expiration = models.BooleanField(
+        default="False",
+        help_text="Indicates that a staff user should manually enter an expiration date during the in-person enrollment process. Ignored for self-service enrollments.",  # noqa: 501
     )
     display_order = models.PositiveSmallIntegerField(default=0, blank=False, null=False)
 
