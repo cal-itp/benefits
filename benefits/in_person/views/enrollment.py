@@ -15,6 +15,7 @@ from benefits.routes import routes
 
 
 class IndexView(SelfServiceEnrollmentIndexView):
+    """View that simply redirects to transit-processor-specific enrollment index route."""
 
     route_origin = routes.IN_PERSON_ENROLLMENT
 

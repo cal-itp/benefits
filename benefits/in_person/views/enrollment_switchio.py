@@ -8,6 +8,8 @@ from benefits.routes import routes
 
 
 class GatewayUrlView(SelfServiceGatewayUrlView):
+    """View handler for requesting a tokenization gateway registration from Switchio."""
+
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     route_redirect = switchio_routes.IN_PERSON_ENROLLMENT_SWITCHIO_INDEX
     route_server_error = routes.IN_PERSON_SERVER_ERROR
@@ -15,6 +17,8 @@ class GatewayUrlView(SelfServiceGatewayUrlView):
 
 
 class IndexView(mixins.CommonContextMixin, SelfServiceIndexView):
+    """View handler for the Switchio in-person enrollment page."""
+
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     form_class = forms.CardTokenizeSuccessForm
     route_enrollment_success = routes.IN_PERSON_ENROLLMENT_SUCCESS

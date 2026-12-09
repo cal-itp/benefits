@@ -14,7 +14,7 @@ class TokenView(SelfServiceTokenView):
 
 
 class IndexView(mixins.CommonContextMixin, SelfServiceIndexView):
-    """View handler for the in-person enrollment page."""
+    """View handler for the Littlepay in-person enrollment page."""
 
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     route_enrollment_success = routes.IN_PERSON_ENROLLMENT_SUCCESS

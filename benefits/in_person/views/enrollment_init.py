@@ -9,6 +9,8 @@ from benefits.routes import routes
 
 
 class IndexView(mixins.CommonContextMixin, InitRegisterView, FormView):
+    """View handler for the INIT in-person enrollment page."""
+
     enrollment_method = models.EnrollmentMethods.IN_PERSON
     form_class = enrollment_forms.CardTokenizeSuccessForm
 
