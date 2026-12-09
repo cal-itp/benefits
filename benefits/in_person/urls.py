@@ -16,9 +16,15 @@ urlpatterns = [
         name=routes.name(routes.IN_PERSON_ADDITIONAL_AGENCIES),
     ),
     path(
-        "eligibility/", admin.site.admin_view(views.EligibilityView.as_view()), name=routes.name(routes.IN_PERSON_ELIGIBILITY)
+        "eligibility/",
+        admin.site.admin_view(views.EligibilityIndexView.as_view()),
+        name=routes.name(routes.IN_PERSON_ELIGIBILITY),
     ),
-    path("enrollment/", admin.site.admin_view(views.EnrollmentView.as_view()), name=routes.name(routes.IN_PERSON_ENROLLMENT)),
+    path(
+        "enrollment/",
+        admin.site.admin_view(views.EnrollmentIndexView.as_view()),
+        name=routes.name(routes.IN_PERSON_ENROLLMENT),
+    ),
     path(
         "enrollment/error",
         admin.site.admin_view(views.SystemErrorView.as_view()),
@@ -31,12 +37,12 @@ urlpatterns = [
     ),
     path(
         "enrollment/init",
-        admin.site.admin_view(views.InitEnrollmentView.as_view()),
+        admin.site.admin_view(views.InitIndexView.as_view()),
         name=routes.name(init_routes.IN_PERSON_ENROLLMENT_INIT),
     ),
     path(
         "enrollment/littlepay",
-        admin.site.admin_view(views.LittlepayEnrollmentView.as_view()),
+        admin.site.admin_view(views.LittlepayIndexView.as_view()),
         name=routes.name(littlepay_routes.IN_PERSON_ENROLLMENT_LITTLEPAY_INDEX),
     ),
     path(
