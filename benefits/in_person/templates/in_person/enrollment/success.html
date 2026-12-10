@@ -13,7 +13,7 @@
     </div>
 
     <div>
-      {% if enrollment.supports_expiration %}
+      {% if enrollment.supports_expiration or enrollment.supports_custom_expiration %}
         <p>
           <span class="fw-bold my-3">This rider will enjoy a transit benefit until {{ enrollment.expires|date }}.</span> They will need to enroll again at that time to continue receiving reduced fares.
         </p>
