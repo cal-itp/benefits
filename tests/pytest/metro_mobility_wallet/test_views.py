@@ -257,21 +257,9 @@ class TestBaseErrorView:
         return v
 
     def test_dispatch__pageview_decorator(self, view, app_request, mocker):
-        """Verify pageview_decorator triggers analytics event."""
-        # patch the analytics module where it is USED (in middleware)
-        # to ensure the middleware instance sees the mock
-        mock_send = mocker.patch("benefits.core.middleware.analytics.send_event")
+        mock_session = mocker.patch("benefits.metro_mobility_wallet.views.errors.session")
 
-        # mock the event creation itself to ensure it doesn't
-        # fail silently if app_request is missing analytics context.
-        mock_event = mocker.patch("benefits.core.middleware.analytics.ViewedPageEvent").return_value
+        view.dispatch(app_request)
 
-        # calling dispatch triggers the decorator chain
-        response = view.dispatch(app_request)
-
-        # TemplateResponses are lazy; rendering them ensures the
-        # decorator's process_response logic is fully realized.
-        if hasattr(response, "render"):
-            response.render()
-
-        mock_send.assert_called_once_with(mock_event)
+        mock_session.uid.assert_called_once_with(app_request)
+        mock_session.update.assert_called_once_with(app_request, origin=reverse("metro_mobility_wallet:index"))

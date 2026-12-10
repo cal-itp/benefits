@@ -12,6 +12,8 @@ class BaseErrorView(BenefitsBaseErrorView):
 
     @method_decorator(pageview_decorator)
     def dispatch(self, request, *args, **kwargs):
+        session.uid(request)
+        session.update(request, origin=reverse("metro_mobility_wallet:index"))
         return super(BenefitsBaseErrorView, self).dispatch(request, *args, **kwargs)
 
 
@@ -42,7 +44,3 @@ class ServerErrorView(BaseErrorView):
 class UserErrorView(BaseErrorView):
     status_code = 200
     template_name = "metro_mobility_wallet/200-user-error.html"
-
-    def dispatch(self, request, *args, **kwargs):
-        session.update(request, origin=reverse("metro_mobility_wallet:index"))
-        return super().dispatch(request, *args, **kwargs)
