@@ -171,15 +171,60 @@ div.breadcrumbs {
   gap: 1rem;
 }
 
+.form-field-container.in-person-expiration-form {
+  display: flex;
+  flex-direction: row;
+  gap: calc(var(--grid-spacer) * 2)
+}
+
+.in-person-expiration-form label {
+  display: block;
+  margin-bottom: calc(var(--grid-spacer) / 2);
+  font-weight: var(--semi-bold-font-weight);
+}
+
+.in-person-expiration-form .required-label {
+  display: none;
+}
+
+.in-person-expiration-form #id_month {
+  width: calc(var(--grid-spacer) * 22);
+  height: calc(var(--grid-spacer) * 6);
+  padding: var(--grid-spacer) calc(var(--grid-spacer) * 2);
+}
+
+.in-person-expiration-form #id_year {
+  width: calc(var(--grid-spacer) * 9);
+  height: calc(var(--grid-spacer) * 6);
+  padding: var(--grid-spacer) calc(var(--grid-spacer) * 2);
+}
+
 .form-field-container.in-person-eligibility-form #id_flow {
   margin-top: 1rem;
 }
+
+/* General form stuff */
 
 label:has(input[type="radio"]) {
   padding: 0.5rem;
   display: flex;
   gap: 1rem;
   font-weight: 600;
+}
+
+input:not([type]),
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="tel"],
+textarea,
+select,
+.form-control,
+.vTextField {
+  border-color: var(--border-color);
+  border-radius: var(--border-radius);
 }
 
 input[type="radio"] {
@@ -201,4 +246,16 @@ label:has(input[type="radio"]:checked) {
 
 input:checked {
   accent-color: var(--primary-color);
+}
+
+input::placeholder,
+select:has(option[value=""]:checked) {
+  color: var(--placeholder-color);
+}
+
+select:focus,
+select:focus-visible {
+  outline: var(--focus-style-dark);
+  outline-offset: var(--focus-outline-offset);
+  box-shadow: none;
 }

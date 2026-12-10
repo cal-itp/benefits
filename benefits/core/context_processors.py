@@ -87,7 +87,7 @@ def enrollment(request):
     data = {
         "expires": expiry,
         "reenrollment": reenrollment,
-        "supports_expiration": flow.supports_expiration if flow else False,
+        "supports_expiration": flow.supports_expiration or flow.supports_custom_expiration if flow else False,
     }
 
     return {"enrollment": data}

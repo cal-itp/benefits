@@ -120,6 +120,11 @@ class Routes:
         return "in_person:eligibility"
 
     @property
+    def IN_PERSON_ENTER_EXPIRATION(self):
+        """In-person (e.g. agency assisted) manual expiration entry"""
+        return "in_person:expiration"
+
+    @property
     def IN_PERSON_ENROLLMENT(self):
         """In-person (e.g. agency assisted) enrollment"""
         return "in_person:enrollment"
