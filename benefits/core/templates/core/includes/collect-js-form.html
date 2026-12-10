@@ -44,5 +44,6 @@
       </div>
     </div>
   </div>
-  <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{% translate "Register your card" %}</button>
+  {% translate "Register your card" as default_cta %}
+  <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{{ cta|default:default_cta }}</button>
 </form>
