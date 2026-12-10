@@ -16,7 +16,10 @@ def mocked_sentry_sdk_module(mocker):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("viewname", [routes.IN_PERSON_ELIGIBILITY_SELECTION, routes.IN_PERSON_ENROLLMENT])
+@pytest.mark.parametrize(
+    "viewname",
+    [routes.IN_PERSON_ELIGIBILITY_SELECTION, routes.IN_PERSON_ELIGIBILITY_VERIFICATION, routes.IN_PERSON_ENROLLMENT],
+)
 def test_view_not_logged_in(client, viewname):
     path = reverse(viewname)
 
