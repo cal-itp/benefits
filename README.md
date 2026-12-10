@@ -26,7 +26,7 @@
 | benefits/core/mixins.py                                                                  |       49 |        2 |       10 |        0 |     97% |     75-76 |
 | benefits/core/models/\_\_init\_\_.py                                                     |        4 |        0 |        0 |        0 |    100% |           |
 | benefits/core/models/common.py                                                           |       52 |        2 |       14 |        0 |     97% |     91-92 |
-| benefits/core/models/enrollment.py                                                       |      133 |        3 |       12 |        3 |     96% |184, 192, 215 |
+| benefits/core/models/enrollment.py                                                       |      134 |        3 |       12 |        3 |     96% |193, 201, 224 |
 | benefits/core/models/transit.py                                                          |      161 |        0 |       30 |        1 |     99% | 270-\>281 |
 | benefits/core/recaptcha.py                                                               |       13 |        5 |        4 |        1 |     53% |     24-30 |
 | benefits/core/session.py                                                                 |      156 |        3 |       40 |        0 |     98% |     62-64 |
@@ -150,7 +150,7 @@
 | benefits/urls.py                                                                         |       51 |       11 |       10 |        4 |     72% |46-\>49, 49-\>88, 63, 66, 69, 72, 75-77, 89-91, 94-\>106, 100-102 |
 | benefits/views.py                                                                        |       33 |        0 |        0 |        0 |    100% |           |
 | benefits/wsgi.py                                                                         |        4 |        4 |        0 |        0 |      0% |     10-16 |
-| **TOTAL**                                                                                | **4105** |  **163** |  **628** |   **65** | **95%** |           |
+| **TOTAL**                                                                                | **4106** |  **163** |  **628** |   **65** | **95%** |           |
 
 
 ## Setup coverage badge
