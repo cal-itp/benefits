@@ -61,6 +61,11 @@ class VerificationView(mixins.CommonContextMixin, FormView):
             session.update(request, agency=agency)
         self.agency = agency
 
+        flow = session.flow(request)
+        if not flow:
+            return redirect(routes.IN_PERSON_ELIGIBILITY_SELECTION)
+        self.flow = flow
+
         return super().dispatch(request, *args, **kwargs)
 
     def get_form_kwargs(self):

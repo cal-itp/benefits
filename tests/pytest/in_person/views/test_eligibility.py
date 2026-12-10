@@ -101,6 +101,27 @@ class TestVerificationView:
         v.flow = mocked_session_flow(app_request)
         return v
 
+    def test_dispatch_no_agency_in_session(
+        self, view, mocked_session_module, mocked_transit_agency_class, model_TransitAgency
+    ):
+        view.agency = None
+        mocked_session_module.agency.return_value = None
+        mocked_transit_agency_class.for_user.return_value = model_TransitAgency
+
+        view.dispatch(view.request)
+
+        mocked_session_module.update.assert_called_once()
+        assert view.agency == model_TransitAgency
+
+    def test_dispatch_no_flow_in_session(self, view, mocked_session_module):
+        view.flow = None
+        mocked_session_module.flow.return_value = None
+
+        response = view.dispatch(view.request)
+
+        assert response.status_code == 302
+        assert response.url == reverse(routes.IN_PERSON_ELIGIBILITY_SELECTION)
+
     def test_get_form_kwargs(self, view):
         kwargs = view.get_form_kwargs()
         assert kwargs["flow"] == view.flow
