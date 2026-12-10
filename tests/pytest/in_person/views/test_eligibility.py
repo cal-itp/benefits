@@ -86,3 +86,48 @@ class TestIndexView:
 
         assert response.status_code == 302
         assert response.url == reverse(routes.IN_PERSON_ELIGIBILITY_VERIFICATION)
+
+
+@pytest.mark.django_db
+class TestVerificationView:
+    @pytest.fixture
+    def view(self, model_User, app_request, mocked_session_flow):
+        # manually attach a logged-in user to the request
+        app_request.user = model_User
+
+        v = views.VerificationView()
+        v.setup(app_request)
+        v.flow = mocked_session_flow(app_request)
+        return v
+
+    def test_get_form_kwargs(self, view):
+        kwargs = view.get_form_kwargs()
+        assert kwargs["flow"] == view.flow
+
+    def test_get_context_data(self, view):
+        context_data = view.get_context_data()
+        assert "title" in context_data
+
+    def test_form_valid(
+        self,
+        view,
+        mocker,
+        mocked_session_module,
+        mocked_eligibility_analytics_module,
+    ):
+        mock_form = mocker.Mock()
+        mock_form.cleaned_data = {"verified": True}
+        mocked_session_module.flow.return_value = view.flow
+
+        response = view.form_valid(mock_form)
+
+        mocked_session_module.update.assert_called_once_with(view.request, eligible=True)
+        mocked_eligibility_analytics_module.started_eligibility.assert_called_once_with(
+            view.request, view.flow, enrollment_method=models.EnrollmentMethods.IN_PERSON
+        )
+        mocked_eligibility_analytics_module.returned_success.assert_called_once_with(
+            view.request, view.flow, enrollment_method=models.EnrollmentMethods.IN_PERSON
+        )
+
+        assert response.status_code == 302
+        assert response.url == reverse(routes.IN_PERSON_ENROLLMENT)
