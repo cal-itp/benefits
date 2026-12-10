@@ -76,21 +76,6 @@ footer {
   }
 }
 
-/* Error summary component */
-.error-summary:focus {
-  outline: 2px solid #756fff;
-  outline-offset: 2px;
-}
-
-.error-summary-heading {
-  font-size: var(--font-size-16px);
-}
-
-.error-summary li,
-.error-summary a {
-  font-size: var(--font-size-16px) !important;
-}
-
 /* Language selector component */
 .lang-selector {
   background-color: transparent;
