@@ -10,19 +10,19 @@ from django.forms import widgets
 class FormControlMixin:
     """Mixin to apply customizations to Django form widgets.
 
-    Applies class="form-control" always, and pattern and placeholder attributes, if passed.
+    Applies class="form-control" always, and some other attributes if passed.
     """
 
     def __init__(self, pattern=None, placeholder=None, novalidate=False, **kwargs):
         super().__init__(**kwargs)
 
         self.attrs.update({"class": "form-control"})
+        if novalidate:
+            self.attrs.update({"novalidate": True})
         if pattern:
             self.attrs.update({"pattern": pattern})
         if placeholder:
             self.attrs.update({"placeholder": placeholder})
-        if novalidate:
-            self.attrs.update({"novalidate": True})
 
 
 class FormControlTextInput(FormControlMixin, widgets.TextInput):

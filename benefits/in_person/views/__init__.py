@@ -1,5 +1,5 @@
 from .core import AdditionalAgenciesView
-from .eligibility import IndexView as EligibilityIndexView
+from .eligibility import ExpirationView, IndexView as EligibilityIndexView
 from .enrollment import (
     IndexView as EnrollmentIndexView,
     ReenrollmentErrorView,
@@ -16,6 +16,7 @@ __all__ = [
     "AdditionalAgenciesView",
     "EligibilityIndexView",
     "EnrollmentIndexView",
+    "ExpirationView",
     "InitIndexView",
     "LittlepayIndexView",
     "LittlepayTokenView",
