@@ -24,7 +24,7 @@ def enroll(request, init_config: InitConfig, flow: EnrollmentFlow, group: InitGr
         already_enrolled = _is_already_enrolled(cardholder, group)
         existing_expiry = cardholder.FareCategoryExpiry if already_enrolled else None
 
-        decision = resolve_enrollment_decision(flow, already_enrolled, existing_expiry)
+        decision = resolve_enrollment_decision(request, flow, already_enrolled, existing_expiry)
         status = decision.status
 
         if decision.expiry_to_store is not None:
