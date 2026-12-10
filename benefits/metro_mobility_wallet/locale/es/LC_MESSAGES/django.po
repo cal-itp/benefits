@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-09 20:30+0000\n"
+"POT-Creation-Date: 2026-12-10 13:33+0000\n"
 "Language: Spanish\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -63,7 +63,7 @@ msgstr ""
 "La página que está buscando puede estar en otro lugar o puede que ya no "
 "exista."
 
-msgid "We’re working on fixing a problem"
+msgid "We’re working on fixing a problem."
 msgstr "Estamos trabajando para solucionar un problema."
 
 msgid ""
