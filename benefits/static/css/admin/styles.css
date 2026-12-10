@@ -301,3 +301,9 @@ a.sso-login-btn:hover {
     width: 10%;
   }
 }
+
+/* Django model change form overrides */
+
+.aligned .vCheckboxLabel {
+  width: auto;
+}
