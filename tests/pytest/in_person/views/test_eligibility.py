@@ -91,12 +91,13 @@ class TestIndexView:
 @pytest.mark.django_db
 class TestVerificationView:
     @pytest.fixture
-    def view(self, model_User, app_request, mocked_session_flow):
+    def view(self, model_User, app_request, mocked_session_agency, mocked_session_flow):
         # manually attach a logged-in user to the request
         app_request.user = model_User
 
         v = views.VerificationView()
         v.setup(app_request)
+        v.agency = mocked_session_agency(app_request)
         v.flow = mocked_session_flow(app_request)
         return v
 

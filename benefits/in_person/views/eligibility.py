@@ -52,6 +52,17 @@ class VerificationView(mixins.CommonContextMixin, FormView):
     template_name = "in_person/verification.html"
     form_class = forms.EligibilityVerificationForm
 
+    def dispatch(self, request, *args, **kwargs):
+        """Initialize session state before handling the request."""
+
+        agency = session.agency(request)
+        if not agency:
+            agency = TransitAgency.for_user(request.user)
+            session.update(request, agency=agency)
+        self.agency = agency
+
+        return super().dispatch(request, *args, **kwargs)
+
     def get_form_kwargs(self):
         """Return the keyword arguments for instantiating the form."""
 
