@@ -19,24 +19,6 @@
       }
     }
 
-    /*
-      the self-service loading screen is an overlay.
-      in admin we toggle the visibility of each block independently
-    */
-    const setLoadingVisibility = (visible) => {
-      const selfServiceOverlay = document.querySelector("#loading_registering");
-      const adminLoading =  document.querySelector(".loading");
-      const adminForm =  document.querySelector("#registration-form");
-
-      if (visible) {
-        selfServiceOverlay?.classList.remove("invisible");
-        adminLoading?.classList.remove("d-none");
-        adminForm?.classList.add("d-none");
-      } else {
-        selfServiceOverlay?.classList.add("invisible");
-      }
-    };
-
     const formHasInvalidInput = () => !(validFields.ccnumber && validFields.ccexp);
 
     const showErrorBanner = () => {
@@ -125,6 +107,7 @@
           showErrorBanner();
         } else {
           CollectJS.startPaymentRequest();
+          // self-service and in-person have unique implementations of this method
           setLoadingVisibility(true);
         }
       });

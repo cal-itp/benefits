@@ -12,10 +12,5 @@
     {% include "core/includes/form.html" with form=f suppress_recaptcha=True %}
   {% endfor %}
 
-  <div class="loading d-none">
-    <p id="loading-message" class="pt-3 px-3">Registering card for reduced fares</p>
-    <div class="progress progress-indeterminate">
-      <div class="progress-bar" role="progressbar" aria-label="progress bar"></div>
-    </div>
-  </div>
+  {% include "in_person/includes/loading.html" %}
 {% endblock flow-content %}
