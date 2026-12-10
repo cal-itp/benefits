@@ -139,7 +139,6 @@ class TestVerificationView:
     ):
         mock_form = mocker.Mock()
         mock_form.cleaned_data = {"verified": True}
-        mocked_session_module.flow.return_value = view.flow
 
         response = view.form_valid(mock_form)
 

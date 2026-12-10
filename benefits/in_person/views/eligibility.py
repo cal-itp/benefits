@@ -72,15 +72,14 @@ class VerificationView(mixins.CommonContextMixin, FormView):
         """Return the keyword arguments for instantiating the form."""
 
         kwargs = super().get_form_kwargs()
-        flow = session.flow(self.request)
-        kwargs["flow"] = flow
+        kwargs["flow"] = self.flow
         return kwargs
 
     def form_valid(self, form):
         """If the form is valid, set eligible session, and redirect."""
 
         session.update(self.request, eligible=True)
-        flow = session.flow(self.request)
+        flow = self.flow
         eligibility_analytics.started_eligibility(self.request, flow, enrollment_method=models.EnrollmentMethods.IN_PERSON)
         eligibility_analytics.returned_success(self.request, flow, enrollment_method=models.EnrollmentMethods.IN_PERSON)
         return redirect(routes.IN_PERSON_ENROLLMENT)
