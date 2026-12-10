@@ -72,7 +72,7 @@ class TestIndexView:
 
         context = view.get_context_data()
 
-        assert context["loading_message"] == "Registering this contactless card for reduced fares..."
+        assert context["loading_message"] == "Registering this contactless card for reduced fares…"
 
     def test_get__cancel_tokenize(self, view: views.SwitchioEnrollmentIndexView, app_request):
         app_request.GET = {"error": "canceled"}
