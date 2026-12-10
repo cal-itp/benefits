@@ -10,6 +10,11 @@
   {% include "core/includes/collect-js-scripts.html" %}
   {% include "core/includes/collect-js-form.html" %}
 
+  <div aria-live="polite">
+    {% translate "Registering your card for reduced fares" as registering %}
+    {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
+  </div>
+
   {% for f in forms %}
     {% if f.id == form_success %}
       {% include "core/includes/form.html" with form=f %}
