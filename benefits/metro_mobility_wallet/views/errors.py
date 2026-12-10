@@ -1,6 +1,8 @@
+from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.views.generic import TemplateView
 
+from benefits.core import session
 from benefits.core.middleware import pageview_decorator
 from benefits.views import BaseErrorView as BenefitsBaseErrorView
 
@@ -35,3 +37,12 @@ class NotFoundView(BaseErrorView):
 class ServerErrorView(BaseErrorView):
     status_code = 500
     template_name = "metro_mobility_wallet/500.html"
+
+
+class UserErrorView(BaseErrorView):
+    status_code = 200
+    template_name = "metro_mobility_wallet/200-user-error.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        session.update(request, origin=reverse("metro_mobility_wallet:index"))
+        return super().dispatch(request, *args, **kwargs)

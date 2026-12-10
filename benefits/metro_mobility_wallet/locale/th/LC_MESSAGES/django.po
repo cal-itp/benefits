@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 13:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Thai\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,23 @@ msgstr "อีเมล"
 
 msgid "Phone number"
 msgstr "หมายเลขโทรศัพท์"
+
+msgid "Start over"
+msgstr "เริ่มต้นใหม่"
+
+msgid "You may have reached this page on accident."
+msgstr "คุณอาจเข้ามาที่หน้าเว็บนี้โดยไม่ได้ตั้งใจ"
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr "ในการเริ่มต้น โปรดคลิกที่ปุ่มด้านล่างนี้ เพื่อเข้าสู่ขั้นตอนแรกของกระบวนการสมัคร"
+
+msgid "Apply with CalFresh"
+msgstr "สมัครโดยใช้ CalFresh"
+
+msgid "See other ways to apply"
+msgstr "ดูวิธีการสมัครรูปแบบอื่น ๆ"
 
 msgid "Service is down"
 msgstr "บริการขัดข้อง"
@@ -151,9 +168,6 @@ msgstr ""
 "โดยแพลตฟอร์มจะใช้ข้อมูลส่วนบุคคลของคุณเพื่อตรวจสอบสิทธิ์เท่านั้น "
 "โดยไม่มีการจัดเก็บข้อมูลดังกล่าวไว้แต่อย่างใด"
 
-msgid "See other ways to apply"
-msgstr "ดูวิธีการสมัครรูปแบบอื่น ๆ"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -219,9 +233,6 @@ msgstr "ลองอีกครั้ง"
 
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "สมัครโดยใช้ CalFresh"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "คุณสามารถสมัครใช้ Mobility Wallet ได้ หากคุณมี CalFresh"

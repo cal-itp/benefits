@@ -1,7 +1,6 @@
 import pytest
 from django.core.exceptions import BadRequest, PermissionDenied
 from django.http import Http404
-from django.urls import reverse
 from django.views import View
 
 from benefits.metro_mobility_wallet.views import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
@@ -21,11 +20,11 @@ class TestTermsAcceptanceRequiredMixin:
     def test_dispatch_without_accepted_terms(self, view, app_request, mocker):
         mock_session = mocker.patch("benefits.metro_mobility_wallet.views.mixins.Session")
         mock_session.return_value.accepted_terms = False
+        mock_user_error_view = mocker.patch("benefits.metro_mobility_wallet.views.mixins.UserErrorView.as_view")
 
         response = view.dispatch(app_request)
 
-        assert response.status_code == 302
-        assert response.url == reverse("metro_mobility_wallet:terms")
+        assert response == mock_user_error_view.return_value.return_value
 
     def test_dispatch_with_accepted_terms(self, view, app_request, mocker):
         mock_session = mocker.patch("benefits.metro_mobility_wallet.views.mixins.Session")

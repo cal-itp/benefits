@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 13:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Armenian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -34,6 +34,25 @@ msgstr "Էլ․փոստ"
 
 msgid "Phone number"
 msgstr "Հեռախոսի համար"
+
+msgid "Start over"
+msgstr "Սկսել նորից"
+
+msgid "You may have reached this page on accident."
+msgstr "Հնարավոր է՝ դուք պատահաբար եք հայտնվել այս էջում։"
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+"Գործընթացն սկսելու համար խնդրում ենք կտտացնել ներքևի կոճակը, և դուք "
+"կուղղորդվեք դեպի դիմումի սկիզբի էջը։"
+
+msgid "Apply with CalFresh"
+msgstr "Դիմել CalFresh-ով"
+
+msgid "See other ways to apply"
+msgstr "Դիմելու այլ եղանակներ"
 
 msgid "Service is down"
 msgstr "Ծառայությունը չի գործում"
@@ -158,9 +177,6 @@ msgstr ""
 "securely. The platform uses your personal information to check if you are "
 "eligible without retaining data."
 
-msgid "See other ways to apply"
-msgstr "Դիմելու այլ եղանակներ"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -226,9 +242,6 @@ msgstr "Կրկին փորձել"
 
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "Դիմել CalFresh-ով"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr ""

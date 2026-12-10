@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 13:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Korean\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,25 @@ msgstr "이메일"
 
 msgid "Phone number"
 msgstr "전화번호"
+
+msgid "Start over"
+msgstr "처음부터 다시 시작"
+
+msgid "You may have reached this page on accident."
+msgstr "실수로 이 페이지에 접속하셨을 수 있습니다."
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+"시작하시려면 아래 버튼을 클릭해 주세요. 그러면 신청 절차의 첫 화면으로 이동하"
+"게 됩니다."
+
+msgid "Apply with CalFresh"
+msgstr "CalFresh로 신청하기"
+
+msgid "See other ways to apply"
+msgstr "다른 신청 방법 보기"
 
 msgid "Service is down"
 msgstr "서비스 이용 불가"
@@ -152,9 +171,6 @@ msgstr ""
 "을 진행할 수 있습니다. 이 플랫폼은 귀하의 개인정보를 사용해 자격 여부를 확인"
 "하며, 해당 정보는 보관하지 않습니다."
 
-msgid "See other ways to apply"
-msgstr "다른 신청 방법 보기"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -219,9 +235,6 @@ msgstr "다시 시도"
 
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "CalFresh로 신청하기"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "CalFresh 혜택을 받고 계시면 모빌리티 월렛을 신청하실 수 있습니다"

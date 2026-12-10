@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 13:33+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Vietnamese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,25 @@ msgstr "Email"
 
 msgid "Phone number"
 msgstr "Số điện thoại"
+
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
+msgid "You may have reached this page on accident."
+msgstr "Có thể bạn đã vào nhầm trang này."
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+"Để bắt đầu, vui lòng nhấn vào nút bên dưới và bạn sẽ được chuyển đến đầu quy "
+"trình đăng ký."
+
+msgid "Apply with CalFresh"
+msgstr "Đăng ký bằng CalFresh"
+
+msgid "See other ways to apply"
+msgstr "Xem các cách đăng ký khác"
 
 msgid "Service is down"
 msgstr "Dịch vụ đang gián đoạn"
@@ -156,9 +175,6 @@ msgstr ""
 "riêng tư và an toàn. Nền tảng này sử dụng thông tin cá nhân của bạn để kiểm "
 "tra xem bạn có đủ điều kiện hay không mà không lưu giữ dữ liệu."
 
-msgid "See other ways to apply"
-msgstr "Xem các cách đăng ký khác"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -223,9 +239,6 @@ msgstr "Hãy thử lại"
 
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "Đăng ký bằng CalFresh"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "Bạn có thể đăng ký Wallet Mobility nếu bạn nhận CalFresh"
