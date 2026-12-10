@@ -46,7 +46,7 @@ class IndexView(mixins.CommonContextMixin, FormView):
         return redirect(routes.IN_PERSON_ELIGIBILITY_VERIFICATION)
 
 
-class VerificationView(FormView):
+class VerificationView(mixins.CommonContextMixin, FormView):
     """CBV for the in-person eligibility verification form."""
 
     template_name = "in_person/verification.html"
