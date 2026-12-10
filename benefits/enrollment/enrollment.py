@@ -62,16 +62,34 @@ def _calculate_reenrollment_start(expiry: datetime, reenrollment_days: int) -> d
 
 
 def resolve_enrollment_decision(
-    flow: models.EnrollmentFlow, already_enrolled: bool, existing_expiry: datetime | None
+    request, flow: models.EnrollmentFlow, already_enrolled: bool, existing_expiry: datetime | None
 ) -> EnrollmentDecision:
     """
     Make a (provider-agnostic) enrollment decision given the inputs based on:
 
-    - If the flow supports expiration or not
+    - If the flow supports expiration or not (and whether or not that is a manually-entered expiration)
     - If the user is already enrolled or not
     - If the enrollment has an existing expiry or not
     - If the existing expiry is valid, within the reenrollment window, or expired
     """
+
+    # flow supports manually-entered expiration for in-person enrollments
+    if flow.supports_custom_expiration:
+        if custom_expiry := session.enrollment_expiry(request):
+            # get timedelta of days between today and custom_expiry in number of days
+            today = datetime.now(tz=timezone.get_default_timezone()).replace(hour=0, minute=0, second=0, microsecond=0)
+            days = (custom_expiry - today).days
+            new_expiry = _calculate_expiry(days)
+            return EnrollmentDecision(
+                status=Status.SUCCESS,
+                expiry_to_store=new_expiry,
+                expiry_to_send=new_expiry,
+                should_enroll=True,
+            )
+        else:
+            # raise some kind of error about not having a new expiration date in the session
+            ...
+
     # flow does not support expiration
     if not flow.supports_expiration:
         if not already_enrolled:
