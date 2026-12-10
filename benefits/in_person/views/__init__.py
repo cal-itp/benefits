@@ -1,5 +1,5 @@
 from .core import AdditionalAgenciesView
-from .eligibility import IndexView as EligibilityIndexView
+from .eligibility import IndexView as EligibilityIndexView, VerificationView
 from .enrollment import (
     IndexView as EnrollmentIndexView,
     ReenrollmentErrorView,
@@ -26,4 +26,5 @@ __all__ = [
     "SwitchioEnrollmentIndexView",
     "SwitchioGatewayUrlView",
     "SystemErrorView",
+    "VerificationView",
 ]

@@ -70,7 +70,7 @@ class BenefitsAdminSite(AdminSite):
                         "start_url": (
                             routes.IN_PERSON_ADDITIONAL_AGENCIES
                             if agency.group_agencies(only_active=False)
-                            else routes.IN_PERSON_ELIGIBILITY
+                            else routes.IN_PERSON_ELIGIBILITY_SELECTION
                         ),
                     }
                 )

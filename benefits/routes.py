@@ -115,9 +115,14 @@ class Routes:
         return "in_person:additional_agencies"
 
     @property
-    def IN_PERSON_ELIGIBILITY(self):
-        """In-person (e.g. agency assisted) eligibility"""
+    def IN_PERSON_ELIGIBILITY_SELECTION(self):
+        """In-person (e.g. agency assisted) eligibility selection"""
         return "in_person:eligibility"
+
+    @property
+    def IN_PERSON_ELIGIBILITY_VERIFICATION(self):
+        """In-person (e.g. agency assisted) eligibility"""
+        return "in_person:eligibility_verification"
 
     @property
     def IN_PERSON_ENROLLMENT(self):

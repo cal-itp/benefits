@@ -18,10 +18,10 @@ class EligibilityPolicy:
     details: str
 
 
-class InPersonEligibilityForm(forms.Form):
-    """Form to capture eligibility for in-person verification flow selection."""
+class EligibilitySelectionForm(forms.Form):
+    """Form to capture selection for in-person enrollment flow."""
 
-    action_url = routes.IN_PERSON_ELIGIBILITY
+    action_url = routes.IN_PERSON_ELIGIBILITY_SELECTION
     id = "form-flow-selection"
     method = "POST"
 
@@ -50,3 +50,24 @@ class InPersonEligibilityForm(forms.Form):
 
         if not selected_flow:
             self.add_error(flow_field_name, self.flow_field_error_message)
+
+
+class EligibilityVerificationForm(forms.Form):
+    """Form to capture verification of in-person eligibility."""
+
+    action_url = routes.IN_PERSON_ELIGIBILITY_VERIFICATION
+    id = "form-flow-verification"
+    method = "POST"
+
+    cancel_url = routes.ADMIN_INDEX
+
+    def __init__(self, flow: models.EnrollmentFlow, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.classes = "in-person-eligibility-form"
+
+        self.fields["verified"] = forms.BooleanField(
+            required=True,
+            label=flow.in_person_policy,
+            widget=forms.widgets.CheckboxInput,
+        )
