@@ -245,3 +245,21 @@ class TestSuccessView:
         assert response.status_code == 200
         assert response.template_name == ["metro_mobility_wallet/success.html"]
         assert {"origin": reverse("metro_mobility_wallet:success")} in mock_session.update.call_args
+
+
+@pytest.mark.django_db
+class TestBaseErrorView:
+
+    @pytest.fixture
+    def view(self, app_request):
+        v = views.BaseErrorView()
+        v.setup(app_request)
+        return v
+
+    def test_dispatch__pageview_decorator(self, view, app_request, mocker):
+        mock_session = mocker.patch("benefits.metro_mobility_wallet.views.errors.session")
+
+        view.dispatch(app_request)
+
+        mock_session.uid.assert_called_once_with(app_request)
+        mock_session.update.assert_called_once_with(app_request, origin=reverse("metro_mobility_wallet:index"))

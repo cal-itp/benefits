@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 12:29+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,58 @@ msgstr "メール"
 
 msgid "Phone number"
 msgstr "電話番号"
+
+msgid "Start over"
+msgstr "やり直す"
+
+msgid "You may have reached this page on accident."
+msgstr "このページに誤ってアクセスされた可能性があります。"
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+"まずは、下のボタンをクリックしてください。申請手続きの開始ページへ移動しま"
+"す。"
+
+msgid "Apply with CalFresh"
+msgstr "CalFresh で申請"
+
+msgid "See other ways to apply"
+msgstr "その他の申請方法を見る"
+
+msgid "Service is down"
+msgstr "サービスがダウンしています"
+
+msgid "Sorry! Service for this site is down."
+msgstr "申し訳ありません！現在、このサイトのサービスはダウン’しています。"
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr ""
+"まもなくサービスが再開されます。数分後にページを再読み込みしてください。"
+
+msgid "Page not found"
+msgstr "ページが見つかりません"
+
+msgid "Sorry! We can’t find that page."
+msgstr "申し訳ありません！そのページが見つかりません。"
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr "お探しのページは別の場所にあるか、既に存在しない可能性があります。"
+
+msgid "We’re working on fixing a problem."
+msgstr "問題の修正に取り組んでいます。"
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr ""
+"Metro Mobility Wallet アプリに問題が発生しており、現在修正を行っております。"
+"しばらくしてからもう一度お試しください。"
 
 msgid "How to apply"
 msgstr "申請方法"
@@ -121,9 +173,6 @@ msgstr ""
 "サービスへのサインインや本人確認を行うことができます。プラットフォームは、利"
 "用資格の確認に個人情報を使用しますが、そのデータを保持することはありません。"
 
-msgid "See other ways to apply"
-msgstr "その他の申請方法を見る"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -181,11 +230,11 @@ msgstr "有効な<a href=\"#%(field_id)s\">メールアドレス</a>を入力し
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "有効な<a href=\"#%(field_id)s\">電話番号</a>を入力してください。"
 
+msgid "Try again"
+msgstr "もう一度お試しください"
+
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "CalFresh で申請"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "CalFresh を受給している場合は、モビリティ ウォレットを申請できます"

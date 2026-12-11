@@ -1,0 +1,16 @@
+{% extends "metro_mobility_wallet/error-base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  {% translate "Service is down" %}
+{% endblock page-title %}
+
+{% block headline-text %}
+  {% translate "We’re working on fixing a problem." %}
+{% endblock headline-text %}
+
+{% block paragraphs %}
+  <p>
+    {% translate "There is a problem with the Metro Mobility Wallet application, and we’re working to fix it. Please try again in a little while." %}
+  </p>
+{% endblock paragraphs %}
