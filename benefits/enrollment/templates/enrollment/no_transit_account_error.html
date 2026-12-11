@@ -1,0 +1,24 @@
+{% extends "error-base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  Unknown card
+{% endblock page-title %}
+
+{% block nav-buttons %}
+  {% if authentication and authentication.sign_out_link_template %}
+    {% include authentication.sign_out_link_template %}
+  {% endif %}
+{% endblock nav-buttons %}
+
+{% block headline-text %}
+  Unable to register card for discounted fares
+{% endblock headline-text %}
+
+{% block paragraphs %}
+  <p>Please tap this card on {{ agency.short_name }} and try again.</p>
+{% endblock paragraphs %}
+
+{% block call-to-action-button %}
+  {% include "core/includes/button--index.html" %}
+{% endblock call-to-action-button %}

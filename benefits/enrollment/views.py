@@ -105,6 +105,12 @@ class ReenrollmentErrorView(FlowSessionRequiredMixin, EligibleSessionRequiredMix
         return super().get(request, *args, **kwargs)
 
 
+class NoTransitAccountErrorView(FlowSessionRequiredMixin, EligibleSessionRequiredMixin, TemplateView):
+    """View handler for registration failure due to the tokenized card not being associated with an existing TransitAccount."""
+
+    template_name = "enrollment/no_transit_account_error.html"
+
+
 class RetryView(AgencySessionRequiredMixin, FlowSessionRequiredMixin, EligibleSessionRequiredMixin, TemplateView):
     """View handler for a recoverable failure condition."""
 
