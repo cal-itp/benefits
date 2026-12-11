@@ -93,12 +93,12 @@
 | benefits/enrollment\_switchio/views.py                                                   |      115 |        0 |       28 |        2 |     99% |108-\>119, 116-\>119 |
 | benefits/in\_person/\_\_init\_\_.py                                                      |        0 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/apps.py                                                              |        4 |        0 |        0 |        0 |    100% |           |
-| benefits/in\_person/forms.py                                                             |       39 |        9 |        6 |        0 |     71% |     59-70 |
+| benefits/in\_person/forms.py                                                             |       37 |        5 |        2 |        0 |     82% |     46-52 |
 | benefits/in\_person/mixins.py                                                            |        7 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/urls.py                                                              |        9 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/views/\_\_init\_\_.py                                                |        7 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/views/core.py                                                        |        5 |        0 |        0 |        0 |    100% |           |
-| benefits/in\_person/views/eligibility.py                                                 |       33 |        0 |        2 |        0 |    100% |           |
+| benefits/in\_person/views/eligibility.py                                                 |       55 |        0 |        6 |        0 |    100% |           |
 | benefits/in\_person/views/enrollment.py                                                  |       38 |        0 |        2 |        0 |    100% |           |
 | benefits/in\_person/views/enrollment\_init.py                                            |       16 |        0 |        0 |        0 |    100% |           |
 | benefits/in\_person/views/enrollment\_littlepay.py                                       |       20 |        0 |        0 |        0 |    100% |           |
@@ -143,14 +143,14 @@
 | benefits/oauth/middleware.py                                                             |       23 |        0 |        6 |        0 |    100% |           |
 | benefits/oauth/urls.py                                                                   |       12 |        0 |        0 |        0 |    100% |           |
 | benefits/oauth/views.py                                                                  |        8 |        0 |        0 |        0 |    100% |           |
-| benefits/routes.py                                                                       |       95 |        0 |        0 |        0 |    100% |           |
+| benefits/routes.py                                                                       |       98 |        0 |        0 |        0 |    100% |           |
 | benefits/secrets.py                                                                      |       48 |        8 |       10 |        1 |     81% |     90-99 |
 | benefits/sentry.py                                                                       |       55 |       12 |       10 |        1 |     80% |16, 21-22, 27, 31-32, 60-61, 93-118 |
 | benefits/settings.py                                                                     |      139 |       11 |       26 |       10 |     87% |112, 117-120, 144-\>149, 160-\>163, 183, 408, 418, 424, 433, 457-458 |
 | benefits/urls.py                                                                         |       51 |       11 |       10 |        4 |     72% |46-\>49, 49-\>88, 63, 66, 69, 72, 75-77, 89-91, 94-\>106, 100-102 |
 | benefits/views.py                                                                        |       33 |        0 |        0 |        0 |    100% |           |
 | benefits/wsgi.py                                                                         |        4 |        4 |        0 |        0 |      0% |     10-16 |
-| **TOTAL**                                                                                | **4106** |  **163** |  **628** |   **65** | **95%** |           |
+| **TOTAL**                                                                                | **4129** |  **159** |  **628** |   **65** | **95%** |           |
 
 
 ## Setup coverage badge
