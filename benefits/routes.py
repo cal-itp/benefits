@@ -55,6 +55,11 @@ class Routes:
         return OAuthRoutes.route("system_error")
 
     @property
+    def OAUTH_FAILURE_TO_PROOF(self):
+        """OAuth error due to failure to proof."""
+        return OAuthRoutes.failure_to_proof
+
+    @property
     def ADDITIONAL_AGENCIES(self):
         """For agencies that participate in a group, user acknowledges bulk enrollment."""
         return "core:additional-agencies"
