@@ -71,3 +71,8 @@ class EligibilityVerificationForm(forms.Form):
             label=flow.in_person_policy,
             widget=forms.widgets.CheckboxInput,
         )
+        self.fields["eligible"] = forms.BooleanField(
+            required=True,
+            label="I verified the rider is eligible based on the policy above.",
+            widget=forms.widgets.CheckboxInput,
+        )
