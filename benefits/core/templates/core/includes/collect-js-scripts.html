@@ -19,13 +19,6 @@
       }
     }
 
-    const setLoadingVisibility = (visible) => {
-      const overlay = document.querySelector("#loading_registering");
-      visible
-        ? overlay.classList.remove("invisible")
-        : overlay.classList.add("invisible");
-    };
-
     const formHasInvalidInput = () => !(validFields.ccnumber && validFields.ccexp);
 
     const showErrorBanner = () => {
@@ -114,6 +107,7 @@
           showErrorBanner();
         } else {
           CollectJS.startPaymentRequest();
+          // self-service and in-person have unique implementations of this method
           setLoadingVisibility(true);
         }
       });

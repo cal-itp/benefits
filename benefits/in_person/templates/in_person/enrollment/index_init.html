@@ -6,9 +6,11 @@
 
 {% block flow-content %}
   {% include "core/includes/collect-js-scripts.html" %}
-  <div class="p-4">{% include "core/includes/collect-js-form.html" %}</div>
+  <div id="registration-form" class="p-4">{% include "core/includes/collect-js-form.html" with cta="Register card" %}</div>
 
   {% for f in forms %}
     {% include "core/includes/form.html" with form=f suppress_recaptcha=True %}
   {% endfor %}
+
+  {% include "in_person/includes/loading.html" %}
 {% endblock flow-content %}

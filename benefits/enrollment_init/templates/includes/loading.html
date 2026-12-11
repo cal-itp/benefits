@@ -1,0 +1,15 @@
+{% load i18n %}
+
+<script nonce="{{ request.csp_nonce }}">
+  // called by collect-js-scripts.html
+  const setLoadingVisibility = (visible) => {
+      const overlay = document.querySelector("#loading_registering");
+      visible
+        ? overlay.classList.remove("invisible")
+        : overlay.classList.add("invisible");
+    }
+</script>
+<div aria-live="polite">
+  {% translate "Registering your card for reduced fares" as registering %}
+  {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
+</div>

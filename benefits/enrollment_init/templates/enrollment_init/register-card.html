@@ -9,6 +9,7 @@
 {% block inner-content %}
   {% include "core/includes/collect-js-scripts.html" %}
   {% include "core/includes/collect-js-form.html" %}
+  {% include "includes/loading.html" %}
 
   {% for f in forms %}
     {% if f.id == form_success %}

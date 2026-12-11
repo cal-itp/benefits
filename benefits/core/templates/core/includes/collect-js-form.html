@@ -44,9 +44,6 @@
       </div>
     </div>
   </div>
-  <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{% translate "Register your card" %}</button>
-  <div aria-live="polite">
-    {% translate "Registering your card for reduced fares" as registering %}
-    {% include "core/includes/loading-screen.html" with id="loading_registering" text=registering %}
-  </div>
+  {% translate "Register your card" as default_cta %}
+  <button class="btn btn-lg btn-primary mt-5" id="tokenizeButton" type="button">{{ cta|default:default_cta }}</button>
 </form>

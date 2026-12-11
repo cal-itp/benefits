@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-08 07:56-0800\n"
+"POT-Creation-Date: 2026-12-10 10:03-0800\n"
 "Language: English\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -247,9 +247,6 @@ msgid "Please enter an expiration date in a MM/YY format."
 msgstr ""
 
 msgid "Register your card"
-msgstr ""
-
-msgid "Registering your card for reduced fares"
 msgstr ""
 
 msgid "Sign out of Login.gov"
@@ -706,6 +703,9 @@ msgid "Eligibility confirmation"
 msgstr ""
 
 msgid "Confirming your identity and eligibility"
+msgstr ""
+
+msgid "Registering your card for reduced fares"
 msgstr ""
 
 msgid "You are eligible for a reduced fare!"

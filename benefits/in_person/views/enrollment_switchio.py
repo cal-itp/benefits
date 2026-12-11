@@ -37,7 +37,7 @@ class IndexView(mixins.CommonContextMixin, SelfServiceIndexView):
         context = super().get_context_data(**kwargs)
 
         if self.request.GET.get("state") == "tokenize":
-            message = "Registering this contactless card for reduced fares..."
+            message = "Registering this contactless card for reduced fares…"
         else:
             message = "Connecting with payment processor..."
 
