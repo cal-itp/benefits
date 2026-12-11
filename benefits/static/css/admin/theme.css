@@ -160,9 +160,6 @@ div.breadcrumbs {
   flex-direction: row-reverse; /* Checkbox form fields should show the checkbox first, then label */
   justify-content: start;
   gap: 1rem;
-  padding: 1.5rem 1.625rem 0;
-  border-top: 1px solid var(--bs-secondary);
-  margin: 1rem -1rem 0;
 }
 
 .form-field-container.in-person-eligibility-form {

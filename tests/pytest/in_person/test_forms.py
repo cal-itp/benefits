@@ -1,7 +1,7 @@
 import pytest
 
 from benefits.core import models
-from benefits.in_person.forms import InPersonEligibilityForm
+from benefits.in_person.forms import EligibilitySelectionForm
 
 
 @pytest.mark.django_db
@@ -19,7 +19,7 @@ def test_eligibility_logged_in_filtering_flows(model_TransitAgency):
     )
     model_TransitAgency.enrollment_flows.set([self_service, in_person, both])
     model_TransitAgency.save()
-    form = InPersonEligibilityForm(agency=model_TransitAgency)
+    form = EligibilitySelectionForm(agency=model_TransitAgency)
 
     filtered_flow_ids = [choice[0] for choice in form.fields["flow"].choices]
 

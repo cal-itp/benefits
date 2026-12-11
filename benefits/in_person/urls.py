@@ -18,7 +18,12 @@ urlpatterns = [
     path(
         "eligibility/",
         admin.site.admin_view(views.EligibilityIndexView.as_view()),
-        name=routes.name(routes.IN_PERSON_ELIGIBILITY),
+        name=routes.name(routes.IN_PERSON_ELIGIBILITY_SELECTION),
+    ),
+    path(
+        "eligibility/verification",
+        admin.site.admin_view(views.VerificationView.as_view()),
+        name=routes.name(routes.IN_PERSON_ELIGIBILITY_VERIFICATION),
     ),
     path(
         "enrollment/",
