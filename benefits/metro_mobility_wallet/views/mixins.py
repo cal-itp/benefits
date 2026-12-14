@@ -1,5 +1,6 @@
 import logging
 
+import sentry_sdk
 from django.core.exceptions import BadRequest, PermissionDenied
 from django.http import Http404
 
@@ -42,5 +43,6 @@ class MMWErrorHandlerMixin:
             return ForbiddenView.as_view()(request)
         except Http404:
             return NotFoundView.as_view()(request)
-        except Exception:
+        except Exception as e:
+            sentry_sdk.capture_exception(e)
             return ServerErrorView.as_view()(request)

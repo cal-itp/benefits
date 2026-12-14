@@ -16,7 +16,7 @@ from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 
 
 class ConfirmationView(
-    TermsAcceptanceRequiredMixin, EligibleSessionRequiredMixin, RecaptchaEnabledMixin, MMWErrorHandlerMixin, FormView
+    MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin, EligibleSessionRequiredMixin, RecaptchaEnabledMixin, FormView
 ):
     template_name = "metro_mobility_wallet/confirmation.html"
     form_class = ContactInfoConfirmationForm
@@ -78,7 +78,7 @@ class ConfirmationView(
         return super().form_invalid(form)
 
 
-class SuccessView(TermsAcceptanceRequiredMixin, EligibleSessionRequiredMixin, MMWErrorHandlerMixin, TemplateView):
+class SuccessView(MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin, EligibleSessionRequiredMixin, TemplateView):
     template_name = "metro_mobility_wallet/success.html"
 
     def get(self, request, *args, **kwargs):

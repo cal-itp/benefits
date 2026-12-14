@@ -10,7 +10,7 @@ from benefits.metro_mobility_wallet.session import Session
 from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
 
 
-class TermsView(RecaptchaEnabledMixin, MMWErrorHandlerMixin, FormView):
+class TermsView(MMWErrorHandlerMixin, RecaptchaEnabledMixin, FormView):
     template_name = "metro_mobility_wallet/terms.html"
     form_class = TermsAcceptanceForm
 
@@ -21,7 +21,7 @@ class TermsView(RecaptchaEnabledMixin, MMWErrorHandlerMixin, FormView):
         return redirect("metro_mobility_wallet:apply")
 
 
-class ApplyView(TermsAcceptanceRequiredMixin, MMWErrorHandlerMixin, TemplateView):
+class ApplyView(MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin, TemplateView):
     template_name = "metro_mobility_wallet/apply.html"
 
     def get_context_data(self, **kwargs):
