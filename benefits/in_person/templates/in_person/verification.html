@@ -1,11 +1,26 @@
 {% extends "admin/flow-base.html" %}
 
 {% block flow-content %}
-  <div class="p-3">
-    <h3 class="h5 mb-2">Check ID</h3>
-    <p class="mb-3">Please check the rider's ID.</p>
-    {% include "core/includes/form.html" with form=form %}
-  </div>
+  {% url form.action_url as form_action %}
+
+  <form id="{{ form.id }}" action="{{ form_action }}" method="{{ form.method | default:"post" | upper }}" novalidate>
+    {% csrf_token %}
+
+    <div class="p-3 border border-top-0 border-start-0 border-end-0 border-secondary">
+      <h3 class="h5 mb-2">Check ID</h3>
+      <p class="mb-3">Please check the rider's ID.</p>
+      <div class="form-field-container {{ form.classes }}">
+        {% include "core/includes/form-field.html" with field=form.verified %}
+      </div>
+    </div>
+    <div class="p-3 border border-top-0 border-start-0 border-end-0 border-secondary">
+      <h3 class="h5 mb-2">Verify eligibility</h3>
+      <p class="mb-3">Please confirm the rider has a Medicare card.</p>
+      <div class="form-field-container {{ form.classes }}">
+        {% include "core/includes/form-field.html" with field=form.eligible %}
+      </div>
+    </div>
+  </form>
   <div class="row d-flex justify-content-start p-3 pt-8">
     <div class="col-6">
       {% url form.cancel_url as url_cancel %}
