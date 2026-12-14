@@ -93,3 +93,8 @@ class EnrollmentFlowForm(forms.ModelForm):
 class SortableEnrollmentFlowAdmin(StaffPermissionMixin, SortableAdminMixin, admin.ModelAdmin):
     list_display = ("system_name", "label")
     form = EnrollmentFlowForm
+
+
+class EnrollmentFlowChoiceField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, obj: EnrollmentFlow) -> str:
+        return obj.system_name
