@@ -15,7 +15,7 @@
     </div>
     <div class="p-3 border border-top-0 border-start-0 border-end-0 border-secondary">
       <h3 class="h5 mb-2">Verify eligibility</h3>
-      <p class="mb-3">Please confirm the rider has a Medicare card.</p>
+      <p class="mb-3">{{ flow.in_person_policy|safe }}</p>
       <div class="form-field-container {{ form.classes }}">
         {% include "core/includes/form-field.html" with field=form.eligible %}
       </div>

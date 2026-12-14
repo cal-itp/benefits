@@ -68,7 +68,7 @@ class EligibilityVerificationForm(forms.Form):
 
         self.fields["verified"] = forms.BooleanField(
             required=True,
-            label=flow.in_person_policy,
+            label="I confirmed the rider’s identity using a government-issued photo ID.",
             widget=forms.widgets.CheckboxInput,
         )
         self.fields["eligible"] = forms.BooleanField(
