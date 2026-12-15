@@ -136,7 +136,7 @@ ul.errorlist li {
   margin-right: var(--grid-spacer);
 }
 [aria-invalid="true"] {
-  border-color: var(--dsdl-red-60);
+  border-color: var(--dsdl-red-60) !important;
 }
 
 /* General form stuff */

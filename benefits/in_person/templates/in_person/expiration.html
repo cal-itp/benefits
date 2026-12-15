@@ -18,6 +18,9 @@
     <h3 class="h5 mb-3">Enter expiration date</h3>
     <p class="mb-4-5">Copy over the expiration date from the {{ flow }}.</p>
     {% include "core/includes/form.html" with form=form novalidate=True %}
+    <ul class="errorlist">
+      <li class="{% if not form.non_field_errors %}d-none{% endif %}" id="error_inline">{{ form.non_field_errors.0 }}</li>
+    </ul>
   </div>
   <div class="row d-flex justify-content-start p-3 pt-8">
     <div class="col-6">
@@ -40,116 +43,88 @@
       const monthInput = document.querySelector("#{{ form.month.id_for_label }}");
       const yearInput = document.querySelector("#{{ form.year.id_for_label }}");
       const errorSummary = document.querySelector("#error-summary");
-
-      function clear_inline_validity_month() {
-        monthInput.removeAttribute("aria-invalid");
-        if (monthInlineErrorElem = document.querySelector("#id_month_error")) {
-          monthInlineErrorElem.remove();
-        }
-      }
-      function clear_inline_validity_year() {
-        yearInput.removeAttribute("aria-invalid");
-        if (yearInlineErrorElem = document.querySelector("#id_year_error")) {
-          yearInlineErrorElem.remove();
-        }
-      }
+      const inlineErr = document.querySelector("#error_inline");
+      const monthErrMsg = "{{ form.month_message|escapejs }}";
+      const yearErrMsg = "{{ form.year_message|escapejs }}";
+      const bothErrMsg = "{{ form.both_message|escapejs }}";
 
       // Auto-focus summary on page load if rendered by server-side validation
-      if (errorSummary && !errorSummary.classList.contains("d-none")) {
+      if (!errorSummary.classList.contains("d-none")) {
         errorSummary.focus();
       }
 
-      // Add invalid listeners to fields
-      monthErrorInline = '<ul class="errorlist" id="id_month_error"><li>{{ form.month_message|escapejs }}</li></ul>';
-      monthInput.addEventListener("invalid", function () {
+      // if a non-field error is present on the page at load (from back-end validation),
+      // set both fields to invalid for styling purposes
+      if (inlineErr.innerText !== "") {
+        monthInput.setAttribute("aria-invalid", true);
+        yearInput.setAttribute("aria-invalid", true);
+      }
+
+      const checkMonth = (event) => checkFieldValidity(event, monthErrMsg);
+      const checkYear = (event) => checkFieldValidity(event, yearErrMsg);
+
+      function checkFieldValidity (event, msg) {
+        if (event.target.checkValidity()) {
+          event.target.removeAttribute("aria-invalid");
+
+          // only hide the inline error if the current msg is genuinely stale
+          if (inlineErr.innerText === msg) inlineErr.classList.add('d-none');
+        }
+      }
+
+      const updateMonth = (event) => updateInvalidField(event, monthErrMsg);
+      const updateYear = (event) => updateInvalidField(event, yearErrMsg);
+
+      function updateInvalidField (event, msg) {
+        // suppress the built-in browser tooltip
         event.preventDefault();
 
-        // Style the field
-        this.setAttribute("aria-invalid", true);
+        // Style the field itself
+        event.target.setAttribute("aria-invalid", true);
 
-        // Display inline error below field, if necessary
-        if (!document.querySelector("#id_month_error")) {
-          this.insertAdjacentHTML("afterend", monthErrorInline);
-        }
-      });
-      yearErrorInline = '<ul class="errorlist" id="id_year_error"><li>{{ form.year_message|escapejs }}</li></ul>';
-      yearInput.addEventListener("invalid", function () {
-        event.preventDefault();
+        // Display inline error below field
+        inlineErr.innerText = msg;
+        inlineErr.classList.remove('d-none');
+      }
 
-        // Style the field
-        this.setAttribute("aria-invalid", true);
+      function submit (event) {
+        if (!form.reportValidity()) {
+          event.preventDefault();
 
-        // Display inline error below field, if necessary
-        if (!document.querySelector("#id_year_error")) {
-          this.insertAdjacentHTML("afterend", yearErrorInline);
-        }
-      });
+          // ensure user has interacted with both inputs
+          const monthIsInvalid = !monthInput.checkValidity();
+          const yearIsInvalid = !yearInput.checkValidity();
 
-      monthInput.addEventListener("blur", function(event) {
-        // Handle cases where the user opens the month menu but doesn't choose anything and moves on.
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_month();
-        } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
-        }
-      });
-      monthInput.addEventListener("change", function(event) {
-        // Revalidate immediately when a selection is made, without having to move focus.
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_month();
-        } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
-        }
-      });
-      yearInput.addEventListener("blur", function(event) {
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_year();
-        } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
-        }
-      });
-      yearInput.addEventListener("change", function(event) {
-        // Revalidate when using up/down buttons in browser,
-        // without prematurely erroring for people who have only entered three digits.
-        if (this.value.length === 4) {
-          if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-            clear_inline_validity_year();
-          } else {
-            // Display error summary
-            errorSummary.classList.remove("d-none");
-          }
-        }
-      });
-
-      // Intercept submit for client-side validation
-      if (form) {
-        // Remove our existing submit event to prevent 'Please wait…' and spinner appearing
-        form.removeEventListener("submit", form.submit_listener);
-
-        // Add the new event
-        form.addEventListener("submit", function(event) {
-          if (!this.reportValidity()) {
-            event.preventDefault();
-
-            // Remove error displays for fields that have been corrected
-            if (monthInput.checkValidity()) {
-              clear_inline_validity_month();
+          if (monthIsInvalid || yearIsInvalid) {
+            // Display inline error below field
+            if (monthIsInvalid && yearIsInvalid) {
+              inlineErr.innerText = bothErrMsg;
+            } else if (monthIsInvalid) {
+              inlineErr.innerText = monthErrMsg;
+            } else {
+              inlineErr.innerText = yearErrMsg;
             }
-            if (yearInput.checkValidity()) {
-              clear_inline_validity_year();
-            }
+            inlineErr.classList.remove('d-none');
 
             // Display error summary and shift focus
-            if (errorSummary) {
-              errorSummary.classList.remove("d-none");
-              errorSummary.focus();
-            }
+            errorSummary.classList.remove("d-none");
+            errorSummary.focus();
           }
-        });
+        }
       }
+
+      monthInput.addEventListener("invalid", updateMonth);
+      yearInput.addEventListener("invalid", updateYear);
+
+      monthInput.addEventListener("blur", checkMonth);
+      monthInput.addEventListener("change", checkMonth);
+      yearInput.addEventListener("blur", checkYear);
+
+      // Remove our existing submit event to prevent 'Please wait…' and spinner appearing
+      form.removeEventListener("submit", form.submit_listener);
+
+      // And instead intercept submit for client-side validation
+      form.addEventListener("submit", submit);
     });
   </script>
 {% endblock flow-content %}

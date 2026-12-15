@@ -102,7 +102,7 @@ class ExpirationForm(forms.Form):
         },
     )
     year = forms.CharField(
-        widget=widgets.FormControlTextInput(placeholder="YYYY"),
+        widget=widgets.FormControlTextInput(pattern="\\d{4}", placeholder="YYYY"),
         max_length=4,
         error_messages={
             "required": year_message,
