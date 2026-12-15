@@ -173,7 +173,7 @@ class EnrollmentFlow(models.Model):
         help_text="If the enrollment supports calculated expiration, number of days preceding the expiration date during which a user can re-enroll.",  # noqa: E501
     )
     supports_custom_expiration = models.BooleanField(
-        default="False",
+        default=False,
         verbose_name="Supports manually entered expiration",
         help_text="Indicates that a staff user must enter an expiration date during the in-person enrollment process. Ignored for self-service enrollments.",  # noqa: 501
     )

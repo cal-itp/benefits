@@ -15,7 +15,7 @@ class Migration(migrations.Migration):
             model_name="enrollmentflow",
             name="supports_custom_expiration",
             field=models.BooleanField(
-                default="False",
+                default=False,
                 help_text="Indicates that a staff user must enter an expiration date during the in-person enrollment process. Ignored for self-service enrollments.",
                 verbose_name="Supports manually entered expiration",
             ),
