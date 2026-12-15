@@ -61,6 +61,9 @@ class EligibilityVerificationForm(forms.Form):
 
     cancel_url = routes.ADMIN_INDEX
 
+    verified_message = "Please confirm that you checked the rider’s ID."
+    eligible_message = "Please confirm that you checked the rider’s eligibility."
+
     def __init__(self, flow: models.EnrollmentFlow, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -70,9 +73,15 @@ class EligibilityVerificationForm(forms.Form):
             required=True,
             label="I confirmed the rider’s identity using a government-issued photo ID.",
             widget=forms.widgets.CheckboxInput,
+            error_messages={
+                "required": self.verified_message,
+            },
         )
         self.fields["eligible"] = forms.BooleanField(
             required=True,
             label="I verified the rider is eligible based on the policy above.",
             widget=forms.widgets.CheckboxInput,
+            error_messages={
+                "required": self.eligible_message,
+            },
         )

@@ -3,6 +3,25 @@
 {% block flow-content %}
   {% url form.action_url as form_action %}
 
+  <div id="error-summary"
+       class="alert-box alert-box--error error-summary mt-3 mb-lg-3 mb-2 p-3 border-start {% if not form.errors %}d-none{% endif %}"
+       tabindex="-1"
+       role="alert"
+       aria-atomic="true">
+    <h2 class="error-summary-heading fw-semibold mb-2 text-dark" id="error-summary-heading">There was a problem</h2>
+    <ul class="mb-0 ps-3" id="error-summary-list">
+      {% for error in form.errors %}
+        <li>
+          {% if error == "verified" %}
+            Check the <a href="#{{ form.verified.id_for_label }}">rider’s ID</a>.
+          {% elif error == "eligible" %}
+            Check the <a href="#{{ form.eligible.id_for_label }}">rider’s eligibility</a>.
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
   <form id="{{ form.id }}" action="{{ form_action }}" method="{{ form.method | default:"post" | upper }}" novalidate>
     {% csrf_token %}
 
@@ -35,4 +54,118 @@
       </button>
     </div>
   </div>
+
+  <script nonce="{{ request.csp_nonce }}">
+    ready(function() {
+      const form = document.querySelector("#form-flow-verification");
+      const verifiedInput = document.querySelector("#{{ form.verified.id_for_label }}");
+      const eligibleInput = document.querySelector("#{{ form.eligible.id_for_label }}");
+      const errorSummary = document.querySelector("#error-summary");
+      const errorSummaryList = document.querySelector("#error-summary-list");
+      const errorLinks = document.querySelectorAll("#error-summary a");
+
+      function clear_inline_validity_verified(clear_summary_item = false) {
+        verifiedInput.removeAttribute("aria-invalid");
+        if (verifiedInlineErrorElem = document.querySelector("#id_verified_error")) {
+          verifiedInlineErrorElem.remove();
+        }
+        if (clear_summary_item) {
+          errorSummaryList.innerHTML = errorSummaryList.innerHTML.replace(verifiedErrorSummaryListItem, "");
+        }
+      }
+      function clear_inline_validity_eligible(clear_summary_item = false) {
+        eligibleInput.removeAttribute("aria-invalid");
+        if (eligibleInlineErrorElem = document.querySelector("#id_eligible_error")) {
+          eligibleInlineErrorElem.remove();
+        }
+        if (clear_summary_item) {
+          errorSummaryList.innerHTML = errorSummaryList.innerHTML.replace(eligibleErrorSummaryListItem, "");
+        }
+      }
+
+      // Auto-focus summary on page load if rendered by server-side validation
+      if (errorSummary && !errorSummary.classList.contains("d-none")) {
+        errorSummary.focus();
+      }
+
+      // Add invalid listeners to fields
+      verifiedErrorSummaryListItem = '<li> Check the <a href="#{{ form.verified.id_for_label }}">rider’s ID</a>. </li>';
+      verifiedErrorInline = '<ul class="errorlist" id="id_verified_error"><li>{{ form.verified_message }}</li></ul>';
+      verifiedInput.addEventListener("invalid", function (event) {
+        event.preventDefault();
+
+        // Style the field
+        this.setAttribute("aria-invalid", true);
+
+        // Add to summary, if necessary
+        if (!errorSummaryList.innerHTML.includes("#id_verified")) {
+          errorSummaryList.innerHTML += verifiedErrorSummaryListItem;
+        }
+
+        // Display inline error below field, if necessary
+        if (!document.querySelector("#id_verified_error")) {
+          this.insertAdjacentHTML("afterend", verifiedErrorInline);
+        }
+      });
+      eligibleErrorSummaryListItem = '<li> Check the <a href="#{{ form.eligible.id_for_label }}">rider’s eligibility</a>. </li>';
+      eligibleErrorInline = '<ul class="errorlist" id="id_eligible_error"><li>{{ form.eligible_message }}</li></ul>';
+      eligibleInput.addEventListener("invalid", function (event) {
+        event.preventDefault();
+
+        // Style the field
+        this.setAttribute("aria-invalid", true);
+
+        // Add to summary, if necessary
+        if (!errorSummaryList.innerHTML.includes("#id_eligible")) {
+          errorSummaryList.innerHTML += eligibleErrorSummaryListItem;
+        }
+
+        // Display inline error below field, if necessary
+        if (!document.querySelector("#id_eligible_error")) {
+          this.insertAdjacentHTML("afterend", eligibleErrorInline);
+        }
+      });
+
+      verifiedInput.addEventListener("blur", function(event) {
+        if (this.reportValidity()) {  // I believe calling reportValidity() in this way will fire the invalid event if it's not valid
+          clear_inline_validity_verified();
+        } else {
+          // Display error summary and shift focus
+          errorSummary.classList.remove("d-none");
+        }
+      });
+      eligibleInput.addEventListener("blur", function(event) {
+        if (this.reportValidity()) {  // I believe calling reportValidity() in this way will fire the invalid event if it's not valid
+          clear_inline_validity_eligible();
+        } else {
+          // Display error summary and shift focus
+          errorSummary.classList.remove("d-none");
+        }
+      });
+
+      // Intercept submit for client-side validation
+      if (form) {
+        // Add the new event
+        form.addEventListener("submit", function(event) {
+          if (!this.reportValidity()) {
+            event.preventDefault();
+
+            // Remove error displays for fields that have been corrected
+            if (verifiedInput.checkValidity()) {
+              clear_inline_validity_verified(true);
+            }
+            if (eligibleInput.checkValidity()) {
+              clear_inline_validity_eligible(true);
+            }
+
+            // Display error summary and shift focus
+            if (errorSummary) {
+              errorSummary.classList.remove("d-none");
+              errorSummary.focus();
+            }
+          }
+        });
+      }
+    });
+  </script>
 {% endblock flow-content %}
