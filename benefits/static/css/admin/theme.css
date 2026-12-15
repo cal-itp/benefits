@@ -171,7 +171,7 @@ div.breadcrumbs {
 .form-field-container.in-person-expiration-form {
   display: flex;
   flex-direction: row;
-  gap: calc(var(--grid-spacer) * 2)
+  gap: calc(var(--grid-spacer) * 2);
 }
 
 .in-person-expiration-form label {

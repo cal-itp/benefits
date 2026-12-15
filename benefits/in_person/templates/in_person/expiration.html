@@ -41,17 +41,10 @@
       const yearInput = document.querySelector("#{{ form.year.id_for_label }}");
       const errorSummary = document.querySelector("#error-summary");
 
-      function clear_inline_validity_month() {
+      function clearInlineValidityErrorMsg() {
         monthInput.removeAttribute("aria-invalid");
-        if (monthInlineErrorElem = document.querySelector("#id_month_error")) {
-          monthInlineErrorElem.remove();
-        }
-      }
-      function clear_inline_validity_year() {
         yearInput.removeAttribute("aria-invalid");
-        if (yearInlineErrorElem = document.querySelector("#id_year_error")) {
-          yearInlineErrorElem.remove();
-        }
+        inlineErr.classList.add('d-none')
       }
 
       // Auto-focus summary on page load if rendered by server-side validation
@@ -60,7 +53,10 @@
       }
 
       // Add invalid listeners to fields
-      monthErrorInline = '<ul class="errorlist" id="id_month_error"><li>{{ form.month_message|escapejs }}</li></ul>';
+      const rawInlineErrHtml = '<ul class="errorlist"><li class="d-none" id="id_monthyear_error">Placeholder</li></ul>';
+      document.querySelector('.in-person-expiration-form').insertAdjacentHTML("afterend", rawInlineErrHtml)
+      const inlineErr = document.querySelector("#id_monthyear_error");
+
       monthInput.addEventListener("invalid", function () {
         event.preventDefault();
 
@@ -68,11 +64,10 @@
         this.setAttribute("aria-invalid", true);
 
         // Display inline error below field, if necessary
-        if (!document.querySelector("#id_month_error")) {
-          this.insertAdjacentHTML("afterend", monthErrorInline);
-        }
+        inlineErr.innerText = "{{ form.month_message|escapejs }}";
+        inlineErr.classList.remove('d-none')
       });
-      yearErrorInline = '<ul class="errorlist" id="id_year_error"><li>{{ form.year_message|escapejs }}</li></ul>';
+
       yearInput.addEventListener("invalid", function () {
         event.preventDefault();
 
@@ -80,48 +75,31 @@
         this.setAttribute("aria-invalid", true);
 
         // Display inline error below field, if necessary
-        if (!document.querySelector("#id_year_error")) {
-          this.insertAdjacentHTML("afterend", yearErrorInline);
+        inlineErr.innerText = "{{ form.year_message|escapejs }}";
+        inlineErr.classList.remove('d-none')
+      });
+
+      monthInput.addEventListener("change", function(event) {
+        if (event.target.checkValidity()) {
+          event.target.setCustomValidity('')
+          event.target.removeAttribute("aria-invalid")
+          inlineErr.classList.add('d-none')
         }
       });
 
-      monthInput.addEventListener("blur", function(event) {
-        // Handle cases where the user opens the month menu but doesn't choose anything and moves on.
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_month();
-        } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
-        }
-      });
-      monthInput.addEventListener("change", function(event) {
-        // Revalidate immediately when a selection is made, without having to move focus.
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_month();
-        } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
-        }
-      });
       yearInput.addEventListener("blur", function(event) {
-        if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-          clear_inline_validity_year();
+        // we only consider four-digit numbers valid for this text field
+        if (isNaN(event.target.value) || event.target.value.length !== 4) {
+          event.target.setCustomValidity('Invalid year')
         } else {
-          // Display error summary
-          errorSummary.classList.remove("d-none");
+          event.target.setCustomValidity('')
+          event.target.removeAttribute("aria-invalid");
+
+          // if the user happens to interact with the year before the month, they'll
+          // encounter an overzealous error
+          if (monthInput.checkValidity()) inlineErr.classList.add('d-none')
         }
-      });
-      yearInput.addEventListener("change", function(event) {
-        // Revalidate when using up/down buttons in browser,
-        // without prematurely erroring for people who have only entered three digits.
-        if (this.value.length === 4) {
-          if (this.reportValidity()) {  // Calling reportValidity() in this way fires the invalid event if it's not valid
-            clear_inline_validity_year();
-          } else {
-            // Display error summary
-            errorSummary.classList.remove("d-none");
-          }
-        }
+        event.target.checkValidity()
       });
 
       // Intercept submit for client-side validation
@@ -131,15 +109,20 @@
 
         // Add the new event
         form.addEventListener("submit", function(event) {
-          if (!this.reportValidity()) {
+          if (!form.reportValidity()) {
             event.preventDefault();
 
             // Remove error displays for fields that have been corrected
-            if (monthInput.checkValidity()) {
-              clear_inline_validity_month();
-            }
-            if (yearInput.checkValidity()) {
-              clear_inline_validity_year();
+            if (monthInput.checkValidity() && yearInput.checkValidity()) {
+              clearInlineValidityErrorMsg();
+            } else {
+              // Display inline error below field, if necessary
+              const msg = monthInput.checkValidity()
+                ? "{{ form.year_message|escapejs }}"
+                : "{{ form.month_message|escapejs }}";
+
+              inlineErr.innerText = msg;
+              inlineErr.classList.remove('d-none')
             }
 
             // Display error summary and shift focus

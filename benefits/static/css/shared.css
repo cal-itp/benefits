@@ -166,6 +166,8 @@ ul.errorlist li {
   height: 1.25rem;
   margin-right: var(--grid-spacer);
 }
+
+input[type="text"][aria-invalid="true"],
 [aria-invalid="true"] {
   border-color: var(--dsdl-red-60);
 }

@@ -118,7 +118,6 @@ class ExpirationForm(forms.Form):
 
         if month and year:
             month = int(month)
-            year = int(year)
             last_day_of_month = calendar.monthrange(year, month)[1]
             dtz = timezone.get_default_timezone()
             expiration_datetime = dt.datetime(year, month, last_day_of_month, tzinfo=dtz)
@@ -129,3 +128,10 @@ class ExpirationForm(forms.Form):
                 cleaned_data["expiration_datetime"] = expiration_datetime
         elif not month and not year:
             self.add_error(None, "Please enter an expiration date.")
+
+    # guard against non-integers provided to this TextField
+    def clean_year(self) -> int | None:
+        try:
+            return int(self.cleaned_data.get("year"))
+        except TypeError, ValueError:
+            raise forms.ValidationError("Enter a valid year as a four digit number.")
