@@ -167,6 +167,7 @@ div.breadcrumbs {
   display: flex;
   flex-direction: row-reverse; /* Checkbox form fields should show the checkbox first, then label */
   justify-content: start;
+  flex-wrap: wrap; /* Ensures inline validation error renders below checkbox */
   gap: 1rem;
 }
 
