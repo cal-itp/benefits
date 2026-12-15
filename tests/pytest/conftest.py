@@ -202,6 +202,25 @@ def model_EnrollmentFlow_supports_expiration(model_EnrollmentFlow):
 
 
 @pytest.fixture
+def model_EnrollmentFlow_supports_custom_expiration(model_EnrollmentFlow):
+    model_EnrollmentFlow.supports_custom_expiration = True
+    model_EnrollmentFlow.save()
+
+    return model_EnrollmentFlow
+
+
+@pytest.fixture
+def model_EnrollmentFlow_supports_auto_and_custom_expiration(model_EnrollmentFlow):
+    model_EnrollmentFlow.supports_expiration = True
+    model_EnrollmentFlow.expiration_days = 365
+    model_EnrollmentFlow.expiration_reenrollment_days = 14
+    model_EnrollmentFlow.supports_custom_expiration = True
+    model_EnrollmentFlow.save()
+
+    return model_EnrollmentFlow
+
+
+@pytest.fixture
 def model_EnrollmentFlow_supports_sign_out(model_EnrollmentFlow):
     model_EnrollmentFlow.sign_out_button_template = "core/includes/button--sign-out--senior.html"
     model_EnrollmentFlow.sign_out_link_template = "core/includes/link--sign-out--senior.html"
