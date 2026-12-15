@@ -27,6 +27,7 @@
       banner.querySelector('li[data-field="ccnumber"]').hidden = validFields.ccnumber;
       banner.querySelector('li[data-field="ccexp"]').hidden = validFields.ccexp;
       banner.hidden = !formHasInvalidInput();
+      banner.focus();
     };
 
     const opts = {

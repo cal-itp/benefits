@@ -5,6 +5,12 @@
   border-left: var(--grid-spacer) solid var(--dsdl-red-60);
 }
 
+.cjs-error-banner:focus {
+  border-radius: var(--border-radius);
+  outline: var(--focus-style-dark);
+  outline-offset: var(--focus-outline-offset);
+}
+
 .cjs-error {
   color: var(--dsdl-red-60);
   font-size: var(--font-size-14px);
