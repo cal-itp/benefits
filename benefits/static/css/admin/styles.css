@@ -325,7 +325,7 @@ a.sso-login-btn:hover {
   padding-left: 0;
 }
 .errorlist li {
-  display: flex;
+  display: flex !important;
   align-items: center;
   margin-top: var(--grid-spacer);
   color: var(--dsdl-red-60);
@@ -359,6 +359,13 @@ input[type="checkbox"]:checked {
 input[type="checkbox"]:focus {
   outline: var(--focus-outline-width) solid var(--focus-color-dark);
   outline-offset: var(--focus-outline-offset);
+}
+
+.error-summary a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  font-weight: var(--semi-bold-font-weight);
 }
 
 /* Defined in MMW styles */
