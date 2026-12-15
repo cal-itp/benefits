@@ -39,7 +39,7 @@
 
   {% include "enrollment/includes/jquery.html" %}
 
-  <script nonce="{{ request.csp_nonce }}">
+  <script nonce="{{ request.csp_nonce }}" type="module">
         var startedEvent = "started card tokenization", closedEvent = "finished card tokenization";
 
         $.ajax({ dataType: "script", attrs: { nonce: "{{ request.csp_nonce }}"}, url: "{{ transit_processor.card_tokenize_url }}" })
@@ -91,9 +91,30 @@
                             $(".loading").removeClass("d-none");
                             $("#loading-message").text("Registering this contactless card for reduced fares…");
 
-                            var form = $("form#{{ form_success }}");
+                            const form = document.querySelector("form#{{ form_success }}");
                             $("#{{ token_field }}", form).val(response.token);
-                            form.submit();
+
+                            // here we override the default form submit handler with idential logic executed asynchronously.
+                            // this is to workaround a WebKit/Safari quirk that prevents the loading animation
+                            // from displaying when painting in the main thread is pre-emptively suspended
+                            form.addEventListener("submit", async (e) => {
+                                e.preventDefault();
+
+                                const response = await fetch(form.action, {
+                                    method: form.method,
+                                    body: new FormData(form),
+                                    headers: {
+                                        "X-Requested-With": "XMLHttpRequest",
+                                    },
+                                });
+
+                                if (response.redirected) {
+                                    window.location.href = response.url;
+                                }
+                            });
+
+                            // we use requestSubmit() to ensure our own callback is triggered
+                            form.requestSubmit();
                         },
                         onVerificationFailure: function (response) {
                             /* This function executes when the
