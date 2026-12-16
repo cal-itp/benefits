@@ -88,7 +88,7 @@ def enroll(self, request, card_token) -> tuple[Status, Exception, FundingSourceR
         already_enrolled = group_funding_source is not None
         existing_expiry = group_funding_source.expiry_date if already_enrolled else None
 
-        decision = resolve_enrollment_decision(request, flow, already_enrolled, existing_expiry)
+        decision = resolve_enrollment_decision(flow, already_enrolled, existing_expiry)
         status = decision.status
 
         if decision.expiry_to_store is not None:
