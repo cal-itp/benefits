@@ -9,3 +9,15 @@
   {% include "core/includes/icon.html" with name="general-error" %}
   <h1 class="pt-0">{% translate "You aren’t eligible for this program" %}</h1>
 {% endblock headline %}
+
+{% block inner-content %}
+  <p class="mt-4">{% translate "You aren’t eligible because:" %}</p>
+{% endblock inner-content %}
+
+{% block call-to-action-button %}
+  {% translate "Sign out of" as button_text %}
+  <a href="{% url routes.OAUTH_LOGOUT %}" class="btn btn-lg btn-outline-dark login">
+    {{ button_text }} <span class="fallback-text color-logo">Login.gov</span>
+  </a>
+  <p class="sign-out-reminder">{% translate "If you are on a public or shared computer, don’t forget to sign out." %}</p>
+{% endblock call-to-action-button %}
