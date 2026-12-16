@@ -57,12 +57,16 @@ def request_card_tokenization_access(request) -> CardTokenizationAccessResponse:
     )
 
 
-def enroll(request, card_token) -> tuple[Status, Exception, FundingSourceResponse]:
+def enroll(self, request, card_token) -> tuple[Status, Exception, FundingSourceResponse]:
     """
     Attempts to enroll this card into the transit processor group for the flow in the request's session.
 
     Returns a tuple containing a Status indicating the result of the attempt and any exception that occurred.
+
+    `self` must be passed because of how this function is now invoked from an overridable attribute on the IndexView class,
+    which is needed to support it being overriden on the in-person view, but it does not get used.
     """
+
     agency = session.agency(request)
     flow = session.flow(request)
 

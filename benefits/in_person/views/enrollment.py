@@ -1,8 +1,12 @@
+import datetime as dt
+
 from django.urls import reverse
+from django.utils import timezone
 from django.views.generic import TemplateView
 
 from benefits.core import models
 from benefits.core.mixins import AgencySessionRequiredMixin
+from benefits.enrollment.enrollment import _calculate_expiry
 from benefits.enrollment.views import (
     IndexView as SelfServiceEnrollmentIndexView,
     ReenrollmentErrorView as SelfServiceReenrollmentErrorView,
@@ -12,6 +16,15 @@ from benefits.enrollment.views import (
 )
 from benefits.in_person import mixins
 from benefits.routes import routes
+
+
+def _calculate_expiry_from_dt(custom_expiry: dt.datetime) -> dt.datetime:
+    """Wrap core _calculate_expiry() function to start from a specific expiration datetime, rather than a number of days.
+
+    Gets the timedelta between today and custom_expiry in days and sends to core _calculate_expiry() for normalization."""
+    today = dt.datetime.now(tz=timezone.get_default_timezone()).replace(hour=0, minute=0, second=0, microsecond=0)
+    days = (custom_expiry - today).days
+    return _calculate_expiry(days)
 
 
 class IndexView(SelfServiceEnrollmentIndexView):
