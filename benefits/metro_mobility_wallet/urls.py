@@ -34,6 +34,7 @@ urlpatterns = [
     path("", views.IndexView.as_view(), name="index"),
     path("terms", views.TermsView.as_view(), name="terms"),
     path("apply", views.ApplyView.as_view(), name="apply"),
+    path("eligibility/unverified", views.EligibilityUnverifiedView.as_view(), name="eligibility_unverified"),
     path("confirmation", views.ConfirmationView.as_view(), name="confirmation"),
     path("success", views.SuccessView.as_view(), name="success"),
     #

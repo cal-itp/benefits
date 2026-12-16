@@ -1,4 +1,4 @@
-from .eligibility import ApplyView, TermsView
+from .eligibility import ApplyView, EligibilityUnverifiedView, TermsView
 from .enrollment import ConfirmationView, SuccessView
 from .errors import BadRequestView, BaseErrorView, ForbiddenView, NotFoundView, ServerErrorView, SystemErrorView, UserErrorView
 from .index import IndexView
@@ -11,6 +11,7 @@ __all__ = [
     "ApplyView",
     "ConfirmationView",
     "SuccessView",
+    "EligibilityUnverifiedView",
     "BadRequestView",
     "ForbiddenView",
     "NotFoundView",

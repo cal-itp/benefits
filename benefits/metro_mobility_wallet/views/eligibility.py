@@ -38,3 +38,7 @@ class ApplyView(MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin, TemplateView
 
         context.update(apply_context)
         return context
+
+
+class EligibilityUnverifiedView(TemplateView):
+    template_name = "metro_mobility_wallet/eligibility_unverified.html"
