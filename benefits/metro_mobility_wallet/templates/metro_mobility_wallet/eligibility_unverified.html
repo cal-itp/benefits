@@ -4,3 +4,8 @@
 {% block page-title %}
   {% translate "Unable to confirm eligibility" %}
 {% endblock page-title %}
+
+{% block headline %}
+  {% include "core/includes/icon.html" with name="general-error" %}
+  <h1 class="pt-0">{% translate "You aren’t eligible for this program" %}</h1>
+{% endblock headline %}
