@@ -231,7 +231,7 @@ class TestIndexView:
         mocked_sentry_sdk_module.capture_exception.assert_called_once()
 
     def test_form_valid(self, mocker, view):
-        mocker.patch("benefits.enrollment_switchio.views.enroll", return_value=(Status.SUCCESS, None))
+        mocker.patch("benefits.enrollment_switchio.views.IndexView._enroll", return_value=(Status.SUCCESS, None))
 
         form = view.form_class(data=dict(card_token="abc123"))
         mock_handler = mocker.patch("benefits.enrollment_switchio.views.handle_enrollment_results", return_value=True)
