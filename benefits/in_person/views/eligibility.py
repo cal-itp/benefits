@@ -2,6 +2,7 @@ from django.shortcuts import redirect
 from django.views.generic import FormView
 
 from benefits.core import models, session
+from benefits.core.mixins import AgencySessionRequiredMixin, EligibleSessionRequiredMixin
 from benefits.core.models.transit import TransitAgency
 from benefits.eligibility import analytics as eligibility_analytics
 from benefits.enrollment_littlepay.session import Session as LittlepaySession
@@ -89,22 +90,11 @@ class VerificationView(mixins.CommonContextMixin, FormView):
         return redirect(routes.IN_PERSON_ENROLLMENT)
 
 
-class ExpirationView(mixins.CommonContextMixin, FormView):
+class ExpirationView(mixins.CommonContextMixin, AgencySessionRequiredMixin, EligibleSessionRequiredMixin, FormView):
     """CBV for entering a custom expiration date during in-person enrollment."""
 
     template_name = "in_person/expiration.html"
     form_class = forms.ExpirationForm
-
-    def dispatch(self, request, *args, **kwargs):
-        """Initialize session state before handling the request."""
-
-        agency = session.agency(request)
-        if not agency:
-            agency = TransitAgency.for_user(request.user)
-            session.update(request, agency=agency)
-        self.agency = agency
-
-        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         """If the form is valid, set the expiration date in the session and redirect."""
