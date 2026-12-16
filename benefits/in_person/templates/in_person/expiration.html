@@ -8,7 +8,9 @@
        aria-atomic="true">
     <h2 class="error-summary-heading fw-semibold mb-2 text-dark" id="error-summary-heading">There was a problem</h2>
     <ul class="mb-0 ps-3" id="error-summary-list">
-      <li class="mb-0">Enter a valid <a href="#id_month">expiration date</a>.</li>
+      {% for error in form.non_field_errors %}
+        <li class="mb-0">{{ error }}</li>
+      {% endfor %}
     </ul>
   </div>
 {% endblock error-summary %}
