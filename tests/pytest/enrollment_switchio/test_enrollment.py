@@ -322,6 +322,7 @@ def test_enroll_system_error(
     mock_client.add_group_to_token.side_effect = http_error
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -355,6 +356,7 @@ def test_enroll_exception_http_error_400(
     mock_client.add_group_to_token.side_effect = http_error
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -386,6 +388,7 @@ def test_enroll_exception_non_http_error(
     mock_client.add_group_to_token.side_effect = Exception("some other exception")
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -414,6 +417,7 @@ def test_enroll_success_flow_does_not_support_expiration_customer_already_enroll
     mock_client.get_groups_for_token.return_value = [mocked_group_expiry_no_expiry]
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -441,6 +445,7 @@ def test_enroll_success_flow_does_not_support_expiration_no_expiry(
     mock_client = mock_client_cls.return_value
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -479,6 +484,7 @@ def test_enroll_does_not_support_expiration_has_expiration_date(
     )
 
     status, _ = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_does_not_support_expiration,
@@ -519,6 +525,7 @@ def test_enroll_success_flow_supports_expiration(
     mocker.patch("benefits.enrollment_switchio.enrollment.resolve_enrollment_decision", return_value=decision)
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_supports_expiration,
@@ -564,6 +571,7 @@ def test_enroll_success_flow_supports_expiration_no_expiry(
     mocker.patch("benefits.enrollment_switchio.enrollment.resolve_enrollment_decision", return_value=decision)
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_supports_expiration,
@@ -610,6 +618,7 @@ def test_enroll_success_flow_supports_expiration_is_expired(
     new_expiry = _calculate_expiry(model_EnrollmentFlow_supports_expiration.expiration_days)
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_supports_expiration,
@@ -659,6 +668,7 @@ def test_enroll_success_flow_supports_expiration_is_within_reenrollment_window(
     mocker.patch("benefits.enrollment_switchio.enrollment.resolve_enrollment_decision", return_value=decision)
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_supports_expiration,
@@ -705,6 +715,7 @@ def test_enroll_supports_expiration_not_expired_not_in_window(
     mocker.patch("benefits.enrollment_switchio.enrollment.resolve_enrollment_decision", return_value=decision)
 
     status, exception = enroll(
+        None,
         request=app_request,
         switchio_config=model_SwitchioConfig,
         flow=model_EnrollmentFlow_supports_expiration,

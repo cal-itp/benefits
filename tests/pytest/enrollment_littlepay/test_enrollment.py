@@ -115,7 +115,7 @@ def test_enroll_system_error(
     http_error = HTTPError(response=mock_error_response)
     mock_client.link_concession_group_funding_source.side_effect = http_error
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     assert status is Status.SYSTEM_ERROR
     assert exception == http_error
@@ -147,7 +147,7 @@ def test_enroll_exception_http_error_400(
     )
     mock_client.link_concession_group_funding_source.side_effect = http_error
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     assert status is Status.EXCEPTION
     assert isinstance(exception, Exception)
@@ -184,7 +184,7 @@ def test_enroll_exception_http_error_409(
     )
     mock_client.link_concession_group_funding_source.side_effect = http_error
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     assert status is Status.SUCCESS
 
@@ -209,7 +209,7 @@ def test_enroll_exception_non_http_error(
 
     mock_client.link_concession_group_funding_source.side_effect = Exception("some other exception")
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     assert status is Status.EXCEPTION
     assert isinstance(exception, Exception)
@@ -242,7 +242,7 @@ def test_enroll_success_flow_does_not_support_expiration_customer_already_enroll
         return_value=mocked_group_funding_source_no_expiry,
     )
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     mock_client.link_concession_group_funding_source.assert_not_called()
 
@@ -272,7 +272,7 @@ def test_enroll_success_flow_does_not_support_expiration_no_expiry(
     mock_client = mock_client_cls.return_value
     mock_client.get_funding_source_by_token.return_value = mocked_funding_source
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     mock_client.link_concession_group_funding_source.assert_called_once_with(
         funding_source_id=mocked_funding_source.id, group_id=str(mocked_session_group(app_request).group_id)
@@ -307,7 +307,7 @@ def test_enroll_success_flow_supports_expiration(
 
     new_expiry = _calculate_expiry(mocked_session_flow(app_request).expiration_days)
 
-    status, exception, _ = enroll(app_request, card_token)
+    status, exception, _ = enroll(None, app_request, card_token)
 
     mocked_session_update.assert_called_once_with(app_request, enrollment_expiry=new_expiry)
     mock_client.link_concession_group_funding_source.assert_called_once_with(
@@ -348,7 +348,7 @@ def test_enroll_success_flow_supports_expiration_no_expiry(
 
     new_expiry = _calculate_expiry(mocked_session_flow(app_request).expiration_days)
 
-    status, exception, _ = enroll(app_request, card_token)
+    status, exception, _ = enroll(None, app_request, card_token)
 
     mocked_session_update.assert_called_once_with(app_request, enrollment_expiry=new_expiry)
     mock_client.update_concession_group_funding_source_expiry.assert_called_once_with(
@@ -393,7 +393,7 @@ def test_enroll_success_flow_supports_expiration_is_expired(
     )
     mocker.patch("benefits.enrollment_littlepay.enrollment.resolve_enrollment_decision", return_value=decision)
 
-    status, exception, _ = enroll(app_request, card_token)
+    status, exception, _ = enroll(None, app_request, card_token)
 
     mock_client.update_concession_group_funding_source_expiry.assert_called_once_with(
         group_id=str(mocked_session_group(app_request).group_id),
@@ -441,7 +441,7 @@ def test_enroll_success_flow_supports_expiration_is_within_reenrollment_window(
     )
     mocker.patch("benefits.enrollment_littlepay.enrollment.resolve_enrollment_decision", return_value=decision)
 
-    status, exception, _ = enroll(app_request, card_token)
+    status, exception, _ = enroll(None, app_request, card_token)
 
     mock_client.update_concession_group_funding_source_expiry.assert_called_once_with(
         group_id=str(mocked_session_group(app_request).group_id),
@@ -486,7 +486,7 @@ def test_enroll_reenrollment_error(
     )
     mocker.patch("benefits.enrollment_littlepay.enrollment.resolve_enrollment_decision", return_value=decision)
 
-    status, exception, _ = enroll(app_request, card_token)
+    status, exception, _ = enroll(None, app_request, card_token)
 
     mock_client.link_concession_group_funding_source.assert_not_called()
     mock_client.update_concession_group_funding_source_expiry.assert_not_called()
@@ -522,7 +522,7 @@ def test_enroll_does_not_support_expiration_has_expiration_date(
         return_value=mocked_group_funding_source_past_expiry,
     )
 
-    status, exception, funding_source = enroll(app_request, card_token)
+    status, exception, funding_source = enroll(None, app_request, card_token)
 
     assert status is Status.EXCEPTION
     assert isinstance(exception, NotImplementedError)
