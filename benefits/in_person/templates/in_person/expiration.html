@@ -18,6 +18,9 @@
     <h3 class="h5 mb-3">Enter expiration date</h3>
     <p class="mb-4-5">Copy over the expiration date from the {{ flow }}.</p>
     {% include "core/includes/form.html" with form=form novalidate=True %}
+    <ul class="errorlist">
+      <li class="d-none" id="id_monthyear_error"></li>
+    </ul>
   </div>
   <div class="row d-flex justify-content-start p-3 pt-8">
     <div class="col-6">
@@ -40,99 +43,74 @@
       const monthInput = document.querySelector("#{{ form.month.id_for_label }}");
       const yearInput = document.querySelector("#{{ form.year.id_for_label }}");
       const errorSummary = document.querySelector("#error-summary");
-
-      function clearInlineValidityErrorMsg() {
-        monthInput.removeAttribute("aria-invalid");
-        yearInput.removeAttribute("aria-invalid");
-        inlineErr.classList.add('d-none')
-      }
+      const inlineErr = document.querySelector("#id_monthyear_error");
+      const monthErrMsg = "{{ form.month_message|escapejs }}";
+      const yearErrMsg = "{{ form.year_message|escapejs }}";
 
       // Auto-focus summary on page load if rendered by server-side validation
-      if (errorSummary && !errorSummary.classList.contains("d-none")) {
+      if (!errorSummary.classList.contains("d-none")) {
         errorSummary.focus();
       }
 
-      // Add invalid listeners to fields
-      const rawInlineErrHtml = '<ul class="errorlist"><li class="d-none" id="id_monthyear_error">Placeholder</li></ul>';
-      document.querySelector('.in-person-expiration-form').insertAdjacentHTML("afterend", rawInlineErrHtml)
-      const inlineErr = document.querySelector("#id_monthyear_error");
+      const checkMonth = (event) => checkFieldValidity(event, monthErrMsg)
+      const checkYear = (event) => checkFieldValidity(event, yearErrMsg)
 
-      monthInput.addEventListener("invalid", function () {
-        event.preventDefault();
-
-        // Style the field
-        this.setAttribute("aria-invalid", true);
-
-        // Display inline error below field, if necessary
-        inlineErr.innerText = "{{ form.month_message|escapejs }}";
-        inlineErr.classList.remove('d-none')
-      });
-
-      yearInput.addEventListener("invalid", function () {
-        event.preventDefault();
-
-        // Style the field
-        this.setAttribute("aria-invalid", true);
-
-        // Display inline error below field, if necessary
-        inlineErr.innerText = "{{ form.year_message|escapejs }}";
-        inlineErr.classList.remove('d-none')
-      });
-
-      monthInput.addEventListener("change", function(event) {
+      function checkFieldValidity (event, msg) {
         if (event.target.checkValidity()) {
-          event.target.setCustomValidity('')
           event.target.removeAttribute("aria-invalid")
-          inlineErr.classList.add('d-none')
+
+          // only hide the inline error if the current msg is genuinely stale
+          if (inlineErr.innerText === msg) inlineErr.classList.add('d-none')
         }
-      });
+      }
 
-      yearInput.addEventListener("blur", function(event) {
-        // we only consider four-digit numbers valid for this text field
-        if (isNaN(event.target.value) || event.target.value.length !== 4) {
-          event.target.setCustomValidity('Invalid year')
-        } else {
-          event.target.setCustomValidity('')
-          event.target.removeAttribute("aria-invalid");
+      const updateMonth = (event) => updateInvalidField(event, monthErrMsg)
+      const updateYear = (event) => updateInvalidField(event, yearErrMsg)
 
-          // if the user happens to interact with the year before the month, they'll
-          // encounter an overzealous error
-          if (monthInput.checkValidity()) inlineErr.classList.add('d-none')
-        }
-        event.target.checkValidity()
-      });
+      function updateInvalidField (event, msg) {
+        // suppress the built-in browser tooltip
+        event.preventDefault();
 
-      // Intercept submit for client-side validation
-      if (form) {
-        // Remove our existing submit event to prevent 'Please wait…' and spinner appearing
-        form.removeEventListener("submit", form.submit_listener);
+        // Style the field itself
+        event.target.setAttribute("aria-invalid", true);
 
-        // Add the new event
-        form.addEventListener("submit", function(event) {
-          if (!form.reportValidity()) {
-            event.preventDefault();
+        // Display inline error below field
+        inlineErr.innerText = msg ;
+        inlineErr.classList.remove('d-none');
+      }
 
-            // Remove error displays for fields that have been corrected
-            if (monthInput.checkValidity() && yearInput.checkValidity()) {
-              clearInlineValidityErrorMsg();
-            } else {
-              // Display inline error below field, if necessary
-              const msg = monthInput.checkValidity()
-                ? "{{ form.year_message|escapejs }}"
-                : "{{ form.month_message|escapejs }}";
+      function submit (event) {
+        if (!form.reportValidity()) {
+          event.preventDefault();
 
-              inlineErr.innerText = msg;
-              inlineErr.classList.remove('d-none')
-            }
+          // ensure user has interacted with both inputs
+          const monthIsInvalid = !monthInput.checkValidity();
+          const yearIsInvalid = !yearInput.checkValidity();
+
+          if (monthIsInvalid || yearIsInvalid) {
+            // Display inline error below field
+            inlineErr.innerText = monthIsInvalid ? monthErrMsg : yearErrMsg;
+            inlineErr.classList.remove('d-none')
 
             // Display error summary and shift focus
-            if (errorSummary) {
-              errorSummary.classList.remove("d-none");
-              errorSummary.focus();
-            }
+            errorSummary.classList.remove("d-none");
+            errorSummary.focus();
           }
-        });
+        }
       }
+
+      monthInput.addEventListener("invalid", updateMonth)
+      yearInput.addEventListener("invalid", updateYear)
+
+      monthInput.addEventListener("blur", checkMonth);
+      monthInput.addEventListener("change", checkMonth);
+      yearInput.addEventListener("blur", checkYear);
+
+      // Remove our existing submit event to prevent 'Please wait…' and spinner appearing
+      form.removeEventListener("submit", form.submit_listener);
+
+      // And instead intercept submit for client-side validation
+      form.addEventListener("submit", submit);
     });
   </script>
 {% endblock flow-content %}
