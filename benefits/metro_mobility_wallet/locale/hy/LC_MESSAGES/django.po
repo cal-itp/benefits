@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Armenian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -237,6 +237,27 @@ msgstr "Մուտքագրեք վավեր <a href=\"#%(field_id)s\">էլ.հասց�
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "Մուտքագրեք վավեր <a href=\"#%(field_id)s\">հեռախոսահամար</a>:"
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "Դուք իրավասո՜ւ եք այս ծրագրին մասնակցելու համար"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "Դուք իրավասո՜ւ եք այս ծրագրին մասնակցելու համար"
+
+msgid "Sign out of"
+msgstr "Դուրս գալ"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+"Եթե օգտվում եք հանրային կամ ընդհանուր օգտագործման համակարգչից, չմոռանաք "
+"դուրս գալ համակարգից։"
+
 msgid "Try again"
 msgstr "Կրկին փորձել"
 
@@ -267,14 +288,6 @@ msgstr ""
 "Mobility Wallet ծրագրին մասնակցելու համար։ Ծանուցումները կուղարկվեն 2027 "
 "թվականի գարնանից սկսած:"
 
-msgid "Sign out of"
-msgstr "Դուրս գալ"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr ""
-"Եթե օգտվում եք հանրային կամ ընդհանուր օգտագործման համակարգչից, չմոռանաք "
-"դուրս գալ համակարգից։"
-
 msgid "Review terms"
 msgstr "Վերանայել պայմանները"
 
@@ -301,6 +314,30 @@ msgstr "Հաջորդ"
 
 msgid "Get started with"
 msgstr "Ինչից սկսել"
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Vietnamese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -234,6 +234,27 @@ msgstr "Nhập <a href=\"#%(field_id)s\">email</a> hợp lệ."
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "Nhập <a href=\"#%(field_id)s\">số điện thoại</a> hợp lệ."
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "Bạn đủ điều kiện để nộp đơn đăng ký!"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "Bạn đủ điều kiện để nộp đơn đăng ký!"
+
+msgid "Sign out of"
+msgstr "Đăng xuất khỏi"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+"Nếu bạn đang dùng máy tính công cộng hoặc máy tính dùng chung, đừng quên "
+"đăng xuất."
+
 msgid "Try again"
 msgstr "Hãy thử lại"
 
@@ -262,14 +283,6 @@ msgstr ""
 "Chúng tôi sẽ gửi email cho bạn nếu bạn được chọn ngẫu nhiên để nhận Mobility "
 "Wallet. Thông báo sẽ bắt đầu được gửi vào mùa xuân năm 2027."
 
-msgid "Sign out of"
-msgstr "Đăng xuất khỏi"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr ""
-"Nếu bạn đang dùng máy tính công cộng hoặc máy tính dùng chung, đừng quên "
-"đăng xuất."
-
 msgid "Review terms"
 msgstr "Xem xét điều khoản"
 
@@ -296,6 +309,30 @@ msgstr "Tiếp theo"
 
 msgid "Get started with"
 msgstr "Bắt đầu với"
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""
