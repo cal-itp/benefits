@@ -810,15 +810,8 @@ input[type="checkbox"]:focus {
 }
 
 :root {
-  --alert-box-border-width: calc(8rem / 16);
   --alert-box-background-color--warning: #fff1d0;
   --alert-box-border-color--warning: #fdb714;
-  --alert-box-background-color--error: var(--dsdl-red-10);
-  --alert-box-border-color--error: var(--dsdl-red-60);
-}
-
-.alert-box {
-  border-left-width: var(--alert-box-border-width) !important;
 }
 
 .alert-box a:focus:not(.btn):not(.card):not(.footer-link):not(#skip-to-content),
@@ -830,11 +823,6 @@ input[type="checkbox"]:focus {
 .alert-box--warning {
   background-color: var(--alert-box-background-color--warning);
   border-left-color: var(--alert-box-border-color--warning) !important;
-}
-
-.alert-box--error {
-  background-color: var(--alert-box-background-color--error);
-  border-left-color: var(--alert-box-border-color--error) !important;
 }
 
 .alert-box--heading {
