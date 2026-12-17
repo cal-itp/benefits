@@ -5,6 +5,7 @@ from benefits.core.context_processors import formatted_gettext_lazy as _
 from benefits.core.mixins import RecaptchaEnabledMixin
 from benefits.eligibility.views import CTAButton
 from benefits.metro_mobility_wallet.forms import TermsAcceptanceForm
+from benefits.metro_mobility_wallet.models import EligibilityClaims
 from benefits.metro_mobility_wallet.session import Session
 
 from .mixins import MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin
@@ -50,24 +51,22 @@ class EligibilityUnverifiedView(TemplateView):
         eligibility_claims = session.claims_request.eligibility_claim_list
         missing_claims = eligibility_claims - session.claims_result.verified.keys()
 
-        age_claim = ""
-        resident_claim = ""
-        low_income_claim = ""
+        claim_names = EligibilityClaims.objects.first()
 
         # this dict is ordered according to the order that the items should be displayed in.
         not_eligible_details_dict = {
-            age_claim: _("You're not 18 or older."),
-            resident_claim: _("Your home address isn't in Los Angeles County."),
-            low_income_claim: _("You didn't receive CalFresh (SNAP) benefits in the past three months."),
+            claim_names.age_claim: _("You're not 18 or older."),
+            claim_names.resident_claim: _("Your home address isn't in Los Angeles County."),
+            claim_names.low_income_claim: _("You didn't receive CalFresh (SNAP) benefits in the past three months."),
         }
 
         not_eligible_details = [copy for claim, copy in not_eligible_details_dict.items() if claim in missing_claims]
 
-        if age_claim in missing_claims:
+        if claim_names.age_claim in missing_claims:
             alternative_option_paragraph = _("You may be able to pay less for public transit with a reduced fare program.")
             primary_button_text = _("Get reduced fares at Metro")
             primary_button_link = "#TODO"
-        elif resident_claim in missing_claims:
+        elif claim_names.resident_claim in missing_claims:
             alternative_option_paragraph = _(
                 "If your address has changed and you have an updated ID, you may be able to apply a different way."
             )
