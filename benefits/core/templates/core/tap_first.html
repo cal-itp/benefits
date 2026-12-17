@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  Check previous taps
+{% endblock page-title %}
+
+{% block nav-buttons %}
+  {% url routes.INDEX as url %}
+  {% include "core/includes/button--previous-page.html" with url=url %}
+{% endblock nav-buttons %}
+
+{% block headline %}
+  <h1>Have you tapped your bank card at {{ agency.short_name }} before?</h1>
+{% endblock headline %}
+
+{% block inner-content %}
+  <p class="py-4">We can only register cards that have been used to board via tap to pay at {{ agency.short_name }}.</p>
+  {% include "core/includes/check-tap-history-accordion.html" %}
+  {% include "core/includes/accordion-close-script.html" %}
+{% endblock inner-content %}
+
+{% block call-to-action-button %}
+  <div class="d-flex gap-2">
+    <a href="{{ next_url }}" class="btn btn-lg btn-primary">Yes, I've tapped this card</a>
+    <a href="{% url routes.MUST_TAP %}" class="btn btn-lg">No</a>
+  </div>
+{% endblock call-to-action-button %}

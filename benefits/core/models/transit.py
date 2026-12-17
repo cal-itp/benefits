@@ -161,7 +161,10 @@ class TransitAgency(models.Model):
 
     @property
     def entrypoint_url(self):
-        """For grouped agencies, we display an interstitial view prior to commencing the eligibility check."""
+        """For grouped agencies, we display an interstitial view prior to commencing the eligibility check. For INIT agencies,
+        we confirm the rider has tapped previously."""
+        if self.transit_processor.system_name == "init":
+            return reverse(routes.TAP_FIRST)
         if self.group_agencies():
             return reverse(routes.ADDITIONAL_AGENCIES)
 
