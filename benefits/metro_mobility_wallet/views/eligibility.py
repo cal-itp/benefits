@@ -56,26 +56,26 @@ class EligibilityUnverifiedView(TemplateView):
 
         # this dict is ordered according to the order that the items should be displayed in.
         not_eligible_details_dict = {
-            age_claim: "You're not 18 or older.",
-            resident_claim: "Your home address isn't in Los Angeles County.",
-            low_income_claim: "You didn't receive CalFresh (SNAP) benefits in the past three months.",
+            age_claim: _("You're not 18 or older."),
+            resident_claim: _("Your home address isn't in Los Angeles County."),
+            low_income_claim: _("You didn't receive CalFresh (SNAP) benefits in the past three months."),
         }
 
         not_eligible_details = [copy for claim, copy in not_eligible_details_dict.items() if claim in missing_claims]
 
         if age_claim in missing_claims:
-            alternative_option_paragraph = "You may be able to pay less for public transit with a reduced fare program."
-            primary_button_text = "Get reduced fares at Metro"
+            alternative_option_paragraph = _("You may be able to pay less for public transit with a reduced fare program.")
+            primary_button_text = _("Get reduced fares at Metro")
             primary_button_link = "#TODO"
         elif resident_claim in missing_claims:
-            alternative_option_paragraph = (
+            alternative_option_paragraph = _(
                 "If your address has changed and you have an updated ID, you may be able to apply a different way."
             )
-            primary_button_text = "See other ways to apply"
+            primary_button_text = _("See other ways to apply")
             primary_button_link = "#TODO"
         else:
-            alternative_option_paragraph = "You may be able to apply a different way."
-            primary_button_text = "See other ways to apply"
+            alternative_option_paragraph = _("You may be able to apply a different way.")
+            primary_button_text = _("See other ways to apply")
             primary_button_link = "#TODO"
 
         context.update(
