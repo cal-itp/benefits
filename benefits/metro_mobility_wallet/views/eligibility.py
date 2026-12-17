@@ -42,3 +42,49 @@ class ApplyView(MMWErrorHandlerMixin, TermsAcceptanceRequiredMixin, TemplateView
 
 class EligibilityUnverifiedView(TemplateView):
     template_name = "metro_mobility_wallet/eligibility_unverified.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        session = Session(self.request)
+        eligibility_claims = session.claims_request.eligibility_claim_list
+        missing_claims = eligibility_claims - session.claims_result.verified.keys()
+
+        age_claim = ""
+        resident_claim = ""
+        low_income_claim = ""
+
+        # this dict is ordered according to the order that the items should be displayed in.
+        not_eligible_details_dict = {
+            age_claim: "You're not 18 or older.",
+            resident_claim: "Your home address isn't in Los Angeles County.",
+            low_income_claim: "You didn't receive CalFresh (SNAP) benefits in the past three months.",
+        }
+
+        not_eligible_details = [copy for claim, copy in not_eligible_details_dict.items() if claim in missing_claims]
+
+        if age_claim in missing_claims:
+            alternative_option_paragraph = "You may be able to pay less for public transit with a reduced fare program."
+            primary_button_text = "Get reduced fares at Metro"
+            primary_button_link = "#TODO"
+        elif resident_claim in missing_claims:
+            alternative_option_paragraph = (
+                "If your address has changed and you have an updated ID, you may be able to apply a different way."
+            )
+            primary_button_text = "See other ways to apply"
+            primary_button_link = "#TODO"
+        else:
+            alternative_option_paragraph = "You may be able to apply a different way."
+            primary_button_text = "See other ways to apply"
+            primary_button_link = "#TODO"
+
+        context.update(
+            {
+                "not_eligible_details": not_eligible_details,
+                "alternative_option_paragraph": alternative_option_paragraph,
+                "primary_button_text": primary_button_text,
+                "primary_button_link": primary_button_link,
+            }
+        )
+
+        return context
