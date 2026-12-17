@@ -21,6 +21,7 @@
 {% endblock inner-content %}
 
 {% block call-to-action-button %}
+  <a href="{{ primary_button_link }}" class="btn btn-lg btn-primary mb-4">{{ primary_button_text }}</a>
   {% translate "Sign out of" as button_text %}
   <a href="{% url routes.OAUTH_LOGOUT %}" class="btn btn-lg btn-outline-dark login">
     {{ button_text }} <span class="fallback-text color-logo">Login.gov</span>
