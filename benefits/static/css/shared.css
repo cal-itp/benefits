@@ -102,9 +102,8 @@ we display a loading skeleton in the meantime in the exact same position on scre
   height: 1.25rem;
   margin-right: var(--grid-spacer);
 }
-.form-control[aria-invalid="true"] {
-  border-color: var(--dsdl-red-60);
-}
+
+/* Forms: Checkbox Inputs */
 
 input[type="checkbox"] {
   appearance: none;
