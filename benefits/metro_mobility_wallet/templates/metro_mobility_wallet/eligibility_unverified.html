@@ -12,6 +12,12 @@
 
 {% block inner-content %}
   <p class="mt-4">{% translate "You aren’t eligible because:" %}</p>
+  <ul class="list-unstyled">
+    {% for detail in not_eligible_details %}
+      <li class="d-flex gap-2 mt-2 mb-2">{% include "core/includes/icon.html" with name="octagon-error" size=28 %}{{ detail }}</li>
+    {% endfor %}
+  </ul>
+  <p>{{ alternative_option_paragraph }}</p>
 {% endblock inner-content %}
 
 {% block call-to-action-button %}
