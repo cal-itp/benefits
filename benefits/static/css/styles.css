@@ -673,17 +673,6 @@ footer .footer-links a.footer-link:visited {
   outline-offset: var(--focus-outline-offset) !important;
 }
 
-/* Forms: Errors */
-
-.errorlist li {
-  display: flex;
-  align-items: center;
-  margin-top: var(--grid-spacer);
-  color: var(--dsdl-red-60);
-  font-size: var(--font-size-14px);
-  font-weight: var(--semi-bold-font-weight);
-}
-
 /* Modal Dialogs */
 
 :root {
