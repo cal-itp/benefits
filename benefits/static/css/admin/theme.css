@@ -25,6 +25,14 @@ html[data-theme="light"],
   font-weight: 700;
 }
 
+/*
+  when we until we revisit the font hierarchy in admin holistically, this declaration may no longer be needed
+  more info: https://github.com/cal-itp/benefits/issues/3953#issuecomment-7743814609
+*/
+#content-start #registration-form > h1 {
+  font-size: var(--font-size-18px);
+}
+
 #content-related h3,
 #changelist-filter-extra-actions h3 {
   font-size: 0.875rem;

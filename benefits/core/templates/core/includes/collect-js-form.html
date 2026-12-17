@@ -1,7 +1,7 @@
 {% load i18n %}
 
 <h1 class="mb-4">{% translate "Enter card details" %}</h1>
-<div class="my-4 p-3 cjs-error-banner" hidden>
+<div class="my-4 p-3 cjs-error-banner" hidden tabindex="-1" role="alert" aria-atomic="true">
   <p class="fw-semibold">{% translate "There was a problem" %}</p>
   <ul class="d-flex flex-column gap-2 mt-2">
     <li data-field="ccnumber" hidden>
