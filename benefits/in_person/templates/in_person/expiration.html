@@ -8,9 +8,7 @@
        aria-atomic="true">
     <h2 class="error-summary-heading fw-semibold mb-2 text-dark" id="error-summary-heading">There was a problem</h2>
     <ul class="mb-0 ps-3" id="error-summary-list">
-      {% for error in form.non_field_errors %}
-        <li class="mb-0">{{ error }}</li>
-      {% endfor %}
+      <li class="mb-0">Enter a valid <a href="#id_month">expiration date</a>.</li>
     </ul>
   </div>
 {% endblock error-summary %}
@@ -21,7 +19,7 @@
     <p class="mb-4-5">Copy over the expiration date from the {{ flow }}.</p>
     {% include "core/includes/form.html" with form=form novalidate=True %}
     <ul class="errorlist">
-      <li class="d-none" id="id_monthyear_error"></li>
+      <li class="{% if not form.non_field_errors %}d-none{% endif %}" id="error_inline">{{ form.non_field_errors.0 }}</li>
     </ul>
   </div>
   <div class="row d-flex justify-content-start p-3 pt-8">
@@ -45,29 +43,37 @@
       const monthInput = document.querySelector("#{{ form.month.id_for_label }}");
       const yearInput = document.querySelector("#{{ form.year.id_for_label }}");
       const errorSummary = document.querySelector("#error-summary");
-      const inlineErr = document.querySelector("#id_monthyear_error");
+      const inlineErr = document.querySelector("#error_inline");
       const monthErrMsg = "{{ form.month_message|escapejs }}";
       const yearErrMsg = "{{ form.year_message|escapejs }}";
+      const bothErrMsg = "{{ form.both_message|escapejs }}";
 
       // Auto-focus summary on page load if rendered by server-side validation
       if (!errorSummary.classList.contains("d-none")) {
         errorSummary.focus();
       }
 
-      const checkMonth = (event) => checkFieldValidity(event, monthErrMsg)
-      const checkYear = (event) => checkFieldValidity(event, yearErrMsg)
+      // if a non-field error is present on the page at load (from back-end validation),
+      // set both fields to invalid for styling purposes
+      if (inlineErr.innerText !== "") {
+        monthInput.setAttribute("aria-invalid", true);
+        yearInput.setAttribute("aria-invalid", true);
+      }
+
+      const checkMonth = (event) => checkFieldValidity(event, monthErrMsg);
+      const checkYear = (event) => checkFieldValidity(event, yearErrMsg);
 
       function checkFieldValidity (event, msg) {
         if (event.target.checkValidity()) {
-          event.target.removeAttribute("aria-invalid")
+          event.target.removeAttribute("aria-invalid");
 
           // only hide the inline error if the current msg is genuinely stale
-          if (inlineErr.innerText === msg) inlineErr.classList.add('d-none')
+          if (inlineErr.innerText === msg) inlineErr.classList.add('d-none');
         }
       }
 
-      const updateMonth = (event) => updateInvalidField(event, monthErrMsg)
-      const updateYear = (event) => updateInvalidField(event, yearErrMsg)
+      const updateMonth = (event) => updateInvalidField(event, monthErrMsg);
+      const updateYear = (event) => updateInvalidField(event, yearErrMsg);
 
       function updateInvalidField (event, msg) {
         // suppress the built-in browser tooltip
@@ -77,7 +83,7 @@
         event.target.setAttribute("aria-invalid", true);
 
         // Display inline error below field
-        inlineErr.innerText = msg ;
+        inlineErr.innerText = msg;
         inlineErr.classList.remove('d-none');
       }
 
@@ -91,8 +97,14 @@
 
           if (monthIsInvalid || yearIsInvalid) {
             // Display inline error below field
-            inlineErr.innerText = monthIsInvalid ? monthErrMsg : yearErrMsg;
-            inlineErr.classList.remove('d-none')
+            if (monthIsInvalid && yearIsInvalid) {
+              inlineErr.innerText = bothErrMsg;
+            } else if (monthIsInvalid) {
+              inlineErr.innerText = monthErrMsg;
+            } else {
+              inlineErr.innerText = yearErrMsg;
+            }
+            inlineErr.classList.remove('d-none');
 
             // Display error summary and shift focus
             errorSummary.classList.remove("d-none");
@@ -101,8 +113,8 @@
         }
       }
 
-      monthInput.addEventListener("invalid", updateMonth)
-      yearInput.addEventListener("invalid", updateYear)
+      monthInput.addEventListener("invalid", updateMonth);
+      yearInput.addEventListener("invalid", updateYear);
 
       monthInput.addEventListener("blur", checkMonth);
       monthInput.addEventListener("change", checkMonth);
