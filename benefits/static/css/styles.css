@@ -569,27 +569,6 @@ footer .footer-links a.footer-link:visited {
   line-height: var(--form-field-text-line-height);
 }
 
-/* Forms: Checkbox Inputs */
-
-input[type="checkbox"] {
-  appearance: none;
-  width: calc(24rem / 16);
-  height: calc(24rem / 16);
-  border-radius: var(--border-radius);
-  border: var(--radio-check-border-width) solid var(--standout-color);
-  flex-shrink: 0; /* to prevent shrinking on mobile */
-}
-input[type="checkbox"]:checked {
-  background-color: var(--standout-color);
-  background-image: url("/static/img/icon/input-checkbox.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-}
-input[type="checkbox"]:focus {
-  outline: var(--focus-outline-width) solid var(--focus-color-dark);
-  outline-offset: var(--focus-outline-offset);
-}
-
 /* Forms: Text Inputs */
 /* Form Field Container: Must use .form-field-container parent to use these styles */
 
