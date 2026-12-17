@@ -44,8 +44,8 @@ def test_expiration_form_clean():
 @pytest.mark.parametrize(
     "year, expected_last_day",
     [
-        (2027, 28),
-        (2028, 29),
+        ("2027", 28),
+        ("2028", 29),
     ],
 )
 def test_expiration_form_clean_leap_year(year, expected_last_day):
@@ -59,6 +59,15 @@ def test_expiration_form_clean_leap_year(year, expected_last_day):
 
 @pytest.mark.django_db
 def test_expiration_form_clean_past_date():
-    form = ExpirationForm({"month": 3, "year": 1999})
+    form = ExpirationForm({"month": 3, "year": "1999"})
 
     assert not form.is_valid()
+    assert form.non_field_errors()[0] == "Please add an expiration date in the future."
+
+
+@pytest.mark.django_db
+def test_expiration_form_clean_combined_error():
+    form = ExpirationForm({"month": None, "year": ""})
+
+    assert not form.is_valid()
+    assert form.non_field_errors()[0] == "Please enter an expiration date."
