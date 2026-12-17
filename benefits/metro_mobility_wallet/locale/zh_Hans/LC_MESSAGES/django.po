@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,6 +33,53 @@ msgstr "电子邮箱"
 
 msgid "Phone number"
 msgstr "电话号码"
+
+msgid "Start over"
+msgstr "重新开始"
+
+msgid "You may have reached this page on accident."
+msgstr "您可能是偶然进入了本页面。"
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr "首先，请点击下方按钮，您将跳转至申请流程的起点。"
+
+msgid "Apply with CalFresh"
+msgstr "通过 CalFresh 申请"
+
+msgid "See other ways to apply"
+msgstr "查看其他申请方式"
+
+msgid "Service is down"
+msgstr "服务中断"
+
+msgid "Sorry! Service for this site is down."
+msgstr "抱歉！本站点的服务已中断。"
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr "系统应该很快恢复正常。请几分钟后刷新页面。"
+
+msgid "Page not found"
+msgstr "页面未找到"
+
+msgid "Sorry! We can’t find that page."
+msgstr "抱歉！无法找到该页面。"
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr "您要找的页面可能已经移动，或者已经不存在。"
+
+msgid "We’re working on fixing a problem."
+msgstr "我们正在努力解决一个问题。"
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr "Metro Mobility Wallet 应用程序出现问题，我们正在努力修复。请稍后再试。"
 
 msgid "How to apply"
 msgstr "如何申请"
@@ -113,9 +160,6 @@ msgstr ""
 "它让您可以私密且安全地登录服务并验证身份。该平台利用您的个人信息来检查您是否"
 "符合资格，且不保留数据。"
 
-msgid "See other ways to apply"
-msgstr "查看其他申请方式"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -175,11 +219,11 @@ msgstr "输入有效的<a href=\"#%(field_id)s\">电子邮箱</a>。"
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "输入有效的<a href=\"#%(field_id)s\">电话号码</a>。"
 
+msgid "Try again"
+msgstr "再试一次"
+
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "通过 CalFresh 申请"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "如果您有 CalFresh，可以申请 Mobility Wallet"

@@ -1,0 +1,14 @@
+{% extends "metro_mobility_wallet/base.html" %}
+{% load i18n %}
+
+{% block headline %}
+  {% include "core/includes/icon.html" with name="sadbus" %}
+  <h1 class="pt-0 mb-4-5">
+    {% block headline-text %}
+    {% endblock headline-text %}
+  </h1>
+{% endblock headline %}
+
+{% block call-to-action-button %}
+  {% include "core/includes/button--origin.html" with button_text=_("Try again") %}
+{% endblock call-to-action-button %}

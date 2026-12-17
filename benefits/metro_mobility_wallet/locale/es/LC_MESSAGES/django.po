@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: Spanish\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -37,6 +37,60 @@ msgstr "Correo electrónico"
 
 msgid "Phone number"
 msgstr "Número de teléfono"
+
+msgid "Start over"
+msgstr "Comenzar de nuevo"
+
+msgid "You may have reached this page on accident."
+msgstr "Es posible que haya llegado a esta página por accidente."
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+"Para comenzar haga clic en el botón de abajo y se le dirigirá al comienzo "
+"del proceso de solicitud."
+
+msgid "Apply with CalFresh"
+msgstr "Solicitar con CalFresh"
+
+msgid "See other ways to apply"
+msgstr "Vea otras formas de solicitar"
+
+msgid "Service is down"
+msgstr "Servicio inactivo"
+
+msgid "Sorry! Service for this site is down."
+msgstr "¡Lo sentimos! El servicio para este sitio está inactivo."
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr ""
+"Deberíamos volver a funcionar pronto. Actualice la página en unos minutos. "
+
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+msgid "Sorry! We can’t find that page."
+msgstr "¡Lo sentimos! No podemos encontrar esa página."
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr ""
+"La página que está buscando puede estar en otro lugar o puede que ya no "
+"exista."
+
+msgid "We’re working on fixing a problem."
+msgstr "Estamos trabajando para solucionar un problema."
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
+msgstr ""
+"Hay un problema con la aplicación de Metro Mobility Wallet y estamos "
+"trabajando para solucionarlo. Inténtelo más tarde en un rato. "
 
 msgid "How to apply"
 msgstr "Cómo hacer su solicitud"
@@ -125,9 +179,6 @@ msgstr ""
 "privada y segura. La plataforma utiliza su información personal para "
 "comprobar si es elegible sin retener su información."
 
-msgid "See other ways to apply"
-msgstr "Vea otras formas de solicitar"
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -187,11 +238,11 @@ msgstr "Ingrese un <a href=\"#%(field_id)s\">correo electrónico</a> válido."
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "Ingrese un <a href=\"#%(field_id)s\">número de teléfono</a> válido."
 
+msgid "Try again"
+msgstr "Inténtelo de nuevo"
+
 msgid "Translate"
 msgstr ""
-
-msgid "Apply with CalFresh"
-msgstr "Solicitar con CalFresh"
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
 msgstr "Puede solicitar una Mobility Wallet si recibe CalFresh"

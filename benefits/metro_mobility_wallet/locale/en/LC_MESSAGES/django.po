@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"POT-Creation-Date: 2026-12-10 14:16+0000\n"
 "Language: English\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,6 +32,53 @@ msgid "Email"
 msgstr ""
 
 msgid "Phone number"
+msgstr ""
+
+msgid "Start over"
+msgstr ""
+
+msgid "You may have reached this page on accident."
+msgstr ""
+
+msgid ""
+"To get started, please click the button below and you will be directed to "
+"the beginning of the application process."
+msgstr ""
+
+msgid "Apply with CalFresh"
+msgstr ""
+
+msgid "See other ways to apply"
+msgstr ""
+
+msgid "Service is down"
+msgstr ""
+
+msgid "Sorry! Service for this site is down."
+msgstr ""
+
+msgid ""
+"We should be back in operation soon. Please refresh the page in a few "
+"minutes."
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "Sorry! We can’t find that page."
+msgstr ""
+
+msgid ""
+"The page you are looking for might be somewhere else or may not exist "
+"anymore."
+msgstr ""
+
+msgid "We’re working on fixing a problem."
+msgstr ""
+
+msgid ""
+"There is a problem with the Metro Mobility Wallet application, and we’re "
+"working to fix it. Please try again in a little while."
 msgstr ""
 
 msgid "How to apply"
@@ -111,9 +158,6 @@ msgid ""
 "eligible without retaining data."
 msgstr ""
 
-msgid "See other ways to apply"
-msgstr ""
-
 msgid ""
 "CalFresh cardholders can apply to the Mobility Wallet pilot program through "
 "a partnership with Cal-ITP Benefits."
@@ -167,10 +211,10 @@ msgstr ""
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr ""
 
-msgid "Translate"
+msgid "Try again"
 msgstr ""
 
-msgid "Apply with CalFresh"
+msgid "Translate"
 msgstr ""
 
 msgid "You can apply for a Mobility Wallet if you get CalFresh"
