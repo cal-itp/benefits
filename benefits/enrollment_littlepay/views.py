@@ -66,7 +66,7 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
     template_name = "enrollment_littlepay/index.html"
 
     # attribute to indicate what enroll function should be used so that it can be overridden for in-person
-    _enroll = enroll
+    _enroll = staticmethod(enroll)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

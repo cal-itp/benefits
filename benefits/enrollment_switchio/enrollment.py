@@ -151,15 +151,12 @@ def get_latest_active_token_value(tokens):
 
 
 def enroll(
-    self, request, switchio_config: SwitchioConfig, flow: EnrollmentFlow, group: SwitchioGroup, token: str
+    request, switchio_config: SwitchioConfig, flow: EnrollmentFlow, group: SwitchioGroup, token: str
 ) -> tuple[Status, Exception]:
     """
     Attempts to enroll the token into the group.
 
     Returns a tuple containing a Status indicating the result of the attempt and any exception that occurred.
-
-    `self` must be passed because of how this function is now invoked from an overridable attribute on the IndexView class,
-    which is needed to support it being overriden on the in-person view, but it does not get used.
     """
 
     client = EnrollmentClient(

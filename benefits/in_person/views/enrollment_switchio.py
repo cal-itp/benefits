@@ -16,17 +16,13 @@ from benefits.routes import routes
 
 
 def enroll(
-    self, request, switchio_config: SwitchioConfig, flow: EnrollmentFlow, group: SwitchioGroup, token: str
+    request, switchio_config: SwitchioConfig, flow: EnrollmentFlow, group: SwitchioGroup, token: str
 ) -> tuple[Status, Exception]:
-    """Override the core enroll method if we're handling a flow that does manual expiration when in-person.
-
-    `self` must be passed because of how this function is now invoked from an overridable attribute on the IndexView class,
-    which is needed to support it being overriden here, but it does not get used.
-    """
+    """Override the core enroll method if we're handling a flow that does manual expiration when in-person."""
 
     # If it's not a flow that uses manual expiration entry, kick it back to the core enroll method.
     if not flow.supports_custom_expiration:
-        return core_enroll(self, request, switchio_config, flow, group, token)
+        return core_enroll(request, switchio_config, flow, group, token)
 
     # Otherwise, continue with a simpler enrollment for custom expirations only
 
