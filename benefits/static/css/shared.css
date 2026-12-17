@@ -64,7 +64,7 @@ we display a loading skeleton in the meantime in the exact same position on scre
   }
 }
 
-/* Error summary */
+/* Alert boxes */
 
 :root {
   --alert-box-border-width: calc(8rem / 16);
@@ -81,7 +81,23 @@ we display a loading skeleton in the meantime in the exact same position on scre
   border-left-color: var(--alert-box-border-color--error) !important;
 }
 
-/* Forms: Errors */
+/* Error summary (a subtype of .alert-box--error) */
+
+.error-summary:focus {
+  outline: 2px solid #756fff;
+  outline-offset: 2px;
+}
+
+.error-summary-heading {
+  font-size: var(--font-size-16px);
+}
+
+.error-summary li,
+.error-summary a {
+  font-size: var(--font-size-16px) !important;
+}
+
+/* Inline errors */
 
 .errorlist {
   /* Standard Django class */
@@ -129,22 +145,6 @@ input[type="checkbox"]:focus {
   text-decoration: underline;
   text-decoration-style: solid;
   font-weight: var(--semi-bold-font-weight);
-}
-
-/* Originally defined in MMW styles */
-/* Error summary component */
-.error-summary:focus {
-  outline: 2px solid #756fff;
-  outline-offset: 2px;
-}
-
-.error-summary-heading {
-  font-size: var(--font-size-16px);
-}
-
-.error-summary li,
-.error-summary a {
-  font-size: var(--font-size-16px) !important;
 }
 
 .required-label {
