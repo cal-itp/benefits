@@ -81,6 +81,8 @@ we display a loading skeleton in the meantime in the exact same position on scre
   border-left-color: var(--alert-box-border-color--error) !important;
 }
 
+/* Forms: Errors */
+
 .errorlist {
   /* Standard Django class */
   list-style: none;

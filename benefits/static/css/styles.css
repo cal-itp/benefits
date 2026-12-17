@@ -696,11 +696,6 @@ input[type="checkbox"]:focus {
 
 /* Forms: Errors */
 
-.errorlist {
-  /* Standard Django class */
-  list-style: none;
-  padding-left: 0;
-}
 .errorlist li {
   display: flex;
   align-items: center;
@@ -708,15 +703,6 @@ input[type="checkbox"]:focus {
   color: var(--dsdl-red-60);
   font-size: var(--font-size-14px);
   font-weight: var(--semi-bold-font-weight);
-}
-.errorlist li::before {
-  content: url("/static/img/icon/form-error.svg");
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-right: var(--grid-spacer);
-}
-.form-control[aria-invalid="true"] {
-  border-color: var(--dsdl-red-60);
 }
 
 /* Modal Dialogs */
