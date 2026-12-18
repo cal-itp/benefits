@@ -15,6 +15,8 @@ from benefits.core.views import (
     HelpView,
     IndexView,
     LoggedOutView,
+    MustTapView,
+    TapFirstView,
 )
 from benefits.routes import routes
 from benefits.views import ServerErrorView
@@ -59,6 +61,8 @@ urlpatterns = [
     path("help", HelpView.as_view(), name=routes.name(routes.HELP)),
     path("logged_out", LoggedOutView.as_view(), name=routes.name(routes.LOGGED_OUT)),
     path("error", ServerErrorView.as_view(), name=routes.name(routes.SERVER_ERROR)),
+    path("tap-first", TapFirstView.as_view(), name=routes.name(routes.TAP_FIRST)),
+    path("must-tap", MustTapView.as_view(), name=routes.name(routes.MUST_TAP)),
     path("providers", AdditionalAgenciesView.as_view(), name=routes.name(routes.ADDITIONAL_AGENCIES)),
     path("<agency:agency>", AgencyIndexView.as_view(), name=routes.name(routes.AGENCY_INDEX)),
     path("<agency:agency>/agency-card", AgencyCardView.as_view(), name=routes.name(routes.AGENCY_CARD)),

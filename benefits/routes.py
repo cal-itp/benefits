@@ -55,6 +55,16 @@ class Routes:
         return OAuthRoutes.route("system_error")
 
     @property
+    def TAP_FIRST(self):
+        """TK."""
+        return "core:tap_first"
+
+    @property
+    def MUST_TAP(self):
+        """TK."""
+        return "core:must_tap"
+
+    @property
     def ADDITIONAL_AGENCIES(self):
         """For agencies that participate in a group, user acknowledges bulk enrollment."""
         return "core:additional-agencies"

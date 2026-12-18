@@ -245,6 +245,27 @@ class LoggedOutView(TemplateView):
     template_name = "core/logged-out.html"
 
 
+class TapFirstView(AgencySessionRequiredMixin, TemplateView):
+    """View handler for confirming that rider has tapped when an agency requires it."""
+
+    template_name = "core/tap_first.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        agency = self.agency
+        agencies = agency.group_agency_short_names(only_active=True)
+        next_url = routes.ADDITIONAL_AGENCIES if len(agencies) else routes.ELIGIBILITY_INDEX
+
+        context.update({"next_url": next_url})
+        return context
+
+
+class MustTapView(AgencySessionRequiredMixin, TemplateView):
+    """View handler for indicating to users that a tap is required in order to enroll."""
+
+    template_name = "core/must_tap.html"
+
+
 class AdditionalAgenciesView(AgencySessionRequiredMixin, TemplateView):
     """View handler for nearby/additional providers."""
 
