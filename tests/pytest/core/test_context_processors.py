@@ -41,7 +41,12 @@ def test_enrollment_default(app_request):
     context = enrollment(app_request)
 
     assert "enrollment" in context
-    assert context["enrollment"] == {"expires": None, "reenrollment": None, "supports_expiration": False}
+    assert context["enrollment"] == {
+        "expires": None,
+        "reenrollment": None,
+        "supports_automatic_expiration": False,
+        "supports_custom_expiration": False,
+    }
 
 
 def test_feature_flags(app_request):
@@ -59,7 +64,7 @@ def test_flow(app_request):
 
 
 @pytest.mark.django_db
-def test_enrollment_expiration(app_request, model_EnrollmentFlow_supports_expiration):
+def test_enrollment_with_auto_expiration(app_request, model_EnrollmentFlow_supports_expiration):
 
     expiry = datetime.now(tz=timezone.utc)
     reenrollment = expiry - timedelta(days=model_EnrollmentFlow_supports_expiration.expiration_reenrollment_days)
@@ -72,7 +77,57 @@ def test_enrollment_expiration(app_request, model_EnrollmentFlow_supports_expira
 
     context = enrollment(app_request)
 
-    assert context["enrollment"] == {"expires": expiry, "reenrollment": reenrollment, "supports_expiration": True}
+    assert context["enrollment"] == {
+        "expires": expiry,
+        "reenrollment": reenrollment,
+        "supports_automatic_expiration": True,
+        "supports_custom_expiration": False,
+    }
+
+
+@pytest.mark.django_db
+def test_enrollment_with_custom_expiration(app_request, model_EnrollmentFlow_supports_custom_expiration):
+
+    expiry = datetime.now(tz=timezone.utc)
+
+    session.update(
+        app_request,
+        flow=model_EnrollmentFlow_supports_custom_expiration,
+        enrollment_expiry=expiry,
+    )
+
+    context = enrollment(app_request)
+
+    assert context["enrollment"] == {
+        "expires": expiry,
+        "reenrollment": None,
+        "supports_automatic_expiration": False,
+        "supports_custom_expiration": True,
+    }
+
+
+@pytest.mark.django_db
+def test_enrollment_with_both_expiration_types(app_request, model_EnrollmentFlow_supports_auto_and_custom_expiration):
+
+    expiry = datetime.now(tz=timezone.utc)
+    reenrollment = expiry - timedelta(
+        days=model_EnrollmentFlow_supports_auto_and_custom_expiration.expiration_reenrollment_days
+    )
+
+    session.update(
+        app_request,
+        flow=model_EnrollmentFlow_supports_auto_and_custom_expiration,
+        enrollment_expiry=expiry,
+    )
+
+    context = enrollment(app_request)
+
+    assert context["enrollment"] == {
+        "expires": expiry,
+        "reenrollment": reenrollment,
+        "supports_automatic_expiration": True,
+        "supports_custom_expiration": True,
+    }
 
 
 def test_is_prod(app_request, settings):

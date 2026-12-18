@@ -63,6 +63,7 @@ def enroll(request, card_token) -> tuple[Status, Exception, FundingSourceRespons
 
     Returns a tuple containing a Status indicating the result of the attempt and any exception that occurred.
     """
+
     agency = session.agency(request)
     flow = session.flow(request)
 

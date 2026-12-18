@@ -1,3 +1,5 @@
+import datetime as dt
+
 import pytest
 from django.urls import reverse
 
@@ -150,5 +152,50 @@ class TestVerificationView:
             view.request, view.flow, enrollment_method=models.EnrollmentMethods.IN_PERSON
         )
 
+        assert response.status_code == 302
+        assert response.url == reverse(routes.IN_PERSON_ENROLLMENT)
+
+    def test_form_valid_redirects_to_manual_expiration_entry(
+        self, view, mocker, model_EnrollmentFlow_supports_custom_expiration
+    ):
+        mock_form = mocker.Mock()
+        mock_form.cleaned_data = {"flow": model_EnrollmentFlow_supports_custom_expiration.id}
+
+        response = view.form_valid(mock_form)
+
+        assert response.status_code == 302
+        assert response.url == reverse(routes.IN_PERSON_ENTER_EXPIRATION)
+
+
+@pytest.mark.django_db
+class TestExpirationView:
+    @pytest.fixture
+    def view(self, model_User, app_request, mocked_session_agency):
+        # manually attach a logged-in user to the request
+        app_request.user = model_User
+
+        v = views.ExpirationView()
+        v.setup(app_request)
+        v.agency = mocked_session_agency(app_request)
+        return v
+
+    def test_form_valid(
+        self,
+        view,
+        mocker,
+        model_EnrollmentFlow_supports_custom_expiration,
+        mocked_session_module,
+    ):
+        mock_enrollment_flow_model = mocker.patch.object(models.EnrollmentFlow.objects, "get")
+        mock_enrollment_flow_model.return_value = model_EnrollmentFlow_supports_custom_expiration
+
+        mock_form = mocker.Mock()
+        mock_form.cleaned_data = {"expiration_datetime": dt.datetime.now()}
+
+        response = view.form_valid(mock_form)
+
+        mocked_session_module.update.assert_called_once_with(
+            view.request, enrollment_expiry=mock_form.cleaned_data.get("expiration_datetime")
+        )
         assert response.status_code == 302
         assert response.url == reverse(routes.IN_PERSON_ENROLLMENT)

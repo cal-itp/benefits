@@ -260,7 +260,9 @@ class TestIndexView:
         assert overlay_language == expected_overlay_language
 
     def test_form_valid(self, mocker, view, mocked_funding_source):
-        mocker.patch("benefits.enrollment_littlepay.views.enroll", return_value=(Status.SUCCESS, None, mocked_funding_source))
+        mocker.patch(
+            "benefits.enrollment_littlepay.views.IndexView._enroll", return_value=(Status.SUCCESS, None, mocked_funding_source)
+        )
 
         form = view.form_class(data=dict(card_token="abc123"))
         mock_handler = mocker.patch("benefits.enrollment_littlepay.views.handle_enrollment_results", return_value=True)

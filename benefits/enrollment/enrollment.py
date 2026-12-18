@@ -72,6 +72,7 @@ def resolve_enrollment_decision(
     - If the enrollment has an existing expiry or not
     - If the existing expiry is valid, within the reenrollment window, or expired
     """
+
     # flow does not support expiration
     if not flow.supports_expiration:
         if not already_enrolled:
