@@ -1,6 +1,6 @@
 # https://playwright.dev/docs/docker
 # version needs to match the requirements.txt file
-FROM mcr.microsoft.com/playwright/python:v1.66.0-resolute
+FROM mcr.microsoft.com/playwright/python:v1.66.1-resolute
 
 WORKDIR /playwright
 
