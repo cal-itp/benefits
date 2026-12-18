@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Japanese\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -230,6 +230,27 @@ msgstr "有効な<a href=\"#%(field_id)s\">メールアドレス</a>を入力し
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "有効な<a href=\"#%(field_id)s\">電話番号</a>を入力してください。"
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "申請の資格を満たしています！"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "申請の資格を満たしています！"
+
+msgid "Sign out of"
+msgstr "サインアウト"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+"公共のコンピューターまたは共有のコンピュータを使用している場合は、忘れずにサ"
+"インアウトしてください。"
+
 msgid "Try again"
 msgstr "もう一度お試しください"
 
@@ -258,14 +279,6 @@ msgstr ""
 "モビリティ ウォレットの提供対象として無作為に選ばれた方には、メールでご連絡し"
 "ます。通知は 2027 年春から開始される予定です。"
 
-msgid "Sign out of"
-msgstr "サインアウト"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr ""
-"公共のコンピューターまたは共有のコンピュータを使用している場合は、忘れずにサ"
-"インアウトしてください。"
-
 msgid "Review terms"
 msgstr "利用規約を確認"
 
@@ -292,6 +305,30 @@ msgstr "次へ"
 
 msgid "Get started with"
 msgstr "開始："
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""

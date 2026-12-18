@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Spanish\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -238,6 +238,26 @@ msgstr "Ingrese un <a href=\"#%(field_id)s\">correo electrónico</a> válido."
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "Ingrese un <a href=\"#%(field_id)s\">número de teléfono</a> válido."
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "¡Es elegible para hacer su solicitud!"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "¡Es elegible para hacer su solicitud!"
+
+msgid "Sign out of"
+msgstr "Cerrar sesión de"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr ""
+"Si está en una computadora pública o compartida, no olvide cerrar sesión."
+
 msgid "Try again"
 msgstr "Inténtelo de nuevo"
 
@@ -267,13 +287,6 @@ msgstr ""
 "obtener una Mobility Wallet. Las notificaciones comenzarán en la primavera "
 "de 2027."
 
-msgid "Sign out of"
-msgstr "Cerrar sesión de"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr ""
-"Si está en una computadora pública o compartida, no olvide cerrar sesión."
-
 msgid "Review terms"
 msgstr "Revisar términos"
 
@@ -300,6 +313,30 @@ msgstr "Siguiente"
 
 msgid "Get started with"
 msgstr "Comience con"
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""

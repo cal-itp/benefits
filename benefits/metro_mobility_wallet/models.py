@@ -3,6 +3,12 @@ from django.db import models
 from benefits.core.models.common import SecretNameField
 
 
+class EligibilityClaims(models.Model):
+    age_claim = models.CharField(help_text="The claim for the age-based eligibility criteria.")
+    resident_claim = models.CharField(help_text="The claim for the residence-based eligibility criteria.")
+    low_income_claim = models.CharField(help_text="The claim for the income-based eligibility criteria.")
+
+
 class SubmittableConfig(models.Model):
 
     id = models.AutoField(primary_key=True)

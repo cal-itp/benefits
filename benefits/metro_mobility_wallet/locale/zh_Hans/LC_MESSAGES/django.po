@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Chinese simplified\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -219,6 +219,25 @@ msgstr "输入有效的<a href=\"#%(field_id)s\">电子邮箱</a>。"
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "输入有效的<a href=\"#%(field_id)s\">电话号码</a>。"
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "您有资格申请！"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "您有资格申请！"
+
+msgid "Sign out of"
+msgstr "登出"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr "如果您使用的是公共或共享电脑，别忘了登出。"
+
 msgid "Try again"
 msgstr "再试一次"
 
@@ -247,12 +266,6 @@ msgstr ""
 "如果您被随机选中获得了参加 Mobility Wallet 计划的资格，我们会通过电子邮件通知"
 "您。通知将于 2027 年春季开始发送。"
 
-msgid "Sign out of"
-msgstr "登出"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr "如果您使用的是公共或共享电脑，别忘了登出。"
-
 msgid "Review terms"
 msgstr "审阅条款"
 
@@ -278,6 +291,30 @@ msgstr "下一个"
 
 msgid "Get started with"
 msgstr "开始使用"
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""
