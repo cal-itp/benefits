@@ -5,7 +5,6 @@ import subprocess
 
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
-from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
 
 from benefits import VERSION
 
@@ -55,12 +54,6 @@ def get_release() -> str:
             return VERSION
 
 
-def get_denylist():
-    # custom denylist
-    denylist = DEFAULT_DENYLIST + ["sub", "name"]
-    return denylist
-
-
 def get_traces_sample_rate():
     try:
         rate = float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.0"))
@@ -99,6 +92,13 @@ def configure(runtime_environment):
 
         # https://docs.sentry.io/platforms/python/configuration/
         sentry_sdk.init(
+            # https://docs.sentry.io/platforms/python/migration/2.x-to-3.x#data-collection
+            data_collection={
+                "stack_frame_variables": {
+                    "mode": "denylist",
+                    "terms": ["sub", "name"],
+                },
+            },
             dsn=sentry_dsn,
             integrations=[
                 DjangoIntegration(),
@@ -107,10 +107,6 @@ def configure(runtime_environment):
             environment=sentry_environment,
             release=release,
             in_app_include=["benefits"],
-            # send_default_pii must be False (the default) for a custom EventScrubber/denylist
-            # https://docs.sentry.io/platforms/python/data-management/sensitive-data/#event_scrubber
-            send_default_pii=False,
-            event_scrubber=EventScrubber(denylist=get_denylist(), recursive=True),
         )
 
         # override the module-level variable when configuration happens, if set
