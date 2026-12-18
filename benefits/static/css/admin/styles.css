@@ -307,3 +307,9 @@ a.sso-login-btn:hover {
 .aligned .vCheckboxLabel {
   width: auto;
 }
+
+/* Forms: Errors */
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--dsdl-red-60);
+}
