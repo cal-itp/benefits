@@ -366,6 +366,17 @@ footer .footer-links a.footer-link:visited {
   padding: var(--primary-button-padding);
 }
 
+.btn.btn-lg.btn-secondary {
+  background-color: transparent;
+  border-color: var(--primary-color);
+  border-width: 2px;
+  color: var(--primary-color);
+  font-weight: var(--semi-bold-font-weight);
+  font-size: var(--font-size-20px);
+  width: 100%;
+  padding: var(--primary-button-padding);
+}
+
 .btn.btn-lg.btn-outline-dark {
   width: 100%;
   padding: var(--primary-button-padding);
@@ -376,6 +387,12 @@ footer .footer-links a.footer-link:visited {
 
 .btn.btn-lg.btn-primary:hover {
   background-color: var(--hover-color);
+  border-color: var(--hover-color);
+}
+
+/* TODO: real styles */
+.btn.btn-lg.btn-secondary:hover {
+  background-color: var(--dsdl-gray-10);
   border-color: var(--hover-color);
 }
 

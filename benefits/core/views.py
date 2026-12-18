@@ -6,7 +6,6 @@ import logging
 from dataclasses import asdict, dataclass
 
 from django.http import HttpResponse
-from django.urls import reverse
 from django.utils import translation
 from django.utils.decorators import method_decorator
 from django.views.generic import RedirectView, TemplateView, View
@@ -257,7 +256,7 @@ class TapFirstView(AgencySessionRequiredMixin, TemplateView):
         agencies = agency.group_agency_short_names(only_active=True)
         next_url = routes.ADDITIONAL_AGENCIES if len(agencies) else routes.ELIGIBILITY_INDEX
 
-        context.update({"next_url": reverse(next_url)})
+        context.update({"next_url": next_url})
         return context
 
 

@@ -48,14 +48,19 @@
   --focus-outline-offset: calc(2rem / 16);
   --focus-outline-width: calc(2rem / 16);
   --grid-spacer: calc(1rem / 2); /* 8px */
-  --body-vertical-padding: calc(var(--grid-spacer) * 5); /* Named in Figma as "body-to-footer padding", but also applies to header. */
-  --btn-vertical-margin: calc(var(--grid-spacer) * 5); /* Named in Figma as "main button padding" */
+  --body-vertical-padding: calc(
+    var(--grid-spacer) * 5
+  ); /* Named in Figma as "body-to-footer padding", but also applies to header. */
+  --btn-vertical-margin: calc(
+    var(--grid-spacer) * 5
+  ); /* Named in Figma as "main button padding" */
   --icon-bottom-margin: calc(var(--grid-spacer) * 3);
 
   /* until we start importing DSDL in benefits  */
   --dsdl-black: var(--dsdl-slate-100);
   --dsdl-cyan-10: #dff3fe;
   --dsdl-cyan-20: #bfe4f0;
+  --dsdl-gray-10: #f7f7f7;
   --dsdl-gray-40: #9e9e9e;
   --dsdl-red-10: #fef5f5;
   --dsdl-red-60: #de0e10;

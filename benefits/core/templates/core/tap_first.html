@@ -21,8 +21,8 @@
 {% endblock inner-content %}
 
 {% block call-to-action-button %}
-  <div class="d-flex gap-2">
-    <a href="{{ next_url }}" class="btn btn-lg btn-primary">Yes, I've tapped this card</a>
-    <a href="{% url routes.MUST_TAP %}" class="btn btn-lg">No</a>
+  <div class="d-flex flex-column gap-3">
+    <a href="{% url next_url %}" class="btn btn-lg btn-primary">Yes, I've tapped my card</a>
+    <a href="{% url routes.MUST_TAP %}" class="btn btn-lg btn-secondary">I haven't tapped my card</a>
   </div>
 {% endblock call-to-action-button %}

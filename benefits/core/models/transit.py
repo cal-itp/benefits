@@ -163,7 +163,7 @@ class TransitAgency(models.Model):
     def entrypoint_url(self):
         """For grouped agencies, we display an interstitial view prior to commencing the eligibility check. For INIT agencies,
         we confirm the rider has tapped previously."""
-        if self.transit_processor.system_name == "init":
+        if self.must_tap_first():
             return reverse(routes.TAP_FIRST)
         if self.group_agencies():
             return reverse(routes.ADDITIONAL_AGENCIES)
@@ -208,6 +208,11 @@ class TransitAgency(models.Model):
     def customer_service_group_name(self):
         """Returns the standardized name for this Agency's customer service group."""
         return f"{self.short_name} Customer Service"
+
+    def must_tap_first(self):
+        """For now INIT is unable to register a card that has not been previously tapped."""
+
+        return self.transit_processor_system_name == "init"
 
     def group_agencies(self, only_active=True):
         """The set of agencies in all groups associated with this agency, excluding itself.
