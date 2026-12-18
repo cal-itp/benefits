@@ -333,6 +333,18 @@ def test_handle_enrollment_results_reenrollment_error(app_request, mocked_analyt
     mocked_analytics_module.returned_error.assert_called_once()
 
 
+@pytest.mark.django_db
+@pytest.mark.usefixtures(
+    "mocked_session_agency", "mocked_session_flow", "mocked_session_group", "mocked_session_eligible", "model_InitGroup"
+)
+def test_handle_enrollment_results_no_transit_account(app_request, mocked_analytics_module):
+    response = handle_enrollment_results(app_request, Status.NO_TRANSIT_ACCOUNT_ERROR, "verified by")
+
+    assert response.status_code == 302
+    assert response.url == reverse(routes.ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR)
+    mocked_analytics_module.returned_error.assert_called_once()
+
+
 @pytest.mark.parametrize("status", [Status.EXCEPTION, Status.REENROLLMENT_ERROR, Status.SUCCESS, Status.SYSTEM_ERROR])
 def test_EnrollmentDecision_defaults(status):
     decision = EnrollmentDecision(status=status)

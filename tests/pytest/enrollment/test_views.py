@@ -217,3 +217,20 @@ class TestSuccessView:
         assert response.status_code == 200
         assert response.template_name == ["enrollment/success.html"]
         assert {"origin": reverse(routes.ENROLLMENT_SUCCESS)} in mock_session.update.call_args
+
+
+@pytest.mark.django_db
+class TestNoTransitAccountErrorView:
+    @pytest.fixture
+    def view(self, app_request, model_TransitAgency, model_InitGroup):
+        v = views.NoTransitAccountErrorView()
+        v.setup(app_request)
+        v.agency = model_TransitAgency
+        v.flow = model_InitGroup.enrollment_flow
+        return v
+
+    def test_get(self, app_request, view):
+        response = view.get(app_request)
+
+        assert response.status_code == 200
+        assert response.template_name == ["enrollment/no_transit_account_error.html"]

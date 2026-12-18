@@ -19,6 +19,7 @@ from benefits.core.mixins import (
     PageViewMixin,
 )
 from benefits.core.models import SystemName
+from benefits.enrollment_init.routes import routes as init_routes
 from benefits.routes import routes
 
 from . import analytics
@@ -102,6 +103,18 @@ class ReenrollmentErrorView(FlowSessionRequiredMixin, EligibleSessionRequiredMix
             # if they click the logout button, they are taken to the new route
             session.update(request, origin=reverse(routes.LOGGED_OUT))
 
+        return super().get(request, *args, **kwargs)
+
+
+class NoTransitAccountErrorView(FlowSessionRequiredMixin, EligibleSessionRequiredMixin, TemplateView):
+    """View handler for registration failure due to the tokenized card not being associated with an existing TransitAccount."""
+
+    template_name = "enrollment/no_transit_account_error.html"
+    route_origin = init_routes.ENROLLMENT_INIT_REGISTER_CARD
+
+    def get(self, request, *args, **kwargs):
+        # overwrite origin so that CTA takes user back to re-enter card details
+        session.update(request, origin=reverse(self.route_origin))
         return super().get(request, *args, **kwargs)
 
 

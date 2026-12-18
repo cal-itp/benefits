@@ -33,6 +33,7 @@ def test_enroll_system_error(
     model_EnrollmentFlow_does_not_support_expiration,
     model_InitGroup,
     card_token,
+    mocked_TransitAccountResponse,
 ):
     mock_client_cls = mocker.patch("benefits.enrollment_init.enrollment.Client")
     mock_client = mock_client_cls.return_value
@@ -42,6 +43,7 @@ def test_enroll_system_error(
     mock_error_response.json.return_value = mock_error
     http_error = HTTPError(response=mock_error_response)
     mock_client.post_cardholder.side_effect = http_error
+    mock_client.get_transit_account.return_value = mocked_TransitAccountResponse
     mock_client.get_cardholder.return_value = None
 
     status, exception = enroll(
@@ -64,6 +66,7 @@ def test_enroll_exception_http_error_400(
     model_InitConfig,
     model_InitGroup,
     card_token,
+    mocked_TransitAccountResponse,
 ):
     mock_client_cls = mocker.patch("benefits.enrollment_init.enrollment.Client")
     mock_client = mock_client_cls.return_value
@@ -75,6 +78,7 @@ def test_enroll_exception_http_error_400(
         response=mock_error_response,
     )
     mock_client.post_cardholder.side_effect = http_error
+    mock_client.get_transit_account.return_value = mocked_TransitAccountResponse
     mock_client.get_cardholder.return_value = None
 
     status, exception = enroll(
@@ -98,11 +102,13 @@ def test_enroll_exception_non_http_error(
     model_InitConfig,
     model_InitGroup,
     card_token,
+    mocked_TransitAccountResponse,
 ):
     mock_client_cls = mocker.patch("benefits.enrollment_init.enrollment.Client")
     mock_client = mock_client_cls.return_value
 
     mock_client.post_cardholder.side_effect = Exception("some other exception")
+    mock_client.get_transit_account.return_value = mocked_TransitAccountResponse
     mock_client.get_cardholder.return_value = None
 
     status, exception = enroll(
@@ -149,6 +155,35 @@ def test_enroll_success_flow_does_not_support_expiration_no_expiry(
     )
     assert status is Status.SUCCESS
     assert exception is None
+
+
+@pytest.mark.django_db
+@pytest.mark.usefixtures("model_InitGroup")
+def test_enroll_failure_no_transit_account_found(
+    mocker,
+    app_request,
+    model_EnrollmentFlow_does_not_support_expiration,
+    model_InitConfig,
+    model_InitGroup,
+    card_token,
+):
+    mock_client_cls = mocker.patch("benefits.enrollment_init.enrollment.Client")
+    mock_client = mock_client_cls.return_value
+
+    mock_client.get_transit_account.return_value = None
+    mock_client.get_cardholder.return_value = None
+
+    status, exception = enroll(
+        request=app_request,
+        init_config=model_InitConfig,
+        flow=model_EnrollmentFlow_does_not_support_expiration,
+        group=model_InitGroup,
+        token=card_token,
+    )
+
+    mock_client.post_cardholder.assert_not_called()
+    assert status is Status.NO_TRANSIT_ACCOUNT_ERROR
+    assert exception.args[0] == "No transit account found."
 
 
 @pytest.mark.django_db
