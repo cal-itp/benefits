@@ -1,10 +1,13 @@
 import datetime
+import logging
 import os
 import shutil
 import subprocess
 
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
+from sentry_sdk.integrations.loguru import LoguruIntegration
 
 from benefits import VERSION
 
@@ -102,6 +105,13 @@ def configure(runtime_environment):
             dsn=sentry_dsn,
             integrations=[
                 DjangoIntegration(),
+                # https://docs.sentry.io/platforms/python/migration/2.x-to-3.x#logging-and-loguru
+                LoggingIntegration(
+                    breadcrumb_level=logging.INFO,  # capture as breadcrumbs
+                    level=logging.WARNING,  # capture as Sentry logs
+                    event_level=logging.ERROR,  # capture as events
+                ),
+                LoguruIntegration(),
             ],
             traces_sample_rate=get_traces_sample_rate(),
             environment=sentry_environment,
