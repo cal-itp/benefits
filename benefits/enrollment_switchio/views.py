@@ -38,6 +38,9 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
     route_tokenize_success = routes.ENROLLMENT_SWITCHIO_INDEX
     template_name = "enrollment_switchio/index.html"
 
+    # attribute to indicate what enroll function should be used so that it can be overridden for in-person
+    _enroll = staticmethod(enroll)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
@@ -124,7 +127,7 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
         group = self.group
         card_token = form.cleaned_data.get("card_token")
 
-        status, exception = enroll(
+        status, exception = self._enroll(
             request=self.request, switchio_config=switchio_config, flow=flow, group=group, token=card_token
         )
         return handle_enrollment_results(

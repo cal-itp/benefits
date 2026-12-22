@@ -65,6 +65,9 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
     route_tokenize_success = routes.ENROLLMENT_LITTLEPAY_INDEX
     template_name = "enrollment_littlepay/index.html"
 
+    # attribute to indicate what enroll function should be used so that it can be overridden for in-person
+    _enroll = staticmethod(enroll)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
@@ -129,7 +132,7 @@ class IndexView(AgencySessionRequiredMixin, EligibleSessionRequiredMixin, IndexC
 
     def form_valid(self, form):
         card_token = form.cleaned_data.get("card_token")
-        status, exception, funding_source = enroll(self.request, card_token)
+        status, exception, funding_source = self._enroll(self.request, card_token)
 
         return handle_enrollment_results(
             request=self.request,

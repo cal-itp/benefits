@@ -158,6 +158,7 @@ def enroll(
 
     Returns a tuple containing a Status indicating the result of the attempt and any exception that occurred.
     """
+
     client = EnrollmentClient(
         api_url=switchio_config.enrollment_api_base_url,
         authorization_header_value=switchio_config.enrollment_api_authorization_header,

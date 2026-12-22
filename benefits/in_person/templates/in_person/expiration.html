@@ -1,0 +1,130 @@
+{% extends "admin/flow-base.html" %}
+
+{% block error-summary %}
+  <div id="error-summary"
+       class="alert-box alert-box--error error-summary m-3 p-3 border-start {% if not form.errors %}d-none{% endif %}"
+       tabindex="-1"
+       role="alert"
+       aria-atomic="true">
+    <h2 class="error-summary-heading fw-semibold mb-2 text-dark" id="error-summary-heading">There was a problem</h2>
+    <ul class="mb-0 ps-3" id="error-summary-list">
+      <li class="mb-0">Enter a valid <a href="#id_month">expiration date</a>.</li>
+    </ul>
+  </div>
+{% endblock error-summary %}
+
+{% block flow-content %}
+  <div class="p-3">
+    <h3 class="h5 mb-3">Enter expiration date</h3>
+    <p class="mb-4-5">Copy over the expiration date from the {{ flow }}.</p>
+    {% include "core/includes/form.html" with form=form novalidate=True %}
+    <ul class="errorlist">
+      <li class="{% if not form.non_field_errors %}d-none{% endif %}" id="error_inline">{{ form.non_field_errors.0 }}</li>
+    </ul>
+  </div>
+  <div class="row d-flex justify-content-start p-3 pt-8">
+    <div class="col-6">
+      {% url form.cancel_url as url_cancel %}
+      <a href="{{ url_cancel }}" class="btn btn-lg btn-outline-primary d-block">Cancel</a>
+    </div>
+    <div class="col-6">
+      <button class="btn btn-lg btn-primary d-flex justify-content-center align-items-center"
+              data-action="submit"
+              type="submit"
+              form="{{ form.id }}">
+        <span class="btn-text">Continue</span>
+      </button>
+    </div>
+  </div>
+
+  <script nonce="{{ request.csp_nonce }}">
+    ready(function() {
+      const form = document.querySelector("#form-enter-expiration");
+      const monthInput = document.querySelector("#{{ form.month.id_for_label }}");
+      const yearInput = document.querySelector("#{{ form.year.id_for_label }}");
+      const errorSummary = document.querySelector("#error-summary");
+      const inlineErr = document.querySelector("#error_inline");
+      const monthErrMsg = "{{ form.month_message|escapejs }}";
+      const yearErrMsg = "{{ form.year_message|escapejs }}";
+      const bothErrMsg = "{{ form.both_message|escapejs }}";
+
+      // Auto-focus summary on page load if rendered by server-side validation
+      if (!errorSummary.classList.contains("d-none")) {
+        errorSummary.focus();
+      }
+
+      // if a non-field error is present on the page at load (from back-end validation),
+      // set both fields to invalid for styling purposes
+      if (inlineErr.innerText !== "") {
+        monthInput.setAttribute("aria-invalid", true);
+        yearInput.setAttribute("aria-invalid", true);
+      }
+
+      const checkMonth = (event) => checkFieldValidity(event, monthErrMsg);
+      const checkYear = (event) => checkFieldValidity(event, yearErrMsg);
+
+      function checkFieldValidity (event, msg) {
+        if (event.target.checkValidity()) {
+          event.target.removeAttribute("aria-invalid");
+
+          // only hide the inline error if the current msg is genuinely stale
+          if (inlineErr.innerText === msg) inlineErr.classList.add('d-none');
+        }
+      }
+
+      const updateMonth = (event) => updateInvalidField(event, monthErrMsg);
+      const updateYear = (event) => updateInvalidField(event, yearErrMsg);
+
+      function updateInvalidField (event, msg) {
+        // suppress the built-in browser tooltip
+        event.preventDefault();
+
+        // Style the field itself
+        event.target.setAttribute("aria-invalid", true);
+
+        // Display inline error below field
+        inlineErr.innerText = msg;
+        inlineErr.classList.remove('d-none');
+      }
+
+      function submit (event) {
+        if (!form.reportValidity()) {
+          event.preventDefault();
+
+          // ensure user has interacted with both inputs
+          const monthIsInvalid = !monthInput.checkValidity();
+          const yearIsInvalid = !yearInput.checkValidity();
+
+          if (monthIsInvalid || yearIsInvalid) {
+            // Display inline error below field
+            if (monthIsInvalid && yearIsInvalid) {
+              inlineErr.innerText = bothErrMsg;
+            } else if (monthIsInvalid) {
+              inlineErr.innerText = monthErrMsg;
+            } else {
+              inlineErr.innerText = yearErrMsg;
+            }
+            inlineErr.classList.remove('d-none');
+
+            // Display error summary and shift focus
+            errorSummary.classList.remove("d-none");
+            errorSummary.focus();
+          }
+        }
+      }
+
+      monthInput.addEventListener("invalid", updateMonth);
+      yearInput.addEventListener("invalid", updateYear);
+
+      monthInput.addEventListener("blur", checkMonth);
+      monthInput.addEventListener("change", checkMonth);
+      yearInput.addEventListener("blur", checkYear);
+
+      // Remove our existing submit event to prevent 'Please wait…' and spinner appearing
+      form.removeEventListener("submit", form.submit_listener);
+
+      // And instead intercept submit for client-side validation
+      form.addEventListener("submit", submit);
+    });
+  </script>
+{% endblock flow-content %}

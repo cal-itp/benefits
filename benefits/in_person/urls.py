@@ -26,6 +26,11 @@ urlpatterns = [
         name=routes.name(routes.IN_PERSON_ELIGIBILITY_VERIFICATION),
     ),
     path(
+        "eligibility/expiration",
+        admin.site.admin_view(views.ExpirationView.as_view()),
+        name=routes.name(routes.IN_PERSON_ENTER_EXPIRATION),
+    ),
+    path(
         "enrollment/",
         admin.site.admin_view(views.EnrollmentIndexView.as_view()),
         name=routes.name(routes.IN_PERSON_ENROLLMENT),

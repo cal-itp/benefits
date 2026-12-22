@@ -611,13 +611,6 @@ input[type="checkbox"]:focus {
   /* Input height should be 60px */
 }
 
-.form-field-container .form-control:focus,
-.form-field-container .form-control:focus-visible {
-  outline: var(--focus-style-dark) !important;
-  outline-offset: 2px !important;
-  box-shadow: none !important;
-}
-
 .form-field-container {
   display: flex;
   flex-direction: column;
@@ -692,31 +685,6 @@ input[type="checkbox"]:focus {
 .radio-input:focus-visible {
   outline: var(--focus-outline-width) solid var(--focus-color-dark) !important;
   outline-offset: var(--focus-outline-offset) !important;
-}
-
-/* Forms: Errors */
-
-.errorlist {
-  /* Standard Django class */
-  list-style: none;
-  padding-left: 0;
-}
-.errorlist li {
-  display: flex;
-  align-items: center;
-  margin-top: var(--grid-spacer);
-  color: var(--dsdl-red-60);
-  font-size: var(--font-size-14px);
-  font-weight: var(--semi-bold-font-weight);
-}
-.errorlist li::before {
-  content: url("/static/img/icon/form-error.svg");
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-right: var(--grid-spacer);
-}
-.form-control[aria-invalid="true"] {
-  border-color: var(--dsdl-red-60);
 }
 
 /* Modal Dialogs */
@@ -807,38 +775,6 @@ input[type="checkbox"]:focus {
 
 [data-bs-toggle="modal"]:not(.btn):visited::after {
   background-image: url("/static/img/modal-trigger--selected.svg");
-}
-
-:root {
-  --alert-box-border-width: calc(8rem / 16);
-  --alert-box-background-color--warning: #fff1d0;
-  --alert-box-border-color--warning: #fdb714;
-  --alert-box-background-color--error: var(--dsdl-red-10);
-  --alert-box-border-color--error: var(--dsdl-red-60);
-}
-
-.alert-box {
-  border-left-width: var(--alert-box-border-width) !important;
-}
-
-.alert-box a:focus:not(.btn):not(.card):not(.footer-link):not(#skip-to-content),
-.alert-box
-  a:focus-visible:not(.btn):not(.card):not(.footer-link):not(#skip-to-content) {
-  outline-color: var(--primary-color) !important;
-}
-
-.alert-box--warning {
-  background-color: var(--alert-box-background-color--warning);
-  border-left-color: var(--alert-box-border-color--warning) !important;
-}
-
-.alert-box--error {
-  background-color: var(--alert-box-background-color--error);
-  border-left-color: var(--alert-box-border-color--error) !important;
-}
-
-.alert-box--heading {
-  font-size: var(--font-size-18px);
 }
 
 /* Enrollment Success */

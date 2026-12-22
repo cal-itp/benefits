@@ -1,7 +1,11 @@
+import datetime as dt
+
 import pytest
 from django.urls import reverse
+from django.utils import timezone
 
 import benefits.in_person.views as views
+from benefits.in_person.views.enrollment import _calculate_expiry_from_dt
 from benefits.routes import routes
 
 
@@ -10,6 +14,12 @@ def mocked_session_agency_littlepay(mocker, model_TransitAgency, model_Littlepay
     model_LittlepayConfig.transit_agency = model_TransitAgency
     model_TransitAgency.save()
     return mocker.patch("benefits.core.session.agency", autospec=True, return_value=model_TransitAgency)
+
+
+def test__calculate_expiry_from_dt():
+    today = dt.datetime.now(tz=timezone.get_default_timezone()).replace(hour=0, minute=0, second=0, microsecond=0)
+    a_week_from_now = today + dt.timedelta(days=7)
+    assert _calculate_expiry_from_dt(a_week_from_now) - today == dt.timedelta(days=8)
 
 
 @pytest.mark.django_db
