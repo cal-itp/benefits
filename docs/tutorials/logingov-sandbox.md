@@ -25,7 +25,7 @@ The specially formatted `YAML` files are used in place of a state ID document up
 identity proofing flow. The Login.gov sandbox will use information from an uploaded `YAML` file in place of the real identity
 verification required for Production Login.gov.
 
-The [Benefits Test Data document](https://docs.google.com/document/d/1bFynuiLy9POXYEYnLVEQJpAm1TVqlappN9lU9ev3Bvg/edit#heading=h.t61g222qmr19) links to a few pre-made `YAML` files that can be used for various scenarios:
+The [Benefits Test Data document](https://docs.google.com/document/d/1EJUoiuBQ-5Vf8aRWdsY0S5j0X1CzwYhFk7oD6zVKdcc/edit?tab=t.0#heading=h.t61g222qmr19) links to a few pre-made `YAML` files that can be used for various scenarios:
 
 - Older Adult
 - U.S. Veteran
