@@ -56,13 +56,13 @@ repos:
           - python
 
   - repo: https://github.com/pycqa/isort
-    rev: 10.0.0b3
+    rev: 10.0.0b4
     hooks:
       - id: isort
         args: ["--profile", "black"]
 
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.8
+    rev: v1.54.9
     hooks:
       - id: djlint-reformat-django
         exclude: "docs/reference/newsletter-archive/exports"
