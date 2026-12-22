@@ -71,7 +71,7 @@ class OAuthHooks(DefaultHooks):
         # flow = session.flow(request)
         # eligibility_analytics.started_eligibility(request, flow)
 
-        return redirect("metro_mobility_wallet:index")
+        return redirect("metro_mobility_wallet:eligibility_unverified")
 
     @classmethod
     def system_error(cls, request, exception, operation):

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/cal-itp/benefits/issues \n"
-"POT-Creation-Date: 2026-12-10 14:16+0000\n"
+"POT-Creation-Date: 2026-12-17 20:18+0000\n"
 "Language: Korean\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -230,6 +230,25 @@ msgstr "올바른 <a href=\"#%(field_id)s\">이메일</a> 주소를 입력하세
 msgid "Enter a valid <a href=\"#%(field_id)s\">phone number</a>."
 msgstr "올바른 <a href=\"#%(field_id)s\">전화번호</a>를 입력하세요."
 
+msgid "Unable to confirm eligibility"
+msgstr ""
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible for this program"
+msgstr "신청 자격을 충족하셨습니다!"
+
+#, fuzzy
+#| msgid "You are eligible to apply!"
+msgid "You aren’t eligible because:"
+msgstr "신청 자격을 충족하셨습니다!"
+
+msgid "Sign out of"
+msgstr "로그아웃:"
+
+msgid "If you are on a public or shared computer, don’t forget to sign out."
+msgstr "공용 컴퓨터나 공유 컴퓨터를 사용 중이라면 반드시 로그아웃하세요."
+
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -258,12 +277,6 @@ msgstr ""
 "무작위 추첨을 통해 모빌리티 월렛 지원 대상자로 선정되시면 이메일로 안내해 드"
 "립니다. 선정 안내는 2027년 봄부터 시작될 예정입니다."
 
-msgid "Sign out of"
-msgstr "로그아웃:"
-
-msgid "If you are on a public or shared computer, don’t forget to sign out."
-msgstr "공용 컴퓨터나 공유 컴퓨터를 사용 중이라면 반드시 로그아웃하세요."
-
 msgid "Review terms"
 msgstr "이용약관 확인"
 
@@ -290,6 +303,30 @@ msgstr "다음"
 
 msgid "Get started with"
 msgstr "시작하기:"
+
+msgid "You're not 18 or older."
+msgstr ""
+
+msgid "Your home address isn't in Los Angeles County."
+msgstr ""
+
+msgid "You didn't receive CalFresh (SNAP) benefits in the past three months."
+msgstr ""
+
+msgid ""
+"You may be able to pay less for public transit with a reduced fare program."
+msgstr ""
+
+msgid "Get reduced fares at Metro"
+msgstr ""
+
+msgid ""
+"If your address has changed and you have an updated ID, you may be able to "
+"apply a different way."
+msgstr ""
+
+msgid "You may be able to apply a different way."
+msgstr ""
 
 msgid "Recaptcha failed. Please try again."
 msgstr ""
