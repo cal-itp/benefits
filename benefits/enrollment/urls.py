@@ -16,4 +16,5 @@ urlpatterns = [
     path("retry", views.RetryView.as_view(), name=routes.name(routes.ENROLLMENT_RETRY)),
     path("success", views.SuccessView.as_view(), name=routes.name(routes.ENROLLMENT_SUCCESS)),
     path("error", views.SystemErrorView.as_view(), name=routes.name(routes.ENROLLMENT_SYSTEM_ERROR)),
+    path("tap-first", views.NoTransitAccountErrorView.as_view(), name=routes.name(routes.ENROLLMENT_NO_TRANSIT_ACCOUNT_ERROR)),
 ]
