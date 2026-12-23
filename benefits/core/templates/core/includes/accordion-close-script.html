@@ -1,0 +1,19 @@
+<script nonce="{{ request.csp_nonce }}">
+  ready(function() {
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach((accordion) => {
+      const closeButton = accordion.querySelector(".accordion-close-btn");
+      const summary = accordion.querySelector("summary");
+
+      if (closeButton) {
+        closeButton.addEventListener("click", function() {
+          accordion.open = false;
+
+          if (summary) {
+            summary.focus();
+          }
+        });
+      }
+    });
+  });
+</script>

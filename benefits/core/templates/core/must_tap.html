@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block page-title %}
+  No tap record found
+{% endblock page-title %}
+
+{% block nav-buttons %}
+  {% url routes.TAP_FIRST as url %}
+  {% include "core/includes/button--previous-page.html" with url=url %}
+{% endblock nav-buttons %}
+
+{% block headline %}
+  <div class="text-center">{% include "core/includes/icon.html" with name="bankcardquestion" %}</div>
+  <h1>Youߴll need to tap this card at {{ agency.short_name }} first</h1>
+{% endblock headline %}
+
+{% block inner-content %}
+  <p class="mt-4">We can only register credit or debit cards that have already been used for tap to pay at PSTA.</p>
+  <p>Here are your next steps:</p>
+  <ul>
+    <li>Decide which credit or debit card you want to use</li>
+    <li>Tap that card to pay the next time you board at {{ agency.short_name }}</li>
+    <li>Come back to register your card</li>
+  </ul>
+  {% include "core/includes/check-tap-history-accordion.html" %}
+  {% include "core/includes/accordion-close-script.html" %}
+
+{% endblock inner-content %}
+
+{% block call-to-action-button %}
+  {% include "core/includes/button--origin.html" %}
+{% endblock call-to-action-button %}
